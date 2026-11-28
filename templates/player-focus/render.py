@@ -20,7 +20,8 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1080, "height": 1920})
     pg.goto("file://" + os.path.join(work, "template.html")); pg.wait_for_timeout(800)
     for i in range(720):
-        pg.evaluate(f"draw({i/30})"); pg.screenshot(path=f"{frames}/f{i:04d}.jpg", type="jpeg", quality=92)
+        # Bildruta 0 = omslag (kroken färdig), så TikTok/YouTube aldrig visar en svart miniatyr.
+        pg.evaluate(f"draw({2.5 if i == 0 else i/30})"); pg.screenshot(path=f"{frames}/f{i:04d}.jpg", type="jpeg", quality=92)
     b.close()
 bed = os.path.join(work, "bed.wav")
 subprocess.run([sys.executable, os.path.join(here, "synth.py"), bed], check=True)
