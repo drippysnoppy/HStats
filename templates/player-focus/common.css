@@ -1,0 +1,8 @@
+@font-face{font-family:Oswald;font-weight:500;src:url(node_modules/@fontsource/oswald/files/oswald-latin-500-normal.woff2)}
+@font-face{font-family:Oswald;font-weight:700;src:url(node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;background:radial-gradient(ellipse at 30% 20%,#1c2230 0%,#0b0d12 60%);color:#fff;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.wrap{position:absolute;inset:80px 80px 70px}
+.kicker{font-family:Oswald;font-weight:500;letter-spacing:.32em;color:#e0423a;font-size:30px;display:flex;align-items:center;gap:18px}
+.kicker:before{content:"";width:16px;height:16px;border-radius:50%;background:#e0423a}
+.mark{position:absolute;bottom:0;left:0;font-family:Oswald;font-weight:700;letter-spacing:.28em;font-size:30px;color:#fff}
