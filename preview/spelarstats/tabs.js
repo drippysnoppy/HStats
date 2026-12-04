@@ -255,8 +255,8 @@
       g.fillStyle = NAVY; g.fillText(val(z.r), X, Y + 8);
       if (!player) {
         const nm = surname(z.r.player_name);
-        g.font = `800 26px ${BC}`;
-        g.lineWidth = 7; g.strokeText(nm, X, Y + 38); g.fillText(nm, X, Y + 38);
+        g.font = `800 31px ${BC}`;
+        g.lineWidth = 7; g.strokeText(nm, X, Y + 42); g.fillText(nm, X, Y + 42);
       }
     });
     // Lista under rinken
