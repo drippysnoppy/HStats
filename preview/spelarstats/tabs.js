@@ -32,7 +32,11 @@
     document.documentElement.dataset.tab = tab[0];
     for (const t of TABS) for (const sel of t[3]) document.querySelectorAll(sel).forEach((el) => { el.hidden = t !== tab; });
     // Spelaranalys: hoppa ner dit. Andra flikar (t.ex. Zoner): upp till flikraden.
-    if (push) setTimeout(() => scrollToEl(clicked[5] ? $(clicked[5]) : $('.viewbar')), 60);
+    if (push) setTimeout(() => {
+      const first = { zones: '#zones', goalies: '#goalies', formtrend: '#formtrend', points: '.points-page' }[tab[0]];
+      const nav = $('.viewbar'), sticky = nav && getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight + 12 : 8;
+      scrollToEl($(clicked[5] || first), sticky);
+    }, 60);
     document.querySelectorAll('.anchors a').forEach((a) => {
       const on = a.dataset.tab === clicked[0];
       a.classList.toggle('active', on);
