@@ -71,8 +71,8 @@ html.eh-admin .copy-visual{display:inline-flex!important}
 .points-toplist{color:#f3d38a;font-weight:700;font-size:13px}
 
 /* Poängsidan: tabellen + små topplistor bredvid */
-@media(min-width:1100px){
-  html[data-tab=points] .points-page{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(min-width:880px){
+  html[data-tab=points] .points-page{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
 }
 html[data-tab]:not([data-tab=points]) .points-page>.points-side{display:none}
 .points-page>#points{margin:0}
