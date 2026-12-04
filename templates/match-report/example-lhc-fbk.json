@@ -1,0 +1,10 @@
+{"kicker":"SHL · 3/12",
+"home":{"short":"LHC","goals":5,"logo":"Linkoping_HC.png"},
+"away":{"short":"FBK","goals":2,"logo":"Farjestad_BK.png"},
+"hook":{"logo":"Farjestad_BK.png","title":"Färjestad","value":"31","label":"skott på mål","note":"Linköping hade 14 och vann ändå 5–2."},
+"rows":[["xG 5 mot 5","2,80","3,20",2.80,3.20],["xG totalt","3,27","4,98",3.27,4.98],["Skott på mål","14","31",14,31]],
+"goalies":[
+ {"logo":"Linkoping_HC.png","team":"Linköping HC","name":"Waltteri Ignatjew","v":0.04,"s":"22 räddningar på 24 skott vid 5 mot 5"},
+ {"logo":"Farjestad_BK.png","team":"Färjestad BK","name":"Melker Thelin","v":-1.98,"s":"3 insläppta på 10 skott vid 5 mot 5"}],
+"endKicker":"MATCHRAPPORT","endTitle":"Hela matchen<br>skott för skott på","endSub":"Skottkartor, xG och målvakter för varje match i SHL och HockeyAllsvenskan.",
+"shots":[["H", 154, 144, 0, "5v5", 0], ["A", 62, -47, 0, "5v5", 0], ["H", 24, 20, 1, "5v5", 0], ["H", 109, 60, 1, "5v5", 0], ["A", 89, 63, 0, "5v5", 0], ["A", 9, 53, 0, "5v5", 0], ["H", 11, -13, 0, "5v5", 0], ["A", 88, -4, 0, "5v5", 0], ["A", 21, -36, 0, "5v5", 0], ["H", 80, -4, 0, "pp", 0], ["H", 25, 8, 0, "pp", 0], ["A", 57, 52, 0, "5v5", 0], ["A", 106, -139, 0, "5v5", 0], ["A", 111, -37, 0, "5v5", 0], ["A", 65, -61, 0, "5v5", 0], ["A", 60, -18, 0, "pp", 0], ["A", 109, -133, 0, "5v5", 0], ["A", 144, 46, 1, "5v5", 0], ["A", 25, 3, 0, "pp", 0], ["A", 40, 92, 0, "pp", 0], ["A", 20, -11, 0, "pp", 0], ["A", 31, -59, 0, "pp", 0], ["A", 65, 104, 0, "5v5", 0], ["A", 128, -51, 0, "5v5", 0], ["A", 100, -143, 0, "5v5", 0], ["A", 109, 96, 1, "5v5", 0], ["A", 174, 18, 0, "5v5", 0], ["A", 41, 51, 0, "5v5", 0], ["A", 12, 2, 0, "5v5", 0], ["A", 126, -56, 0, "5v5", 0], ["A", 164, 118, 0, "5v5", 0], ["H", 112, 29, 0, "5v5", 0], ["H", 73, -47, 0, "5v5", 0], ["A", 328, -145, 0, "5v5", 0], ["H", 36, 16, 1, "5v5", 0], ["H", 87, -104, 0, "5v5", 0], ["H", 105, 11, 0, "5v5", 0], ["A", 116, -11, 0, "5v5", 0], ["H", 71, 138, 0, "5v5", 0], ["A", 12, 13, 0, "5v5", 0], ["A", 122, -40, 0, "5v5", 0], ["H", 54, 2, 1, "5v5", 1], ["A", 11, 32, 0, "5v5", 0], ["A", 25, 15, 0, "5v5", 0], ["H", 260, -140, 1, "5v5", 1]]}

@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "trainedOn": "SHL 2023/24–2024/25",
+  "features": [
+    "distance_m",
+    "angle",
+    "distance_sq",
+    "distance_x_angle",
+    "powerplay",
+    "rebound",
+    "score_diff",
+    "empty_net"
+  ],
+  "coefficients": [
+    -0.236576,
+    -0.00512972,
+    0.00376079,
+    -0.000768888,
+    0.577644,
+    0.724383,
+    0.0394811,
+    4.2435
+  ],
+  "intercept": -0.607186
+}
