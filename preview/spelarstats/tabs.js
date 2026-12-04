@@ -23,6 +23,8 @@
     });
     if (push) history.replaceState(null, '', '#' + tab[0]);
     window.dispatchEvent(new Event('resize'));
+    // Loggorna räknas ut när fliken syns (dolda rinkar har ingen storlek).
+    setTimeout(() => document.querySelectorAll('svg.rink').forEach((svg) => { if (svg.getBoundingClientRect().width) bigLogos(svg); }), 30);
     if (tab[0] === 'zones') {
       // Öppna Slottet direkt så att topplistan till höger aldrig står tom.
       setTimeout(() => {
@@ -78,7 +80,7 @@
   function watchRinks() {
     document.querySelectorAll('svg.rink').forEach((svg) => {
       bigLogos(svg);
-      new MutationObserver(() => { if (!svg.dataset.bigBusy) requestAnimationFrame(() => bigLogos(svg)); }).observe(svg, { childList: true });
+      new MutationObserver(() => { if (!svg.dataset.bigBusy && svg.getBoundingClientRect().width) requestAnimationFrame(() => bigLogos(svg)); }).observe(svg, { childList: true });
     });
   }
   /** Poängligan: topp 15 som standard, resten bakom en knapp; länk till Topplistor i botten. */
