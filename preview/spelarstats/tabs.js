@@ -405,8 +405,8 @@
     const empty = (title) => `<article class="card gk-card"><div class="cardlabel">${title}</div><div class="cardvalue">—</div><div class="small">Underlag saknas</div></article>`;
     box.innerHTML = [
       sv ? card('Räddnings %', f(sv.saves / sv.shots * 100, 1), '%', sv.name, sv.team, `${sv.games} matcher · minst ${minGp}`) : empty('Räddnings %'),
-      gsm ? card('Game Score / match · målvakt', f(gsm.gs / gsm.gp, 2), 'GS/M', gsm.name, gsm.team, `${gsm.gp} matcher · minst ${minGsGp}`) : empty('Game Score / match'),
-      bg ? card('Bästa match · Game Score', f(bg.gs, 1), 'GS', bg.name, bg.team, `${bg.svs} räddn. mot ${esc(bg.opponent)} · ${date(bg.date)}`) : empty('Bästa match'),
+      gsm ? card('GameScore / match · målvakt', f(gsm.gs / gsm.gp, 2), 'GameScore', gsm.name, gsm.team, `${gsm.gp} matcher · minst ${minGsGp}`) : empty('GameScore / match'),
+      bg ? card('Bästa match · GameScore', f(bg.gs, 1), 'GameScore', bg.name, bg.team, `${bg.svs} räddn. mot ${esc(bg.opponent)} · ${date(bg.date)}`) : empty('Bästa match'),
       ms ? card('Flest räddningar i en match', f(ms.saves, 0), 'RÄDDN.', ms.goalie_name, ms.team, `${ms.saves} av ${ms.shots} skott mot ${esc(ms.opponent)} · ${date(ms.match_date)}`) : empty('Flest räddningar i en match'),
     ].join('');
   }
