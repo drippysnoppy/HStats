@@ -305,7 +305,8 @@
     g.save(); g.translate(OX, OY); g.scale(S, S); g.lineWidth = 4; g.strokeStyle = '#174a9c'; g.stroke(board); g.restore();
     // Siffror och namn
     rows.forEach((z) => {
-      const X = OX + z.x * S, Y = OY + (z.y - 8) * S;
+      // Framför mål: lite längre ner så siffran inte går upp i målburen.
+      const X = OX + z.x * S, Y = OY + (z.y - 8 + (z.id === 'crease' ? 10 : 0)) * S;
       g.textAlign = 'center';
       g.lineJoin = 'round';
       if (!z.r) { g.fillStyle = '#5b6b82'; g.font = `700 30px ${BC}`; g.fillText('—', X, Y + 10); return; }
@@ -316,6 +317,10 @@
         const nm = surname(z.r.player_name);
         g.font = `800 31px ${BC}`;
         g.lineWidth = 7; g.strokeText(nm, X, Y + 42); g.fillText(nm, X, Y + 42);
+      } else if (z.detail) {
+        // En målvakt i fokus: underlaget i zonen under siffran (t.ex. 27/33 skott).
+        g.font = `700 24px ${BC}`; g.fillStyle = '#33415c';
+        g.lineWidth = 6; g.strokeText(z.detail, X, Y + 38); g.fillText(z.detail, X, Y + 38);
       }
     });
     // Lista under rinken
@@ -337,6 +342,20 @@
         g.font = `italic 800 32px ${BC}`; g.fillStyle = '#1d5fbf'; g.fillText(v, x0, cy);
         g.font = `800 ${fs}px ${BC}`; g.fillStyle = NAVY; g.fillText(full, x0 + w, cy);
       });
+    } else if (spec.stats?.length) {
+      // Nyckeltal under rinken (en målvakt i fokus) + datum.
+      const n = spec.stats.length, L = OX + 25 * S, R = OX + 575 * S, gap = 14, bw = (R - L - gap * (n - 1)) / n;
+      spec.stats.forEach(([label, value], i) => {
+        const x = L + i * (bw + gap), y = listTop - 6;
+        g.fillStyle = '#ffffff'; g.strokeStyle = '#c9d6ea'; g.lineWidth = 2;
+        g.beginPath(); g.roundRect(x, y, bw, 96, 14); g.fill(); g.stroke();
+        g.textAlign = 'center'; g.fillStyle = '#4a5a74'; g.font = `700 20px ${BC}`;
+        if ('letterSpacing' in g) g.letterSpacing = '1px';
+        g.fillText(label.toUpperCase(), x + bw / 2, y + 30);
+        if ('letterSpacing' in g) g.letterSpacing = '0px';
+        g.fillStyle = NAVY; g.font = `italic 800 44px ${BC}`; g.fillText(value, x + bw / 2, y + 78);
+      });
+      if (spec.date) { g.textAlign = 'center'; g.fillStyle = '#4a5a74'; g.font = `600 20px ${BC}`; g.fillText(spec.date, W / 2, listTop + 122); }
     } else if (spec.total) {
       g.textAlign = 'center'; g.font = `800 36px ${BC}`; g.fillStyle = NAVY;
       g.fillText(spec.total, W / 2, listTop + 20);

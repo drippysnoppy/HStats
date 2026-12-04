@@ -736,6 +736,7 @@
           if (!target) continue;
           target.xga = (target.xga || 0) + (Number(r.xga) || 0);
           target.xg_ga = (target.xg_ga || 0) + (Number(r.ga) || 0);
+          target.xg_shots = (target.xg_shots || 0) + (Number(r.shots) || 0);
           hasXg = true;
         }
       } catch (e) { console.warn('Spelarstats: GSAx per zon saknas', e); }
@@ -802,10 +803,10 @@
       await load('goalies.js');
     }
     await load('zones-v5.js?v=3');
-    await load('goalie-view.js?v=27');
+    await load('goalie-view.js?v=30');
     await load('real-app.js?v=72');
     await load('formations.js?v=8');
-    await load('tabs.js?v=15');
+    await load('tabs.js?v=16');
     hideLoading();
   }
 
