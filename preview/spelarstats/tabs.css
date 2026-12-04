@@ -107,3 +107,7 @@ html[data-tab]:not([data-tab=points]) .points-page>.points-side{display:none}
 /* Poängligan: länk till topplistor vid rubriken */
 .points-head-link{margin-left:auto;border:1px solid #3b4658;border-radius:6px;padding:8px 12px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.8px}
 .points-head-link:hover{border-color:var(--red);color:#fff}
+a.ps-card{display:block;color:inherit;text-decoration:none;transition:border-color .15s}
+a.ps-card:hover{border-color:var(--red)}
+a.ps-card h3{display:flex;justify-content:space-between}
+a.ps-card h3 span{color:#fff}

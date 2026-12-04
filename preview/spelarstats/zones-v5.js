@@ -11,7 +11,7 @@
 (function (root) {
   const GOAL_X = 300, GOAL_Y = 70, BLUE_Y = 527;
   const SX = 2.21, SY = 2.42;
-  const R_CREASE = 80, R_SLOT = 200, R_HIGH = 370;
+  const R_CREASE = 80, R_SLOT = 200, R_HIGH = 340;
 
   const ZONES = [
     ['crease', 'Framför mål', 'In front of the net', 'M220 70A80 80 0 0 0 380 70Z', 300, 114],
@@ -20,12 +20,12 @@
     ['r_ring2', 'Höger slot-kant', 'Right slot edge', 'M380 70H500A200 200 0 0 1 439 213.8L365.5 115.9A80 80 0 0 0 380 70Z', 428, 110],
     ['l_corner', 'Vänster kant', 'Left wall', 'M45 70H100A200 200 0 0 0 161 213.8L25 395V112Q28 88 45 70Z', 80, 235],
     ['r_corner', 'Höger kant', 'Right wall', 'M555 70H500A200 200 0 0 1 439 213.8L575 395V112Q572 88 555 70Z', 520, 235],
-    ['high_slot', 'Höga slottet', 'High slot', 'M231.6 257.9A200 200 0 0 0 368.4 257.9L385.4 430.1A370 370 0 0 1 214.6 430.1Z', 300, 345],
-    ['l_ring3', 'Vänster cirkel', 'Left circle', 'M161 213.8L58.5 350.3A370 370 0 0 0 214.6 430.1L231.6 257.9A200 200 0 0 1 161 213.8Z', 168, 318],
-    ['r_ring3', 'Höger cirkel', 'Right circle', 'M439 213.8L541.5 350.3A370 370 0 0 1 385.4 430.1L368.4 257.9A200 200 0 0 0 439 213.8Z', 432, 318],
-    ['l_point', 'Vänster blålinje', 'Left point', 'M25 395L58.5 350.3A370 370 0 0 0 214.6 430.1L205 527H25Z', 100, 470],
-    ['c_point', 'Mitt blålinje', 'Center point', 'M214.6 430.1A370 370 0 0 0 385.4 430.1L395 527H205Z', 300, 482],
-    ['r_point', 'Höger blålinje', 'Right point', 'M575 395L541.5 350.3A370 370 0 0 1 385.4 430.1L395 527H575Z', 500, 470],
+    ['high_slot', 'Höga slottet', 'High slot', 'M231.6 257.9A200 200 0 0 0 368.4 257.9L382.4 399.9A340 340 0 0 1 217.6 399.9Z', 300, 322],
+    ['l_ring3', 'Vänster cirkel', 'Left circle', 'M161 213.8L76.6 326.3A340 340 0 0 0 217.6 399.9L231.6 257.9A200 200 0 0 1 161 213.8Z', 172, 296],
+    ['r_ring3', 'Höger cirkel', 'Right circle', 'M439 213.8L523.4 326.3A340 340 0 0 1 382.4 399.9L368.4 257.9A200 200 0 0 0 439 213.8Z', 428, 296],
+    ['l_point', 'Vänster blålinje', 'Left point', 'M25 395L76.6 326.3A340 340 0 0 0 217.6 399.9L205 527H25Z', 100, 452],
+    ['c_point', 'Mitt blålinje', 'Center point', 'M217.6 399.9A340 340 0 0 0 382.4 399.9L395 527H205Z', 300, 465],
+    ['r_point', 'Höger blålinje', 'Right point', 'M575 395L523.4 326.3A340 340 0 0 1 382.4 399.9L395 527H575Z', 500, 452],
   ];
 
   /** (dm från mållinjen, sidled) → SVG-punkt. */

@@ -72,7 +72,7 @@
       const cx = +img.getAttribute('x') + +img.getAttribute('width') / 2, cy = +img.getAttribute('y') + +img.getAttribute('height') / 2;
       const path = paths.find((p) => p.isPointInFill(new DOMPoint(cx, cy))) || paths.find((p) => p.isPointInFill(new DOMPoint(+name.getAttribute('x'), +name.getAttribute('y'))));
       if (!path) return;
-      const b = path.getBBox(), id = `bg-${svg.id}-${i}`, size = Math.min(b.width, b.height) * 0.92;
+      const b = path.getBBox(), id = `bg-${svg.id}-${i}`, size = path.dataset.zone === 'crease' ? b.width * 0.75 : Math.min(b.width, b.height) * 0.92;
       const clip = document.createElementNS(NS, 'clipPath'); clip.id = id; clip.classList.add('bg-logo');
       const cp = document.createElementNS(NS, 'path'); cp.setAttribute('d', path.getAttribute('d')); clip.appendChild(cp); defs.appendChild(clip);
       const big = document.createElementNS(NS, 'image');
@@ -124,8 +124,8 @@
   }
   /** Poängsidan: tabellen som en del, små topplistor bredvid (mål, assist, PP-poäng, plus/minus). */
   const MINI = [
-    ['goals', 'Mål', 'Goals'], ['assists', 'Assist', 'Assists'],
-    ['pp_points', 'PP-poäng', 'PP points'], ['plus_minus', 'Plus/minus', 'Plus/minus'],
+    ['goals', 'Mål', 'Goals', 'goals'], ['assists', 'Assist', 'Assists', 'assists'],
+    ['pp_points', 'PP-poäng', 'PP points', 'pppoints'], ['plus_minus', 'Plus/minus', 'Plus/minus', 'plusminus'],
   ];
   function pointsSide() {
     let side = $('.points-side');
@@ -150,9 +150,10 @@
       merged.set(k, m);
     }
     const all = [...merged.values()];
-    side.innerHTML = `<div class="ps-head">${en() ? 'Leaders' : 'Topplistor'} · ${league === 'HA' ? 'HockeyAllsvenskan' : 'SHL'}</div>` + MINI.map(([f, sv, eng]) => {
+    side.innerHTML = `<div class="ps-head">${en() ? 'Leaders' : 'Topplistor'} · ${league === 'HA' ? 'HockeyAllsvenskan' : 'SHL'}</div>` + MINI.map(([f, sv, eng, stat]) => {
+      const href = `/topplistor?stat=${stat}${league === 'HA' ? '&liga=ha' : ''}`;
       const top = all.slice().sort((a, b) => b[f] - a[f] || a.name.localeCompare(b.name, 'sv')).slice(0, 5);
-      return `<section class="ps-card"><h3>${en() ? eng : sv}</h3>${top.map((p, i) => `<div class="ps-row"><span class="ps-rank">${i + 1}</span>${logo(p.team) ? `<img src="${logo(p.team)}" alt="">` : '<span class="ps-nologo"></span>'}<span class="ps-name">${esc(p.name)}<small>${esc(p.team)}</small></span><b>${f === 'plus_minus' && p[f] > 0 ? '+' : ''}${p[f]}</b></div>`).join('')}</section>`;
+      return `<a class="ps-card" href="${href}" target="_top"><h3>${en() ? eng : sv}<span>→</span></h3>${top.map((p, i) => `<div class="ps-row"><span class="ps-rank">${i + 1}</span>${logo(p.team) ? `<img src="${logo(p.team)}" alt="">` : '<span class="ps-nologo"></span>'}<span class="ps-name">${esc(p.name)}<small>${esc(p.team)}</small></span><b>${f === 'plus_minus' && p[f] > 0 ? '+' : ''}${p[f]}</b></div>`).join('')}</a>`;
     }).join('') + `<a class="ps-link" href="/topplistor" target="_top">${en() ? 'All leaderboards' : 'Alla topplistor'} →</a>`;
   }
   /** KOPIERA i Vem äger zonen?: en egen snygg grafik (ljus rink, siffra + namn per zon, lista, vattenmärke). */
@@ -208,9 +209,12 @@
         const p = new Path2D(z.path);
         const t = document.createElementNS('http://www.w3.org/2000/svg', 'path'); t.setAttribute('d', z.path);
         const svg = $('#playerRink'); svg.appendChild(t); const b = t.getBBox(); t.remove();
-        const size = Math.min(b.width, b.height) * 0.95;
+        // Rätt format (ingen utsträckning). Framför mål: större logga, den klipps av zonen.
+        const size = z.id === 'crease' ? b.width * 0.75 : Math.min(b.width, b.height) * 0.95;
+        const k = size / Math.max(im.naturalWidth || 1, im.naturalHeight || 1), iw = (im.naturalWidth || 1) * k, ih = (im.naturalHeight || 1) * k;
+        const cy = z.id === 'crease' ? b.y + b.height * 0.55 : b.y + b.height / 2;
         g.save(); g.clip(p); g.globalAlpha = 0.16;
-        g.drawImage(im, b.x + b.width / 2 - size / 2, b.y + b.height / 2 - size / 2, size, size);
+        g.drawImage(im, b.x + b.width / 2 - iw / 2, cy - ih / 2, iw, ih);
         g.restore();
       });
     }
