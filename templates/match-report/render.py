@@ -1,4 +1,4 @@
-"""Renderar en matchrapport-video (1080x1920, 19 s, 30 fps) från en cfg.json.
+"""Renderar en matchrapport-video (1080x1920, ~14,5 s, 30 fps) från en cfg.json.
 Användning: python render.py cfg.json ut.mp4 <mapp med lagloggor> [--frames 0,3,6,9,15]
 Kräver: playwright (Chrome), ffmpeg, numpy, @fontsource/oswald (node_modules delas med player-focus)."""
 import json, os, shutil, subprocess, sys, tempfile
@@ -7,12 +7,12 @@ here = os.path.dirname(os.path.abspath(__file__))
 pf = os.path.join(here, "..", "player-focus")
 cfg_path, out, logos = sys.argv[1], sys.argv[2], sys.argv[3]
 only = [float(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 and sys.argv[4] == "--frames" else None
-cfg = json.load(open(cfg_path)); DUR = cfg.get("duration", 19)
+cfg = json.load(open(cfg_path)); DUR = cfg.get("duration", 14.5)
 cfg["model"] = json.load(open(os.path.join(here, "xg_logreg.json")))
 work = tempfile.mkdtemp()
 shutil.copy(os.path.join(here, "template.html"), work); shutil.copy(os.path.join(pf, "common.css"), work)
 os.symlink(os.path.abspath(os.path.join(pf, "node_modules")), os.path.join(work, "node_modules"))
-for f in {cfg["home"]["logo"], cfg["away"]["logo"], cfg["hook"]["logo"], *[g["logo"] for g in cfg["goalies"]]}:
+for f in {cfg["home"]["logo"], cfg["away"]["logo"], *[g["logo"] for g in cfg["goalies"]]}:
     shutil.copy(os.path.join(logos, f), work)
 open(os.path.join(work, "cfg.js"), "w").write("window.CFG=" + json.dumps(cfg, ensure_ascii=False) + ";")
 frames = os.path.join(work, "f"); os.mkdir(frames)
