@@ -155,3 +155,13 @@ a.ps-card h3 span{color:#fff}
 .viewbar .anchors a:hover:not(.active){background:#1c2431}
 .viewbar .anchors a.active{background:#e23636;color:#fff!important}
 @media(max-width:650px){.viewbar .anchors{justify-content:flex-start!important}.viewbar .anchors a{padding:8px 12px!important;font-size:14px!important}}
+/* Mobil */
+@media(max-width:650px){
+  .viewbar .anchors{display:flex;flex-wrap:nowrap!important;max-width:100%}
+  .sectionhead{flex-wrap:wrap;row-gap:8px}
+  .section-actions{flex-wrap:wrap;gap:6px}
+  .teammetrics.seg,#zones .controls>.seg{display:flex;flex-wrap:wrap;max-width:100%}
+  .teammetrics.seg button,#zones .controls>.seg button{flex:1 1 40%;font-size:11px;padding:8px 6px}
+  .panel,.rinkgrid>.panel,#teamAgainst{min-width:0;max-width:100%}
+  .zone-team-select{min-width:0;width:100%}
+}
