@@ -351,7 +351,7 @@
         g.beginPath(); g.roundRect(x, y, bw, 96, 14); g.fill(); g.stroke();
         g.textAlign = 'center'; g.fillStyle = '#4a5a74'; g.font = `700 20px ${BC}`;
         if ('letterSpacing' in g) g.letterSpacing = '1px';
-        g.fillText(label.toUpperCase(), x + bw / 2, y + 30);
+        g.fillText(label, x + bw / 2, y + 30);
         if ('letterSpacing' in g) g.letterSpacing = '0px';
         g.fillStyle = NAVY; g.font = `italic 800 44px ${BC}`; g.fillText(value, x + bw / 2, y + 78);
       });

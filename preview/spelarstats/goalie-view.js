@@ -25,7 +25,7 @@ function goalieRink(){
  $('#goalieNote').textContent=(metric==='gsax'?'GSAx = räddade mål över förväntan: förväntade mål emot (xGA, vår xG-modell) minus insläppta mål i zonen. Plus = räddat mer än förväntat. Tom bur räknas inte. ':'')+(five?'Räddnings% = räddningar / skott på mål vid 5v5.':'Räddnings% = totala räddningar / totala skott på mål (alla spelformer).')+' Varje skott kopplas till målvakten som stod i mål vid skottillfället. Lagfiltret visar endast lagets målvakter medan ligasnittet ligger kvar som jämförelse.';
  const gz=[];
  drawRink('#goalieRink',([id,label,path,x,y])=>{const list=ranked(id),r=selected==='all'?list[0]:rows.find(r=>r.zone===id&&r.goalie_key===selected),avg=league(id);let labels;
-  gz.push({id,path,x,y,r:r&&r.shots>=min&&!noXg&&val(r)!=null?r:null,value:r?fmtVal(r):null,detail:r?(metric==='gsax'&&r.xga!=null?`${r.xg_shots||r.shots} skott · xGA ${f(r.xga,1)}`:`${r.saves}/${r.shots} skott`):''});
+  gz.push({id,path,x,y,r:r&&r.shots>=min&&!noXg&&val(r)!=null?r:null,value:r?fmtVal(r):null,detail:r?(metric==='gsax'?`${r.xg_shots||r.shots} skott`:`${r.saves}/${r.shots} skott`):''});
   if(r&&r.shots>=min)labels=zoneLabels({r,x,y:y-8,name:r.player_name.split(' ').at(-1),value:fmtVal(r),metricLabel:metric==='gsax'?'GSAX':metric==='sv'?'RÄDDN. %':metric==='shots'?(perGame?'SKOTT EMOT/MATCH':'SKOTT EMOT'):(perGame?'RÄDDN./MATCH':'RÄDDNINGAR'),avg:`Ligan ${f(savePct(avg),1)} %`,small:r.shots<5});
   else if(noXg)labels=`<text class="goalie-empty" x="${x}" y="${y+6}" text-anchor="middle">🔒 GSAX</text>`;
   else labels=`<text class="goalie-empty" x="${x}" y="${y}" text-anchor="middle">${r||rows.some(q=>q.zone===id)?'För få skott':'Inget underlag'}</text><text class="zone-team" x="${x}" y="${y+19}" text-anchor="middle">${r?r.shots+' skott · minst '+min:'Minst '+min+' skott krävs'}</text>`;
@@ -35,7 +35,7 @@ function goalieRink(){
  // Underlag för KOPIERA-grafiken (samma stil som Vem äger zonen?).
  {const gk=selected==='all'?null:(data.goalies||[]).find(g=>g.key===selected),mLabel=metric==='gsax'?'GSAX':metric==='sv'?'RÄDDNINGS %':metric==='shots'?(perGame?'SKOTT EMOT/MATCH':'SKOTT EMOT'):(perGame?'RÄDDNINGAR/MATCH':'RÄDDNINGAR'),lg=st.league==='HA'?'HOCKEYALLSVENSKAN':'SHL';
   const mine=gk?rows.filter(r=>r.goalie_key===gk.key):[],sum=k=>mine.reduce((t,r)=>t+(+r[k]||0),0),sh=sum('shots'),sv=sum('saves'),xs=sum('xg_shots'),xga=sum('xga'),xgGa=sum('xg_ga'),hasX=mine.some(r=>r.xga!=null)&&xs>0;
-  const stats=gk?[['Skott på mål',f(sh,0)],['Räddn. %',sh?f(sv/sh*100,1)+'%':'—'],...(hasX?[['xSV %',f((1-xga/xs)*100,1)+'%'],['GSAx',(xga-xgGa>0?'+':'')+f(xga-xgGa,2)]]:[])]:null;
+  const stats=gk?[['SKOTT PÅ MÅL',f(sh,0)],['SV%',sh?f(sv/sh*100,1)+'%':'—'],['xSV%',hasX?f((1-xga/xs)*100,1)+'%':'🔒']]:null;
   window.EH_GK_SPEC=()=>({stats,date:gk?'Uppdaterad '+new Date().toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'}):'',rows:gz,longValue:metric==='sv',names:!gk,zoneLogos:!gk&&team==='all',logoTeam:gk?gk.team:team!=='all'?team:null,
    head:gk?gk.name:team!=='all'?team:metric==='gsax'?'RÄDDADE MÅL ÖVER FÖRVÄNTAN':'VEM STÄNGER ZONEN?',sub:[gk&&metric==='gsax'?'RÄDDADE MÅL ÖVER FÖRVÄNTAN':mLabel,gk?gk.team.toUpperCase():team!=='all'?'':metric==='gsax'?(st.league==='HA'?'HA':'SHL')+'-MÅLVAKTER':lg,five?'5V5':'2026/27'].filter(Boolean).join(' · '),total:''});}
  function details(id){

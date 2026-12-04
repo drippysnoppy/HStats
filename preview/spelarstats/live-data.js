@@ -503,7 +503,7 @@
   // Om något går fel: visa sidan ändå efter en stund.
   setTimeout(() => document.documentElement.classList.add('eh-tabs-ready'), 12000);
   // Hämta appens skript parallellt med datan (de körs ändå i ordning när datan är klar).
-  for (const f of ['data.js?v=21', 'gamescore.js', 'goalies.js', 'zones-v5.js?v=3', 'goalie-view.js?v=31', 'real-app.js?v=72', 'formations.js?v=8', 'tabs.js?v=17']) {
+  for (const f of ['data.js?v=21', 'gamescore.js', 'goalies.js', 'zones-v5.js?v=3', 'goalie-view.js?v=33', 'real-app.js?v=72', 'formations.js?v=8', 'tabs.js?v=18']) {
     const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = f; document.head.appendChild(l);
   }
   // Laddningsruta medan första hämtningen pågår.
@@ -810,10 +810,10 @@
       await load('goalies.js');
     }
     await load('zones-v5.js?v=3');
-    await load('goalie-view.js?v=31');
+    await load('goalie-view.js?v=33');
     await load('real-app.js?v=72');
     await load('formations.js?v=8');
-    await load('tabs.js?v=17');
+    await load('tabs.js?v=18');
     document.documentElement.classList.add('eh-tabs-ready');
     hideLoading();
   }
