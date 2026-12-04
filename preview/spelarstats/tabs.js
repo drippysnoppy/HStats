@@ -5,20 +5,34 @@
   if (new URLSearchParams(location.search).get('embed')) return;
   const $ = (s) => document.querySelector(s);
   const TABS = [
-    ['points', 'Poängligan', 'Points', ['#points', '.points-side']],
     // Spelaranalys ligger under rinkarna på Zoner-sidan; fliken hoppar dit.
     ['zones', 'Zoner', 'Zones', ['.rinkgrid', '#teamAgainst', '.eh-lock-cta', '#analysis', '#formations', '.portraitpanel']],
     ['analysis', 'Spelaranalys', 'Player analysis', [], 'zones', '#analysis'],
     ['goalies', 'Målvakter', 'Goalies', ['#goalies']],
     ['formtrend', 'Formtrend', 'Form trend', ['#formtrend']],
+    ['points', 'Poängligan', 'Points', ['#points', '.points-side']],
   ];
   const en = () => window.__ehLang?.() === 'en';
+  /** Scrolla till ett element, även när sidan ligger i sajtens iframe (då scrollar föräldern). */
+  function scrollToEl(el, offset = 8) {
+    if (!el) return;
+    try {
+      const fr = window.frameElement;
+      if (fr && window.parent !== window) {
+        const top = window.parent.scrollY + fr.getBoundingClientRect().top + el.getBoundingClientRect().top - 88;
+        window.parent.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        return;
+      }
+    } catch {}
+    window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset, behavior: 'smooth' });
+  }
   function show(id, push) {
     const clicked = TABS.find((t) => t[0] === id) || TABS[0];
     const tab = clicked[4] ? TABS.find((t) => t[0] === clicked[4]) : clicked;
     document.documentElement.dataset.tab = tab[0];
     for (const t of TABS) for (const sel of t[3]) document.querySelectorAll(sel).forEach((el) => { el.hidden = t !== tab; });
-    if (clicked[5]) setTimeout(() => { const el = $(clicked[5]), nav = $('.viewbar'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight + 8 : 8), behavior: 'smooth' }); }, 60);
+    // Spelaranalys: hoppa ner dit. Andra flikar (t.ex. Zoner): upp till flikraden.
+    if (push) setTimeout(() => scrollToEl(clicked[5] ? $(clicked[5]) : $('.viewbar')), 60);
     document.querySelectorAll('.anchors a').forEach((a) => {
       const on = a.dataset.tab === clicked[0];
       a.classList.toggle('active', on);
@@ -331,9 +345,9 @@
     pointsHeadLink();
     nav.setAttribute('role', 'tablist');
     nav.innerHTML = TABS.map(([id, sv, eng]) => `<a href="#${id}" role="tab" data-tab="${id}">${en() ? eng : sv}</a>`).join('');
-    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (!TABS.find((t) => t[0] === a.dataset.tab)[5]) window.scrollTo({ top: nav.getBoundingClientRect().top + scrollY - 8 }); show(a.dataset.tab, true); }));
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(a.dataset.tab, true); }));
     const start = location.hash.slice(1);
-    show(TABS.some((t) => t[0] === start) ? start : 'points', false);
+    show(TABS.some((t) => t[0] === start) ? start : 'zones', false);
   }
   window.EH_TABS = { show };
   build();
