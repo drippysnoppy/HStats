@@ -1,0 +1,33 @@
+function goalieLeagueRows(){return (window.GOALIE_DATA?.rows||[]).filter(r=>r.league===st.league)}
+function goalieRows(){const team=$('#goalieTeam')?.value||'all';return goalieLeagueRows().filter(r=>team==='all'||r.team===team)}
+function savePct(r){return r&&r.shots>0&&r.saves>=0&&r.saves<=r.shots?r.saves/r.shots*100:null}
+function goalieOptions(){
+ const all=(window.GOALIE_DATA?.goalies||[]).filter(r=>r.league===st.league),teamSelect=$('#goalieTeam'),leagueChanged=teamSelect.dataset.league!==st.league,previousTeam=leagueChanged?'all':teamSelect.value||'all',teams=[...new Set(all.map(r=>r.team))].sort((a,b)=>a.localeCompare(b,'sv'));
+ teamSelect.innerHTML='<option value="all">Alla lag</option>'+teams.map(t=>`<option>${esc(t)}</option>`).join('');teamSelect.value=teams.includes(previousTeam)?previousTeam:'all';teamSelect.dataset.league=st.league;
+ const list=all.filter(r=>teamSelect.value==='all'||r.team===teamSelect.value).sort((a,b)=>a.name.localeCompare(b.name,'sv')),goalieSelect=$('#goalieSelect'),previousGoalie=leagueChanged?'all':goalieSelect.value||'all';
+ goalieSelect.innerHTML='<option value="all">Alla målvakter · zonledare</option>'+list.map(r=>`<option value="${esc(r.key)}">${esc(r.name)} · ${esc(r.team)}</option>`).join('');goalieSelect.value=list.some(r=>r.key===previousGoalie)?previousGoalie:'all';
+}
+function goalieRink(){
+ const data=window.GOALIE_DATA,leagueRows=goalieLeagueRows(),rows=goalieRows(),min=+$('#goalieMin').value,selected=$('#goalieSelect').value,metric=$('#goalieMetric').value,team=$('#goalieTeam').value,c=data.coverage[st.league];
+ const gp=new Map((data.goalies||[]).map(g=>[g.key,+g.games||0])),pg=(n,r)=>{const g=gp.get(r.goalie_key);return g>0?n/g:null};
+ // Per match: skott emot och räddningar delat med målvaktens matcher, så den som spelat mest inte vinner automatiskt.
+ const val=(r,by=metric)=>by==='sv'?savePct(r):by==='saves'?r.saves:by==='shots_pg'?pg(r.shots,r):by==='saves_pg'?pg(r.saves,r):r.shots;
+ const dec=metric==='sv'||metric==='shots_pg'||metric==='saves_pg'?(metric==='sv'?1:2):0;
+ const ranked=(id,by=metric)=>rows.filter(r=>r.zone===id&&r.shots>=min).sort((a,b)=>val(b,by)-val(a,by)||savePct(b)-savePct(a)||b.shots-a.shots||a.player_name.localeCompare(b.player_name,'sv'));
+ const league=id=>{const a=leagueRows.filter(r=>r.zone===id);return {shots:a.reduce((s,r)=>s+r.shots,0),saves:a.reduce((s,r)=>s+r.saves,0)}};
+ $('#goalieCoverage').textContent=`${st.league}${team==='all'?'':' · '+team} · säsongen 26/27`;
+ $('#goalieNote').textContent='Räddnings% = totala räddningar / totala skott på mål (alla spelformer). Varje skott kopplas till målvakten som stod i mål vid skottillfället. Lagfiltret visar endast lagets målvakter medan ligasnittet ligger kvar som jämförelse.';
+ drawRink('#goalieRink',([id,label,path,x,y])=>{const list=ranked(id),r=selected==='all'?list[0]:rows.find(r=>r.zone===id&&r.goalie_key===selected),avg=league(id);let labels;
+  if(r&&r.shots>=min)labels=zoneLabels({r,x,y:y-8,name:r.player_name.split(' ').at(-1),value:f(val(r),dec)+(metric==='sv'?'%':''),metricLabel:metric==='sv'?'RÄDDN. %':metric==='shots'?'SKOTT EMOT':metric==='shots_pg'?'SKOTT EMOT/MATCH':metric==='saves_pg'?'RÄDDN./MATCH':'RÄDDNINGAR',avg:`Ligan ${f(savePct(avg),1)} %`,small:r.shots<5});
+  else labels=`<text class="goalie-empty" x="${x}" y="${y}" text-anchor="middle">${r||rows.some(q=>q.zone===id)?'För få skott':'Inget underlag'}</text><text class="zone-team" x="${x}" y="${y+19}" text-anchor="middle">${r?r.shots+' skott · minst '+min:'Minst '+min+' skott krävs'}</text>`;
+  return {path:`<path class="zone" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(label)}" data-goaliezone="${id}" d="${path}"/>`,labels};
+ });
+ $('#goalieRink .rink-end-label').textContent='SKOTT MOT MÅLVAKTEN';
+ function details(id){
+  const sortBy=st.goaliesort||'sv',list=ranked(id,sortBy),avg=league(id),all=rows.filter(r=>r.zone===id),rest=all.filter(r=>r.shots<min).sort((a,b)=>val(b,sortBy)-val(a,sortBy)||savePct(b)-savePct(a)||b.shots-a.shots);
+  $('#goalieDetail').innerHTML=`<div class="goalie-detail-heading"><div class="goalie-detail-top"><span class="eyebrow">MÅLVAKTER I ZONEN</span><label>Sortera <select id="goalieSort" aria-label="Sortera målvakterna i zonen"><option value="sv">Räddn. %</option><option value="shots">Skott emot</option><option value="saves">Räddningar</option></select></label></div><h3>${Z.find(z=>z[0]===id)[1]}</h3><p>Ligasnitt <strong>${f(savePct(avg),1)} %</strong> · ${avg.saves} räddningar på ${avg.shots} skott</p></div><div class="goalie-list-head"><span>Målvakt</span><span>Räddn. / skott</span><span>Räddn. %</span></div><div class="goalie-ranking">${list.map((r,i)=>`<div class="goalie-rank-row${r.goalie_key===selected?' chosen':''}"><span class="gk-identity"><span class="gk-rank">${i+1}</span>${logo(r.team)?`<img src="${logo(r.team)}" alt="">`:''}<span><b>${esc(r.player_name)}</b><small>${esc(r.team)}${r.shots<5?' · litet underlag':''}</small></span></span><span>${r.saves} / ${r.shots}</span><strong>${f(savePct(r),1)}<small>%</small></strong></div>`).join('')||'<p class="gk-empty">Ingen når minimikravet. Välj färre skott för att visa ett mindre underlag.</p>'}${rest.length?`<details class="gk-rest"><summary>${rest.length} målvakter under minimikravet</summary>${rest.map(r=>`<p>${esc(r.player_name)} · ${r.saves}/${r.shots} · ${f(savePct(r),1)} %</p>`).join('')}</details>`:''}</div><p class="coverage">Sorterat på ${sortBy==='sv'?'räddningsprocent':sortBy==='saves'?'räddningar':'skott emot'}. Vid lika värde: ${sortBy==='sv'?'flest skott':'räddningsprocent, sedan flest skott'}. Ligasnittet omfattar hela ligans underlag.</p>`;
+  $('#goalieSort').value=sortBy;$('#goalieSort').onchange=e=>{st.goaliesort=e.target.value;details(id)};
+ }
+ $('#goalieRink').querySelectorAll('[data-goaliezone]').forEach(el=>wire(el,()=>{$('#goalieRink').dataset.active=el.dataset.goaliezone;details(el.dataset.goaliezone)}));
+ const active=$('#goalieRink').dataset.active||'slot',el=$('#goalieRink').querySelector(`[data-goaliezone="${active}"]`);if(el){el.classList.add('selected');el.setAttribute('aria-pressed','true');details(active)}
+}

@@ -1,0 +1,71 @@
+/* Flikar: en sektion åt gången i full bredd */
+html[data-tab] .dashboard [hidden],html[data-tab] .dashboard[hidden]{display:none!important}
+html[data-tab] .dashboard{display:block}
+html[data-tab] .dashboard>*{margin-bottom:20px}
+html[data-tab] .rinkgrid{display:block}
+html[data-tab] .rinkgrid>.panel{margin-bottom:20px}
+.viewbar{position:sticky;top:0;z-index:20;background:var(--bg)}
+.anchors a{color:#c9d0db;font-weight:600;border-bottom:2px solid transparent}
+.anchors a:first-child{color:#c9d0db;border-bottom-color:transparent}
+.anchors a.active,.anchors a.active:first-child{color:#fff;border-bottom-color:var(--red)}
+/* Zoner: rinken till vänster, topplistan för vald zon till höger (ingen tom yta under) */
+@media(min-width:980px){
+  html[data-tab=zones] #zones .rinklayout{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:28px;align-items:start}
+  html[data-tab=zones] .rinkgrid.team-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:20px;align-items:start}
+  html[data-tab=zones] .rinkgrid.team-pair>#zones,html[data-tab=zones] .rinkgrid.team-pair>.eh-lock-cta{grid-column:1 / -1}
+  html[data-tab=zones] .rinkgrid.team-pair>.panel{margin-bottom:0}
+  html[data-tab=zones] .rinkgrid.team-pair>.eh-team-zones,html[data-tab=zones] .rinkgrid.team-pair>.panel:not(#zones):not(#teamAgainst){grid-column:1}
+  html[data-tab=zones] .rinkgrid.team-pair>#teamAgainst{grid-column:2;grid-row:auto}
+  html[data-tab=zones] #teamAgainst .against-layout{display:block}
+}
+.zone-side .rinkdetail{margin-top:0}
+.zone-pick{cursor:pointer;border-radius:6px}
+.zone-pick:hover,.zone-pick:focus-visible{background:#1c2633;outline:none}
+/* Topplistan för vald zon: hög och läsbar */
+html[data-tab=zones] .zone-player-list{max-height:520px}
+html[data-tab=zones] .zone-list-heading b{font:800 22px 'Barlow Condensed',sans-serif;letter-spacing:.3px;color:#fff}
+html[data-tab=zones] .zone-player-list [role=listitem]{padding:10px 8px;font-size:14px}
+html[data-tab=zones] .zone-player-name{color:#fff;font-weight:600}
+html[data-tab=zones] .zone-player-name small{color:#c9d0db;font-size:12px}
+html[data-tab=zones] .zone-player-list strong{font:800 22px 'Barlow Condensed',sans-serif;color:#f3d38a;min-width:36px;text-align:right}
+
+/* Vit is som Live Hub-rinken */
+.rink-board{fill:#eef3f8!important;stroke:#1e293b!important;stroke-width:3!important}
+.rink-end-label{fill:#64748b!important}
+.rink .zone{fill:#ffffff;fill-opacity:.0;stroke:#64748b;stroke-opacity:.55;stroke-width:1.3}
+.rink .zone:hover,.rink .zone:focus-visible{fill:#2563eb;fill-opacity:.08;stroke:#1d4ed8;stroke-opacity:.9;stroke-width:2;filter:none}
+.rink .zone.selected{fill:#e23636;fill-opacity:.1;stroke:#c8102e;stroke-opacity:1;stroke-width:2.4}
+.rink .faceoff-circle,.rink .faceoff-hash{stroke:#c8102e;opacity:.55}
+.rink .faceoff-dot{fill:#c8102e;fill-opacity:.7}
+.rink .goal-line{stroke:#c8102e;opacity:.7}
+.rink .crease{fill:#bfe3ff;fill-opacity:.85;stroke:#c8102e;stroke-opacity:.8}
+.rink .goal-frame{stroke:#c8102e}
+.rink .blue-line{stroke:#1d4ed8;opacity:.9}
+svg.rink text.zone-number,svg.rink text.zone-name{fill:#0f172a!important}
+svg.rink text.zone-metric,svg.rink text.zone-team,svg.rink text.zone-average,svg.rink text.zone-low{fill:#334155!important}
+.rink .zone-empty-label{fill:#475569}
+.rink .logo-halo{fill:#ffffff;fill-opacity:.9;stroke:#cbd5e1;stroke-opacity:1}
+.zone-logo{filter:none}
+
+/* Kopiera-knappen bara för admin */
+.copy-visual{display:none!important}
+html.eh-admin .copy-visual{display:inline-flex!important}
+/* Lagens två rinkar: rubrik, knappar och filter på samma nivå */
+.team-pair>.panel .sectionhead{min-height:76px}
+.team-pair #teamAgainst .sectionhead .eyebrow,.team-pair .zone-against-intro{display:none}
+.team-pair .sectionhead h2{font-size:24px;white-space:nowrap}
+.team-pair .teammetrics{display:flex;margin-left:24px;margin-right:24px}
+.team-pair .teammetrics button{flex:1}
+/* Stor logga i zonen, siffran stort över */
+.rink .bg-logo{opacity:.17}
+.rink .zone-content.big-logo .zone-logo,.rink .zone-content.big-logo .logo-halo{display:none}
+.rink .zone-content.big-logo text.zone-number{font-size:34px}
+.zone-main .zone-player-summary{margin-top:14px}
+
+/* Poängligan: topp 15 + knapp */
+#points .tablewrap.is-compact{max-height:none}
+#points .tablewrap.is-compact tbody tr:nth-child(n+16){display:none}
+.points-more{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px 18px}
+.points-toggle{background:#1a2230;border:1px solid #344055;color:#fff;border-radius:8px;padding:10px 16px;font-weight:700;font-size:13px}
+.points-toggle:hover{border-color:var(--red)}
+.points-toplist{color:#f3d38a;font-weight:700;font-size:13px}
