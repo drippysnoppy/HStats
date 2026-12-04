@@ -42,10 +42,28 @@
     return out;
   }
 
+  // Formtrend-filen (xG per match) ligger bakom medlemskap i member-tools. Medlemmar läser den med sin token;
+  // gratis får GameScore från den publika topplistefilen i stället.
+  async function memberToolText(file) {
+    const tok = authToken();
+    if (tok && tok !== KEY) {
+      const r = await fetch(`${URL_BASE}/storage/v1/object/authenticated/member-tools/tools/${file}?v=${bust}`, { headers: { apikey: KEY, Authorization: `Bearer ${tok}` } });
+      if (r.ok) return r.text();
+    }
+    const pub = await fetch(`${URL_BASE}/storage/v1/object/public/graph-images/tools/${file}?v=${bust}`);
+    if (pub.ok) return pub.text();
+    throw new Error(file);
+  }
+  window.__ehMemberToolText = memberToolText;
+  async function publicGsDb(file) {
+    const league = file.startsWith('ha') ? 'HA' : 'SHL';
+    const j = await (await fetch(`${URL_BASE}/storage/v1/object/public/graph-images/tools/leader-gamescore-${SEASON.replace('/', '-')}.json?v=${bust}`)).json();
+    return (j.players || []).filter((p) => p.league === league && p.pos !== 'G' && p.gp > 0)
+      .map((p) => ({ id: `${league}|${p.team}|${p.name}`, n: p.name, t: p.team, m: p.gp, ags: p.gs / p.gp, data: [] }));
+  }
   async function trackerDb(file) {
-    const res = await fetch(`${URL_BASE}/storage/v1/object/public/graph-images/tools/${file}?v=${bust}`);
-    if (!res.ok) throw new Error(file);
-    const html = await res.text();
+    let html;
+    try { html = await memberToolText(file); } catch { return publicGsDb(file); }
     const m = html.match(/const DB=(\[[\s\S]*?\]);\s*\n/);
     if (!m) throw new Error('DB saknas i ' + file);
     return JSON.parse(m[1]);
@@ -500,7 +518,8 @@
     try {
       const [tps, pz, tz, box, shl, ha, previousTps, workbookHa, matches] = await Promise.all([
         Promise.all([fetchAll('team_player_stats', TPS_COLUMNS, '&player_name=not.ilike.noname*'), skaterXg(SEASON)]).then(([rows, xg]) => withXg(rows, xg)),
-        fetchAll('player_zone_stats_v5', '*'),
+        // Gratis får bara mål per zon (RPC); hela tabellen kräver medlemskap.
+        fetchAll('player_zone_stats_v5', '*').catch(() => []).then(async (rows) => rows.length ? rows : (await (await rpc('get_player_zone_goals_v5')).json()).map((r) => ({ ...r, shots: 0, attempts: 0 }))).catch(() => []),
         fetchAll('team_zone_stats_v5', '*').catch(() => []), // låst för gratisbesökare
         fetchAll('ha_box_scores', 'player_name,team,goals,assists,ppg,sog,shots_wide').catch(() => []),
         trackerDb('shl_spelartracker.html').catch(() => []),
@@ -514,7 +533,9 @@
       // Skottförsök per spelare = summan av alla registrerade skottförsök (Hudl: mål, räddningar,
       // missar, täckta) i alla zoner, inklusive skott bortom blålinjen. Samma underlag som zonkartan.
       const attTotals = new Map();
-      for (const r of pz) {
+      const freeZones = pz.length && pz.every((r) => !(Number(r.attempts) > 0));
+      const totalsSrc = freeZones ? await rpc('get_player_shot_totals_v5').then((r) => r.json()).catch(() => []) : pz;
+      for (const r of totalsSrc) {
         const k = `${r.league}|${offKey(r.team, r.player_name)}|${r.strength}`;
         const a = attTotals.get(k) || { att: 0, sog: 0, goals: 0 };
         a.att += Number(r.attempts) || 0; a.sog += Number(r.shots) || 0; a.goals += Number(r.goals) || 0;
@@ -782,8 +803,8 @@
     }
     await load('zones-v5.js?v=3');
     await load('goalie-view.js?v=27');
-    await load('real-app.js?v=71');
-    await load('formations.js?v=7');
+    await load('real-app.js?v=72');
+    await load('formations.js?v=8');
     await load('tabs.js?v=14');
     hideLoading();
   }
