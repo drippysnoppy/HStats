@@ -500,6 +500,12 @@
   const goalieZoneXgPromise = rpc('get_goalie_zone_xg_v5').catch(() => null);
   const goalieStrengthPromise = rpc('get_goalie_strength_stats').catch((e) => ({ ok: false, status: String(e) }));
 
+  // Om något går fel: visa sidan ändå efter en stund.
+  setTimeout(() => document.documentElement.classList.add('eh-tabs-ready'), 12000);
+  // Hämta appens skript parallellt med datan (de körs ändå i ordning när datan är klar).
+  for (const f of ['data.js?v=21', 'gamescore.js', 'goalies.js', 'zones-v5.js?v=3', 'goalie-view.js?v=31', 'real-app.js?v=72', 'formations.js?v=8', 'tabs.js?v=17']) {
+    const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = f; document.head.appendChild(l);
+  }
   // Laddningsruta medan första hämtningen pågår.
   function showLoading() {
     const el = document.createElement('div');
@@ -522,8 +528,9 @@
         fetchAll('player_zone_stats_v5', '*').catch(() => []).then(async (rows) => rows.length ? rows : (await (await rpc('get_player_zone_goals_v5')).json()).map((r) => ({ ...r, shots: 0, attempts: 0 }))).catch(() => []),
         fetchAll('team_zone_stats_v5', '*').catch(() => []), // låst för gratisbesökare
         fetchAll('ha_box_scores', 'player_name,team,goals,assists,ppg,sog,shots_wide').catch(() => []),
-        trackerDb('shl_spelartracker.html').catch(() => []),
-        trackerDb('ha_spelartracker.html').catch(() => []),
+        // GameScore per spelare från den lilla topplistefilen (samma snitt) – inte hela Formtrend-filen på flera MB.
+        publicGsDb('shl_spelartracker.html').catch(() => []),
+        publicGsDb('ha_spelartracker.html').catch(() => []),
         Promise.all([fetchAll('team_player_stats', TPS_COLUMNS, '&player_name=not.ilike.noname*', PREVIOUS_SEASON), skaterXg(PREVIOUS_SEASON)]).then(([rows, xg]) => withXg(rows, xg)).catch(() => []),
         haWorkbookPromise,
         fetchAll('team_matches', 'id,league,match_id,home_team,away_team,home_score,away_score,status', '&status=eq.finished').catch(() => []),
@@ -803,10 +810,11 @@
       await load('goalies.js');
     }
     await load('zones-v5.js?v=3');
-    await load('goalie-view.js?v=30');
+    await load('goalie-view.js?v=31');
     await load('real-app.js?v=72');
     await load('formations.js?v=8');
-    await load('tabs.js?v=16');
+    await load('tabs.js?v=17');
+    document.documentElement.classList.add('eh-tabs-ready');
     hideLoading();
   }
 

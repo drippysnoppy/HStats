@@ -2,7 +2,7 @@
 /* Spelarstats i flikar (godkänd idé 30/11): Poäng · Zoner · Spelaranalys · Målvakter · Formtrend.
    Varje flik är en egen sida i full bredd. Inbäddningar (?embed=…) påverkas inte. */
 (function () {
-  if (new URLSearchParams(location.search).get('embed')) return;
+  if (new URLSearchParams(location.search).get('embed')) { document.documentElement.classList.add('eh-tabs-ready'); return; }
   const $ = (s) => document.querySelector(s);
   const TABS = [
     // Spelaranalys ligger under rinkarna på Zoner-sidan; fliken hoppar dit.
@@ -484,6 +484,7 @@
     zoneCopy();
     pointsHeadLink();
     freeAccess();
+    document.documentElement.classList.add('eh-tabs-ready');
     window.addEventListener('eh-access-change', freeAccess);
     setTimeout(freeAccess, 300);
     nav.setAttribute('role', 'tablist');
