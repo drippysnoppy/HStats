@@ -267,10 +267,10 @@
       if (!pctM) g.fillText(`${en() ? 'TOTAL' : 'TOTALT'}: ${f(tot, 0)} ${metric}`, W / 2, listTop + 20);
     }
     // Vattenmärke: mörk list, vit text (en färg)
-    g.fillStyle = '#e23636'; g.fillRect(0, H - 80, W, 80);
-    g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.font = `800 40px ${BC}`;
-    if ('letterSpacing' in g) g.letterSpacing = '4px';
-    g.fillText('EXPECTEDHOCKEY.SE', W / 2, H - 26);
+    g.fillStyle = '#e23636'; g.fillRect(0, H - 96, W, 96);
+    g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.font = `800 58px ${BC}`;
+    if ('letterSpacing' in g) g.letterSpacing = '5px';
+    g.fillText('EXPECTEDHOCKEY.SE', W / 2, H - 28);
     return new Promise((res) => c.toBlob(res, 'image/png'));
   }
   function zoneCopy() {
