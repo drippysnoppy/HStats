@@ -780,7 +780,7 @@
       await load('goalies.js');
     }
     await load('zones-v5.js?v=2');
-    await load('goalie-view.js?v=23');
+    await load('goalie-view.js?v=24');
     await load('real-app.js?v=66');
     await load('formations.js?v=7');
     await load('tabs.js?v=6');

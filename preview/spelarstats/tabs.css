@@ -166,3 +166,6 @@ a.ps-card h3 span{color:#fff}
   .zone-team-select{min-width:0;width:100%}
 }
 .goalie-toolbar .goalie-strength{display:inline-flex}
+.goalie-pergame{display:inline-flex;align-items:center;gap:6px;color:#e6ebf2;font-size:12px;font-weight:600;cursor:pointer}
+.goalie-pergame input{width:16px;height:16px;min-height:0;accent-color:#e23636}
+.goalie-pergame[hidden]{display:none!important}

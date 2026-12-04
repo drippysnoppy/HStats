@@ -10,11 +10,13 @@ function goalieOptions(){
 }
 function goalieRink(){
  st.goaliestrength??='all';const five=st.goaliestrength==='5v5';
+ {const m=$('#goalieMetric').value,pgBox=$('#goaliePerGame');if(pgBox){pgBox.closest('label').hidden=!(m==='shots'||m==='saves');if(!pgBox.dataset.wired){pgBox.dataset.wired='1';pgBox.onchange=goalieRink}}}
  const data=window.GOALIE_DATA,leagueRows=goalieLeagueRows(),rows=goalieRows(),min=+$('#goalieMin').value,selected=$('#goalieSelect').value,metric=$('#goalieMetric').value,team=$('#goalieTeam').value,c=data.coverage[st.league];
  const gp=new Map((data.goalies||[]).map(g=>[g.key,+g.games||0])),pg=(n,r)=>{const g=gp.get(r.goalie_key);return g>0?n/g:null};
  // Per match: skott emot och räddningar delat med målvaktens matcher, så den som spelat mest inte vinner automatiskt.
- const val=(r,by=metric)=>by==='gsax'?gsax(r):by==='sv'?savePct(r):by==='saves'?r.saves:by==='shots_pg'?pg(r.shots,r):by==='saves_pg'?pg(r.saves,r):r.shots;
- const dec=metric==='sv'?1:metric==='shots_pg'||metric==='saves_pg'||metric==='gsax'?2:0,fmtVal=(r,by=metric)=>{const v=val(r,by);return v==null?'—':(by==='gsax'&&v>0?'+':'')+f(v,by==='sv'?1:by==='gsax'||by==='shots_pg'||by==='saves_pg'?2:0)+(by==='sv'?'%':'')};
+ const perGame=$('#goaliePerGame')?.checked!==false;
+ const val=(r,by=metric)=>by==='gsax'?gsax(r):by==='sv'?savePct(r):perGame&&by==='shots'?pg(r.shots,r):perGame&&by==='saves'?pg(r.saves,r):by==='saves'?r.saves:by==='shots_pg'?pg(r.shots,r):by==='saves_pg'?pg(r.saves,r):r.shots;
+ const decOf=by=>by==='sv'?1:by==='gsax'||(perGame&&(by==='shots'||by==='saves'))?2:0,dec=decOf(metric),fmtVal=(r,by=metric)=>{const v=val(r,by);return v==null?'—':(by==='gsax'&&v>0?'+':'')+f(v,decOf(by))+(by==='sv'?'%':'')};
  const noXg=metric==='gsax'&&!data.hasXg;
  {const go=$('#goalieMetric option[value="gsax"]');if(go)go.textContent=data.hasXg?'GSAx':'GSAx (medlem)';}
  const ranked=(id,by=metric)=>rows.filter(r=>r.zone===id&&r.shots>=min&&(by!=='gsax'||gsax(r)!=null)).sort((a,b)=>(val(b,by)??-1e9)-(val(a,by)??-1e9)||savePct(b)-savePct(a)||b.shots-a.shots||a.player_name.localeCompare(b.player_name,'sv'));
@@ -22,7 +24,7 @@ function goalieRink(){
  $('#goalieCoverage').textContent=noXg?'GSAx per zon är för medlemmar (Andra kedjan och uppåt).':`${st.league}${team==='all'?'':' · '+team}${five?' · 5v5':' · alla spelformer'} · säsongen 26/27`;
  $('#goalieNote').textContent=(metric==='gsax'?'GSAx = förväntade mål emot (xGA, vår xG-modell) minus insläppta mål i zonen. Plus = räddat mer än förväntat. Tom bur räknas inte. ':'')+(five?'Räddnings% = räddningar / skott på mål vid 5v5.':'Räddnings% = totala räddningar / totala skott på mål (alla spelformer).')+' Varje skott kopplas till målvakten som stod i mål vid skottillfället. Lagfiltret visar endast lagets målvakter medan ligasnittet ligger kvar som jämförelse.';
  drawRink('#goalieRink',([id,label,path,x,y])=>{const list=ranked(id),r=selected==='all'?list[0]:rows.find(r=>r.zone===id&&r.goalie_key===selected),avg=league(id);let labels;
-  if(r&&r.shots>=min)labels=zoneLabels({r,x,y:y-8,name:r.player_name.split(' ').at(-1),value:fmtVal(r),metricLabel:metric==='gsax'?'GSAX':metric==='sv'?'RÄDDN. %':metric==='shots'?'SKOTT EMOT':metric==='shots_pg'?'SKOTT EMOT/MATCH':metric==='saves_pg'?'RÄDDN./MATCH':'RÄDDNINGAR',avg:`Ligan ${f(savePct(avg),1)} %`,small:r.shots<5});
+  if(r&&r.shots>=min)labels=zoneLabels({r,x,y:y-8,name:r.player_name.split(' ').at(-1),value:fmtVal(r),metricLabel:metric==='gsax'?'GSAX':metric==='sv'?'RÄDDN. %':metric==='shots'?(perGame?'SKOTT EMOT/MATCH':'SKOTT EMOT'):(perGame?'RÄDDN./MATCH':'RÄDDNINGAR'),avg:`Ligan ${f(savePct(avg),1)} %`,small:r.shots<5});
   else if(noXg)labels=`<text class="goalie-empty" x="${x}" y="${y+6}" text-anchor="middle">GSAX · MEDLEM</text>`;
   else labels=`<text class="goalie-empty" x="${x}" y="${y}" text-anchor="middle">${r||rows.some(q=>q.zone===id)?'För få skott':'Inget underlag'}</text><text class="zone-team" x="${x}" y="${y+19}" text-anchor="middle">${r?r.shots+' skott · minst '+min:'Minst '+min+' skott krävs'}</text>`;
   return {path:`<path class="zone" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(label)}" data-goaliezone="${id}" d="${path}"/>`,labels};
