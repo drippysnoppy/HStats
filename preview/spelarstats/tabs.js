@@ -69,6 +69,27 @@
     const grid = $('.rinkgrid'), against = $('#teamAgainst');
     if (grid && against && against.parentElement !== grid) { grid.appendChild(against); grid.classList.add('team-pair'); }
   }
+  /** Loggor har olika mycket färg (Djurgården är tunn och ljus, Luleå mörk och fylld). Räkna fram en faktor så att alla syns lika mycket i bakgrunden. */
+  const alphaCache = new Map();
+  function logoBoost(url) {
+    if (!url) return Promise.resolve(1);
+    if (!alphaCache.has(url)) alphaCache.set(url, new Promise((res) => {
+      const im = new Image();
+      im.onload = () => {
+        try {
+          const c = document.createElement('canvas'); c.width = c.height = 100;
+          const g = c.getContext('2d'), k = 100 / Math.max(im.naturalWidth || 1, im.naturalHeight || 1);
+          g.drawImage(im, 0, 0, im.naturalWidth * k, im.naturalHeight * k);
+          const d = g.getImageData(0, 0, 100, 100).data; let ink = 0;
+          for (let i = 0; i < d.length; i += 4) ink += (d[i + 3] / 255) * (1 - (d[i] + d[i + 1] + d[i + 2]) / 765);
+          ink = ink / 10000 * 100;
+          res(Math.max(0.7, Math.min(2.2, 35 / Math.max(ink, 1))));
+        } catch { res(1); }
+      };
+      im.onerror = () => res(1); im.src = url;
+    }));
+    return alphaCache.get(url);
+  }
   /** Zonledarens logga fyller hela zonen (svagt), siffran står stort i mitten. */
   function bigLogos(svg) {
     if (!svg || svg.dataset.bigBusy) return;
@@ -107,6 +128,7 @@
       big.setAttribute('width', size); big.setAttribute('height', size); big.setAttribute('clip-path', `url(#${id})`);
       big.setAttribute('pointer-events', 'none'); big.setAttribute('preserveAspectRatio', 'xMidYMid meet');
       path.after(big);
+      logoBoost(img.getAttribute('href')).then((b) => { big.style.opacity = String(Math.min(0.32, 0.14 * b)); });
       g.classList.add('big-logo');
       const x = name.getAttribute('x');
       g.querySelectorAll('text.zone-number,text.zone-metric').forEach((t) => t.setAttribute('x', x));
@@ -251,8 +273,8 @@
     // Stora loggor i zonerna (inte när ett lag är valt)
     if (spec.zoneLogos) {
       const imgs = await Promise.all(rows.map((z) => (z.r ? loadImg(logo(z.r.team)) : null)));
-      rows.forEach((z, i) => {
-        const im = imgs[i]; if (!im) return;
+      for (let i = 0; i < rows.length; i++) {
+        const z = rows[i], im = imgs[i]; if (!im) continue;
         const p = new Path2D(z.path);
         const t = document.createElementNS('http://www.w3.org/2000/svg', 'path'); t.setAttribute('d', z.path);
         let svg = document.getElementById('eh-measure');
@@ -262,10 +284,11 @@
         const size = z.id === 'crease' ? b.width * 0.75 : Math.min(b.width, b.height) * 0.95;
         const k = size / Math.max(im.naturalWidth || 1, im.naturalHeight || 1), iw = (im.naturalWidth || 1) * k, ih = (im.naturalHeight || 1) * k;
         const cy = z.id === 'crease' ? b.y + b.height * 0.55 : b.y + b.height / 2;
-        g.save(); g.clip(p); g.globalAlpha = 0.16;
+        const boost = await logoBoost(im.src);
+        g.save(); g.clip(p); g.globalAlpha = Math.min(0.34, 0.16 * boost);
         g.drawImage(im, b.x + b.width / 2 - iw / 2, cy - ih / 2, iw, ih);
         g.restore();
-      });
+      }
     }
     // Zonlinjer med blått sken
     g.shadowColor = 'rgba(46,120,230,.55)'; g.shadowBlur = 10;
