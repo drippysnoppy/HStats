@@ -6,22 +6,25 @@
   const $ = (s) => document.querySelector(s);
   const TABS = [
     ['points', 'Poängligan', 'Points', ['#points']],
-    ['analysis', 'Spelaranalys', 'Player analysis', ['#analysis', '#formations', '.portraitpanel']],
-    ['zones', 'Zoner', 'Zones', ['.rinkgrid', '#teamAgainst', '.eh-lock-cta']],
+    // Spelaranalys ligger under rinkarna på Zoner-sidan; fliken hoppar dit.
+    ['zones', 'Zoner', 'Zones', ['.rinkgrid', '#teamAgainst', '.eh-lock-cta', '#analysis', '#formations', '.portraitpanel']],
+    ['analysis', 'Spelaranalys', 'Player analysis', [], 'zones', '#analysis'],
     ['goalies', 'Målvakter', 'Goalies', ['#goalies']],
     ['formtrend', 'Formtrend', 'Form trend', ['#formtrend']],
   ];
   const en = () => window.__ehLang?.() === 'en';
   function show(id, push) {
-    const tab = TABS.find((t) => t[0] === id) || TABS[0];
+    const clicked = TABS.find((t) => t[0] === id) || TABS[0];
+    const tab = clicked[4] ? TABS.find((t) => t[0] === clicked[4]) : clicked;
     document.documentElement.dataset.tab = tab[0];
     for (const t of TABS) for (const sel of t[3]) document.querySelectorAll(sel).forEach((el) => { el.hidden = t !== tab; });
+    if (clicked[5]) setTimeout(() => { const el = $(clicked[5]), nav = $('.viewbar'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight + 8 : 8), behavior: 'smooth' }); }, 60);
     document.querySelectorAll('.anchors a').forEach((a) => {
-      const on = a.dataset.tab === tab[0];
+      const on = a.dataset.tab === clicked[0];
       a.classList.toggle('active', on);
       a.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    if (push) history.replaceState(null, '', '#' + tab[0]);
+    if (push) history.replaceState(null, '', '#' + clicked[0]);
     window.dispatchEvent(new Event('resize'));
     // Loggorna räknas ut när fliken syns (dolda rinkar har ingen storlek).
     setTimeout(() => document.querySelectorAll('svg.rink').forEach((svg) => { if (svg.getBoundingClientRect().width) bigLogos(svg); }), 30);
@@ -108,7 +111,7 @@
     $('#tbody')?.addEventListener('click', (e) => { if (e.target.closest('tr[data-pname]')) show('zones', true); });
     nav.setAttribute('role', 'tablist');
     nav.innerHTML = TABS.map(([id, sv, eng]) => `<a href="#${id}" role="tab" data-tab="${id}">${en() ? eng : sv}</a>`).join('');
-    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(a.dataset.tab, true); window.scrollTo({ top: nav.getBoundingClientRect().top + scrollY - 8 }); }));
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (!TABS.find((t) => t[0] === a.dataset.tab)[5]) window.scrollTo({ top: nav.getBoundingClientRect().top + scrollY - 8 }); show(a.dataset.tab, true); }));
     const start = location.hash.slice(1);
     show(TABS.some((t) => t[0] === start) ? start : 'points', false);
   }
