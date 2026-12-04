@@ -56,6 +56,13 @@
     if (!svg || svg.dataset.bigBusy) return;
     svg.dataset.bigBusy = '1';
     svg.querySelectorAll('.bg-logo').forEach((n) => n.remove());
+    // Ett lag valt (eller en spelare): ingen logga i varje zon, bara en bredvid rinken.
+    if (svg.id === 'playerRink') {
+      const one = singleTeam();
+      svg.classList.toggle('one-team', !!one);
+      teamBadge(one);
+      if (one) { delete svg.dataset.bigBusy; return; }
+    }
     const paths = [...svg.querySelectorAll('path.zone')];
     const NS = 'http://www.w3.org/2000/svg';
     let defs = svg.querySelector('defs') || svg.insertBefore(document.createElementNS(NS, 'defs'), svg.firstChild);
@@ -79,6 +86,20 @@
       g.querySelectorAll('text.zone-number,text.zone-metric').forEach((t) => t.setAttribute('x', x));
     });
     delete svg.dataset.bigBusy;
+  }
+  function singleTeam() {
+    const t = $('#zoneteam')?.value;
+    if (t && t !== 'all') return t;
+    return (typeof st !== 'undefined' && st.zp && st.zp.team) || null;
+  }
+  function teamBadge(team) {
+    const main = $('#zones .zone-main');
+    if (!main) return;
+    let b = main.querySelector('.zone-team-badge');
+    if (!team) { b?.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.className = 'zone-team-badge'; main.prepend(b); }
+    const url = logo(team);
+    b.innerHTML = (url ? `<img src="${url}" alt="">` : '') + `<span>${esc(team)}</span>`;
   }
   function watchRinks() {
     document.querySelectorAll('svg.rink').forEach((svg) => {
@@ -134,6 +155,139 @@
       return `<section class="ps-card"><h3>${en() ? eng : sv}</h3>${top.map((p, i) => `<div class="ps-row"><span class="ps-rank">${i + 1}</span>${logo(p.team) ? `<img src="${logo(p.team)}" alt="">` : '<span class="ps-nologo"></span>'}<span class="ps-name">${esc(p.name)}<small>${esc(p.team)}</small></span><b>${f === 'plus_minus' && p[f] > 0 ? '+' : ''}${p[f]}</b></div>`).join('')}</section>`;
     }).join('') + `<a class="ps-link" href="/topplistor" target="_top">${en() ? 'All leaderboards' : 'Alla topplistor'} →</a>`;
   }
+  /** KOPIERA i Vem äger zonen?: en egen snygg grafik (ljus rink, siffra + namn per zon, lista, vattenmärke). */
+  function loadImg(src) {
+    return new Promise((res) => { if (!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  }
+  async function zoneGraphic() {
+    const W = 1080, H = 1350, S = 1.5, OX = 90, OY = 200;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    try { await Promise.all([document.fonts.load('800 60px "Barlow Condensed"'), document.fonts.load('italic 800 60px "Barlow Condensed"'), document.fonts.load('700 20px Inter')]); } catch {}
+    const BC = '"Barlow Condensed", "Arial Narrow", sans-serif', NAVY = '#0b2a5b';
+    const strength = playerZoneStrength(), min = +($('#playermin')?.value || 1), pctM = st.metric === 'pct';
+    const team = singleTeam(), player = st.zp;
+    const val = (r) => f(zoneVal(r), pctM ? 1 : 0) + (pctM ? '%' : '');
+    const rows = Z.map(([id, name, path, x, y]) => {
+      let r;
+      if (player) r = zs.find((z) => z.zone === id && z.strength === strength && zkey(z.player_name) === zkey(player.name) && zkey(z.team) === zkey(player.team));
+      else r = rankZones(zsTeam().filter((z) => z.zone === id && z.strength === strength), st.metric, min)[0];
+      if (r && !((+r.attempts || 0) > 0 || r.shots > 0)) r = null;
+      return { id, name, path, x, y, r };
+    });
+    // Bakgrund
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#f5f8fc'); bg.addColorStop(1, '#e4ebf4');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // Rubrik
+    const league = st.league === 'HA' ? 'HOCKEYALLSVENSKAN' : 'SHL';
+    const metric = playerZoneMetricLabel();
+    g.fillStyle = NAVY; g.textAlign = 'center';
+    g.font = `800 78px ${BC}`;
+    g.fillText(player ? player.name.toUpperCase() : (en() ? 'WHO OWNS THE ZONE?' : 'VEM ÄGER ZONEN?'), W / 2, 98);
+    g.font = `800 44px ${BC}`;
+    g.fillText([metric, player ? player.team.toUpperCase() : team ? team.toUpperCase() : league, strength === '5v5' ? '5V5' : '2026/27'].join(' · '), W / 2, 152);
+    if (team || player) {
+      const li = await loadImg(logo(team || player.team));
+      if (li) { g.globalAlpha = 1; g.drawImage(li, W - 150, 40, 100, 100); g.drawImage(li, 50, 40, 100, 100); }
+    }
+    g.save(); g.translate(OX, OY); g.scale(S, S);
+    const board = new Path2D('M120 25H480Q548 25 575 120V530H25V120Q52 25 120 25Z');
+    g.fillStyle = '#ffffff'; g.fill(board); g.clip(board);
+    // Svag rink i bakgrunden
+    g.globalAlpha = 0.28; g.strokeStyle = '#c8102e'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(0, 70); g.lineTo(600, 70); g.stroke();
+    for (const cx of [145, 455]) { g.beginPath(); g.arc(cx, 220, 105, 0, Math.PI * 2); g.stroke(); g.fillStyle = '#c8102e'; g.beginPath(); g.arc(cx, 220, 6, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = '#9fc3ea'; g.beginPath(); g.arc(300, 70, 40, 0, Math.PI); g.fill();
+    g.strokeStyle = '#1d4f91'; g.lineWidth = 8; g.beginPath(); g.moveTo(0, 527); g.lineTo(600, 527); g.stroke();
+    g.globalAlpha = 1;
+    // Stora loggor i zonerna (inte när ett lag är valt)
+    if (!team && !player) {
+      const imgs = await Promise.all(rows.map((z) => (z.r ? loadImg(logo(z.r.team)) : null)));
+      rows.forEach((z, i) => {
+        const im = imgs[i]; if (!im) return;
+        const p = new Path2D(z.path);
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'path'); t.setAttribute('d', z.path);
+        const svg = $('#playerRink'); svg.appendChild(t); const b = t.getBBox(); t.remove();
+        const size = Math.min(b.width, b.height) * 0.95;
+        g.save(); g.clip(p); g.globalAlpha = 0.16;
+        g.drawImage(im, b.x + b.width / 2 - size / 2, b.y + b.height / 2 - size / 2, size, size);
+        g.restore();
+      });
+    }
+    // Zonlinjer med blått sken
+    g.shadowColor = 'rgba(46,120,230,.55)'; g.shadowBlur = 10;
+    g.strokeStyle = '#174a9c'; g.lineWidth = 3.2; g.lineJoin = 'round';
+    rows.forEach((z) => g.stroke(new Path2D(z.path)));
+    g.shadowBlur = 0;
+    g.restore();
+    g.save(); g.translate(OX, OY); g.scale(S, S); g.lineWidth = 4; g.strokeStyle = '#174a9c'; g.stroke(board); g.restore();
+    // Siffror och namn
+    rows.forEach((z) => {
+      const X = OX + z.x * S, Y = OY + (z.y - 8) * S;
+      g.textAlign = 'center';
+      g.lineJoin = 'round';
+      if (!z.r) { g.fillStyle = '#5b6b82'; g.font = `700 30px ${BC}`; g.fillText('—', X, Y + 10); return; }
+      g.font = `italic 800 ${pctM ? 50 : 60}px ${BC}`;
+      g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 8; g.strokeText(val(z.r), X, Y + 8);
+      g.fillStyle = NAVY; g.fillText(val(z.r), X, Y + 8);
+      if (!player) {
+        const nm = z.r.player_name.split(' ').at(-1).toUpperCase();
+        g.font = `800 26px ${BC}`;
+        g.lineWidth = 7; g.strokeText(nm, X, Y + 38); g.fillText(nm, X, Y + 38);
+      }
+    });
+    // Lista under rinken
+    const listTop = OY + 540 * S + 40;
+    g.textAlign = 'left';
+    if (!player) {
+      const cols = 3, colW = (W - 120) / cols;
+      rows.forEach((z, i) => {
+        const cx = 60 + (i % cols) * colW, cy = listTop + Math.floor(i / cols) * 34;
+        if (!z.r) return;
+        g.font = `italic 800 28px ${BC}`; g.fillStyle = '#1d5fbf';
+        const v = val(z.r); g.fillText(v, cx, cy); const w = g.measureText(v + ' ').width;
+        g.font = `800 26px ${BC}`; g.fillStyle = NAVY;
+        const nm = z.r.player_name.split(' ').at(-1).toUpperCase(); g.fillText(nm, cx + w, cy);
+        const w2 = g.measureText(nm + ' ').width;
+        g.font = `700 22px ${BC}`; g.fillStyle = '#334a6b';
+        g.fillText('(' + (z.r.team || '').replace(/ (Hockey|IF|HC|BK|IK|HK)$/, '').toUpperCase() + ')', cx + w + w2, cy);
+      });
+    } else {
+      const tot = rows.reduce((a, z) => a + (z.r ? (+zoneVal(z.r) || 0) : 0), 0);
+      g.textAlign = 'center'; g.font = `800 36px ${BC}`; g.fillStyle = NAVY;
+      if (!pctM) g.fillText(`${en() ? 'TOTAL' : 'TOTALT'}: ${f(tot, 0)} ${metric}`, W / 2, listTop + 20);
+    }
+    // Vattenmärke: mörk list, vit text (en färg)
+    g.fillStyle = '#0b1f3f'; g.fillRect(0, H - 86, W, 86);
+    g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.font = `800 40px ${BC}`;
+    if ('letterSpacing' in g) g.letterSpacing = '4px';
+    g.fillText('EXPECTEDHOCKEY.SE', W / 2, H - 30);
+    return new Promise((res) => c.toBlob(res, 'image/png'));
+  }
+  function zoneCopy() {
+    const btn = document.querySelector('.copy-visual[data-copy-target="#playerRink"]');
+    if (!btn) return;
+    btn.onclick = async () => {
+      const original = btn.textContent; btn.disabled = true; btn.textContent = en() ? 'COPYING…' : 'KOPIERAR…';
+      const png = zoneGraphic();
+      const save = async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(await png); a.download = 'expectedhockey-zonledare.png'; a.click(); };
+      try {
+        if (navigator.clipboard?.write && window.ClipboardItem) { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); btn.textContent = en() ? 'COPIED' : 'KOPIERAD'; }
+        else { await save(); btn.textContent = 'PNG SPARAD'; }
+      } catch { try { await save(); btn.textContent = 'PNG SPARAD'; } catch { btn.textContent = 'FÖRSÖK IGEN'; } }
+      setTimeout(() => { btn.disabled = false; btn.textContent = original; }, 1800);
+    };
+    window.EH_ZONE_GRAPHIC = zoneGraphic;
+  }
+  /** Poängligan: tydlig länk till Topplistor uppe vid rubriken. */
+  function pointsHeadLink() {
+    const head = $('#points .sectionhead');
+    if (!head || head.querySelector('.points-head-link')) return;
+    const a = document.createElement('a');
+    a.className = 'points-head-link'; a.href = '/topplistor'; a.target = '_top';
+    a.textContent = (en() ? 'ALL LEADERBOARDS' : 'TOPPLISTOR') + ' →';
+    head.appendChild(a);
+  }
   function build() {
     const nav = $('.anchors');
     if (!nav) return;
@@ -146,6 +300,9 @@
     if (tb) new MutationObserver(() => pointsSide()).observe(tb, { childList: true });
     // Klick på en spelare i poängligan visar hans zoner: byt till Zoner-fliken.
     $('#tbody')?.addEventListener('click', (e) => { if (e.target.closest('tr[data-pname]')) show('zones', true); });
+    window.addEventListener('eh-zoneteam', () => bigLogos($('#playerRink')));
+    zoneCopy();
+    pointsHeadLink();
     nav.setAttribute('role', 'tablist');
     nav.innerHTML = TABS.map(([id, sv, eng]) => `<a href="#${id}" role="tab" data-tab="${id}">${en() ? eng : sv}</a>`).join('');
     nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (!TABS.find((t) => t[0] === a.dataset.tab)[5]) window.scrollTo({ top: nav.getBoundingClientRect().top + scrollY - 8 }); show(a.dataset.tab, true); }));

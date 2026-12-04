@@ -91,3 +91,19 @@ html[data-tab]:not([data-tab=points]) .points-page>.points-side{display:none}
 /* Tabellen: tätare och inte utdragen över hela skärmen */
 #points table{font-size:13px}
 #points th,#points td{padding-top:8px;padding-bottom:8px}
+/* Zontexten tydlig över loggorna: vit kant runt mörk text */
+#playerRink text.zone-number,#playerRink text.zone-name,#playerRink text.zone-metric{paint-order:stroke;stroke:#fff!important;stroke-linejoin:round}
+#playerRink text.zone-number{stroke-width:6px;fill:#0b2a5b!important;font-style:italic;font-weight:800}
+#playerRink text.zone-name{stroke-width:5px;fill:#0b2a5b!important;font-size:15px!important;font-weight:800!important}
+#playerRink text.zone-metric{stroke-width:4px;fill:#33415c!important;font-weight:700}
+.rink .bg-logo{opacity:.14}
+/* Ett lag valt: inga loggor i zonerna, en logga bredvid rinken */
+#playerRink.one-team .zone-logo,#playerRink.one-team .logo-halo{display:none}
+#zones .zone-main{position:relative}
+.zone-team-badge{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:#fff;font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.zone-team-badge img{width:52px;height:52px;object-fit:contain}
+.zone-team-select{min-width:170px}
+#zones .controls{gap:12px}
+/* Poängligan: länk till topplistor vid rubriken */
+.points-head-link{margin-left:auto;border:1px solid #3b4658;border-radius:6px;padding:8px 12px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.8px}
+.points-head-link:hover{border-color:var(--red);color:#fff}
