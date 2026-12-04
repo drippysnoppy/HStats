@@ -30,6 +30,7 @@
     const clicked = TABS.find((t) => t[0] === id) || TABS[0];
     const tab = clicked[4] ? TABS.find((t) => t[0] === clicked[4]) : clicked;
     document.documentElement.dataset.tab = tab[0];
+    leaderCards(tab[0]);
     for (const t of TABS) for (const sel of t[3]) document.querySelectorAll(sel).forEach((el) => { el.hidden = t !== tab; });
     // Spelaranalys: hoppa ner dit. Andra flikar (t.ex. Zoner): upp till flikraden.
     if (push) setTimeout(() => {
@@ -374,6 +375,47 @@
     a.className = 'points-head-link'; a.href = '/topplistor'; a.target = '_top';
     a.textContent = (en() ? 'ALL LEADERBOARDS' : 'TOPPLISTOR') + ' →';
     head.appendChild(a);
+  }
+  /** Målvaktsfliken: de fyra korten högst upp visar målvakter i stället för utespelare. */
+  let gsFile = null;
+  async function goalieCards() {
+    const box = $('#leaders');
+    if (!box) return;
+    const league = (typeof st !== 'undefined' && st.league) || 'SHL';
+    if (!gsFile) {
+      try { gsFile = await (await fetch('https://vgegubrohcaraocfgjog.supabase.co/storage/v1/object/public/graph-images/tools/leader-gamescore-2026-27.json', { cache: 'no-cache' })).json(); } catch { gsFile = { players: [], best: [] }; }
+    }
+    if (document.documentElement.dataset.tab !== 'goalies') return;
+    const gks = (window.GOALIE_DATA?.goalies || []).filter((g) => g.league === league && g.shots > 0);
+    const maxGp = Math.max(1, ...gks.map((g) => +g.games || 0)), minGp = Math.max(3, Math.round(maxGp * 0.3));
+    const gsPl = (gsFile.players || []).filter((p) => p.pos === 'G' && p.league === league && p.gp > 0);
+    const maxGsGp = Math.max(1, ...gsPl.map((p) => p.gp)), minGsGp = Math.max(3, Math.round(maxGsGp * 0.3));
+    const best = (gsFile.best || []).filter((b) => b.pos === 'G' && b.league === league);
+    const top = (list, v) => list.slice().sort((a, b) => v(b) - v(a))[0];
+    const sv = top(gks.filter((g) => g.games >= minGp), (g) => g.saves / g.shots);
+    const gsm = top(gsPl.filter((p) => p.gp >= minGsGp), (p) => p.gs / p.gp);
+    const bg = top(best, (b) => b.gs);
+    const saves = top(gks, (g) => g.saves);
+    const date = (d) => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' }); };
+    const card = (title, value, unit, name, team, meta) => `<article class="card gk-card"><div class="cardlabel">${title}</div><div class="cardvalue">${value}<small>${unit}</small></div>${logo(team) ? `<img class="cardlogo" src="${logo(team)}" alt="">` : ''}<div class="cardname">${esc(name)}</div><div class="cardteam">${esc(team)} · ${meta}</div></article>`;
+    const empty = (title) => `<article class="card gk-card"><div class="cardlabel">${title}</div><div class="cardvalue">—</div><div class="small">Underlag saknas</div></article>`;
+    box.innerHTML = [
+      sv ? card('Räddnings %', f(sv.saves / sv.shots * 100, 1), '%', sv.name, sv.team, `${sv.games} matcher · minst ${minGp}`) : empty('Räddnings %'),
+      gsm ? card('Game Score / match · målvakt', f(gsm.gs / gsm.gp, 2), 'GS/M', gsm.name, gsm.team, `${gsm.gp} matcher · minst ${minGsGp}`) : empty('Game Score / match'),
+      bg ? card('Bästa match · Game Score', f(bg.gs, 1), 'GS', bg.name, bg.team, `${bg.svs} räddn. mot ${esc(bg.opponent)} · ${date(bg.date)}`) : empty('Bästa match'),
+      saves ? card('Flest räddningar', f(saves.saves, 0), 'RÄDDN.', saves.name, saves.team, `${saves.games} matcher · ${f(saves.saves / saves.shots * 100, 1)} %`) : empty('Flest räddningar'),
+    ].join('');
+  }
+  function leaderCards(tabId) {
+    const box = $('#leaders');
+    if (!box) return;
+    if (!box.dataset.watch) {
+      // Sidan ritar om korten (t.ex. vid ligabyte); på målvaktsfliken byts de tillbaka till målvakter.
+      box.dataset.watch = '1';
+      new MutationObserver(() => { if (document.documentElement.dataset.tab === 'goalies' && !box.querySelector('.gk-card')) goalieCards(); }).observe(box, { childList: true });
+    }
+    if (tabId === 'goalies') goalieCards();
+    else if (box.querySelector('.gk-card') && typeof cards === 'function') cards();
   }
   function build() {
     const nav = $('.anchors');
