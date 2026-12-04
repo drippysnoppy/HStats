@@ -142,24 +142,27 @@ function teamRink(){
     return {path:`<path class="zone${v!=null?'':' zone-empty'}" role="button" tabindex="0" aria-label="${esc(name)}" data-teamzone="${id}" d="${path}"/>`,labels};
   });
   $('#teamRink').querySelectorAll('[data-teamzone]').forEach(el=>wire(el,()=>teamZoneDetail(el.dataset.teamzone)));
-  if(st.teamzone)teamZoneDetail(st.teamzone);
+  if(st.teamzone)teamZoneDetail(st.teamzone);else if(team!=='all')teamZoneDetail(null);
 }
 function teamZoneDetail(id){
   st.teamzone=id;
   const strength=st.teamstrength,rate=st.teamrate,team=$('#rinkteam').value,min=+$('#teammin').value,metric=st.teammetric;
-  const mode=team==='all'?'teams':(st.teamzonemode||'players');
-  const zname=Z.find(z=>z[0]===id)?.[1]||id,label=teamZoneLabel(strength)+(rate==='p60'?' · PER 60':'');
-  const tabs=team==='all'?'':`<div class="seg zone-mode-tabs"><button type="button" data-tzmode="players" class="${mode==='players'?'active':''}">${analysisText('LAGETS SPELARE','TEAM PLAYERS')}</button><button type="button" data-tzmode="teams" class="${mode==='teams'?'active':''}">${analysisText('MOT ANDRA LAG','VS OTHER TEAMS')}</button></div>`;
+  const mode=team==='all'?'teams':!id?'players':(st.teamzonemode||'players');
+  const zname=id?(Z.find(z=>z[0]===id)?.[1]||id):analysisText('Hela rinken','Whole rink'),label=teamZoneLabel(strength)+(rate==='p60'?' · PER 60':'');
+  const tabs=team==='all'||!id?'':`<div class="seg zone-mode-tabs"><button type="button" data-tzmode="players" class="${mode==='players'?'active':''}">${analysisText('LAGETS SPELARE','TEAM PLAYERS')}</button><button type="button" data-tzmode="teams" class="${mode==='teams'?'active':''}">${analysisText('MOT ANDRA LAG','VS OTHER TEAMS')}</button></div>`;
   if(mode==='players'){
     const toiKey=strength==='5v5'?'toi_ev':strength==='pp'?'pp_toi':'toi_total';
     // Vilka i laget skjuter mest i zonen? Vid skott % rankas på skottförsök (procenten syns per rad).
     const pm=metric==='pct'?'attempts':metric,pmLabel=pm==='goals'?analysisText('mål','goals'):pm==='shots'?'SOG':analysisText('skottförsök','attempts');
-    const rows=zs.filter(r=>r.zone===id&&r.strength===strength&&r.team===team).map(r=>{
+    // Utan vald zon: spelarnas summa över hela rinken.
+    let src=zs.filter(r=>(!id||r.zone===id)&&r.strength===strength&&r.team===team);
+    if(!id){const m=new Map();for(const r of src){const k=zkey(r.player_name);const o=m.get(k)||{...r,goals:0,shots:0,attempts:0};o.goals+=+r.goals||0;o.shots+=+r.shots||0;o.attempts+=+r.attempts||0;m.set(k,o)}src=[...m.values()]}
+    const rows=src.map(r=>{
       const raw=zvalue(r,pm),p=findPlayer(r),toi=Number(p?.[toiKey]);
       return {r,value:rate!=='p60'?raw:toi>=(strength==='pp'?5:30)&&raw!=null?raw*60/toi:null};
     }).filter(x=>x.value!=null&&x.value>0).sort((a,b)=>b.value-a.value||b.r.goals-a.r.goals);
     const max=Math.max(1,...rows.map(x=>x.value)),tot=rows.reduce((t,x)=>t+(+x.r.attempts||0),0),url=logo(team);
-    $('#teamdetail').innerHTML=tabs+`<div class="tz-head">${url?`<img src="${url}" alt="">`:''}<div><b>${esc(team)} · ${esc(zname)}</b><small>${analysisText('Flest','Most')} ${pmLabel}${rate==='p60'?' per 60':''} · ${label}</small></div></div><div class="tz-players">${rows.map((x,i)=>{const r=x.r,sp=pct(r);return `<div class="tz-row"><span class="tz-rank">${i+1}</span><span class="tz-name"><b>${esc(r.player_name)}</b><small>${f(r.goals)} ${analysisText('mål','goals')} · ${f(r.shots)} SOG · ${f(+r.attempts||0)} ${analysisText('försök','att.')}${sp!=null?` · ${f(sp,1)} %`:''}</small><i style="width:${(x.value/max*100).toFixed(1)}%"></i></span><strong>${f(x.value,rate==='p60'?1:0)}</strong></div>`}).join('')||`<p>${analysisText('Inga skott från laget i zonen.','No shots from the team in this zone.')}</p>`}</div>${tot?`<div class="tz-foot">${analysisText('Laget totalt','Team total')}: ${f(tot)} ${analysisText('skottförsök i zonen','attempts in the zone')}</div>`:''}`;
+    $('#teamdetail').innerHTML=tabs+`<div class="tz-head">${url?`<img src="${url}" alt="">`:''}<div><b>${esc(team)} · ${esc(zname)}</b><small>${analysisText('Flest','Most')} ${pmLabel}${rate==='p60'?' per 60':''} · ${label}</small></div></div><div class="tz-players">${rows.map((x,i)=>{const r=x.r,sp=pct(r);return `<div class="tz-row"><span class="tz-rank">${i+1}</span><span class="tz-name"><b>${esc(r.player_name)}</b><small>${f(r.goals)} ${analysisText('mål','goals')} · ${f(r.shots)} SOG · ${f(+r.attempts||0)} ${analysisText('försök','att.')}${sp!=null?` · ${f(sp,1)} %`:''}</small><i style="width:${(x.value/max*100).toFixed(1)}%"></i></span><strong>${f(x.value,rate==='p60'?1:0)}</strong></div>`}).join('')||`<p>${analysisText('Inga skott från laget i zonen.','No shots from the team in this zone.')}</p>`}</div>${tot?`<div class="tz-foot">${analysisText('Laget totalt','Team total')}: ${f(tot)} ${id?analysisText('skottförsök i zonen','attempts in the zone'):analysisText('skottförsök','attempts')}</div>`:''}`;
   }else TEAMLIST(id,strength,min,metric,label,tabs,rate);
   $('#teamdetail').querySelectorAll('[data-tzmode]').forEach(b=>b.onclick=()=>{st.teamzonemode=b.dataset.tzmode;teamZoneDetail(id)});
 }
