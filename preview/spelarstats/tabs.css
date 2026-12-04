@@ -211,3 +211,6 @@ a.gk-profile:hover b{color:#ff8a8a;text-decoration:underline}
 .eh-analysis-cta .eh-lock-heading span{display:block;color:#e6ebf2;font-size:14px;margin:6px 0 14px}
 .eh-analysis-cta .eh-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:14px;justify-content:center}
 @media(max-width:650px){.eh-analysis-cta .eh-plan-grid{grid-template-columns:1fr}}
+.goalie-rank-row[data-gk]{cursor:pointer}
+.goalie-rank-row[data-gk]:hover{background:rgba(255,255,255,.04)}
+.goalie-rank-row.chosen{background:rgba(226,54,54,.14);box-shadow:inset 3px 0 0 #e23636}
