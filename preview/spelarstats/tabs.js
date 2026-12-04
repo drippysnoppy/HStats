@@ -254,7 +254,7 @@
         const nm = z.r.player_name.split(' ').at(-1).toUpperCase(); g.fillText(nm, cx + w, cy);
         const w2 = g.measureText(nm + ' ').width;
         g.fillStyle = '#334a6b';
-        const tm = '(' + (z.r.team || '').replace(/ (Hockey|IF|HC|BK|IK|HK|AIK)$/, '').replace(/s$/, '').toUpperCase() + ')';
+        const tm = '(' + (z.r.team || '').replace(/ (Hockey|IF|HC|BK|IK|HK|AIK)$/, '').toUpperCase() + ')';
         let fs = 22; g.font = `700 ${fs}px ${BC}`;
         while (fs > 14 && w + w2 + g.measureText(tm).width > colW - 14) { fs -= 1; g.font = `700 ${fs}px ${BC}`; }
         g.fillText(tm, cx + w + w2, cy);
