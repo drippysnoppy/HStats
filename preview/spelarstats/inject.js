@@ -19,5 +19,5 @@
   let html = idx.replace('<head>', '<head><base href="' + SITE + '">').replace('</head>', '<style>' + css + '</style></head>')
     .replace(/<script src="live-data\.js[^"]*"><\/script>/, '<script>(function(){const ap=document.body.appendChild.bind(document.body);document.body.appendChild=function(n){if(n.tagName==="SCRIPT"&&n.src){for(const k in window.__map){if(n.src.includes(k)){n.src=window.__map[k]}}}return ap(n)};const z=document.createElement("script");z.src=window.__map["zones-v5.js"];z.onload=()=>{const s=document.createElement("script");s.src="' + liveUrl + '";ap(s)};ap(z)})()</script>');
   document.open(); document.write(html); document.close();
-  setTimeout(() => { window.postMessage({ type: 'eh-access', level: 'premium', admin: true }, location.origin); }, 600);
+  setTimeout(() => { window.postMessage({ type: 'eh-access', level: 'premium', admin: true }, location.origin); document.documentElement.classList.add('eh-admin'); }, 600);
 })();
