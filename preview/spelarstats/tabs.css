@@ -143,3 +143,8 @@ a.ps-card h3 span{color:#fff}
 .zone-team-badge{font-size:26px}
 /* "Mest emot"-rutan behövs inte: välj laget i filtret */
 #againstSummary{display:none!important}
+/* Laglistorna i samma linje: listan direkt under rinkens förklaring, samma kanter, en scroll */
+.against-layout>.rinklayout{padding-bottom:0!important}
+.against-side{padding:0 23px 21px!important}
+#againstDetail{max-height:none!important;overflow:visible!important}
+#againstDetail .zone-team-list,#teamdetail .zone-team-list,.tz-players{max-height:380px;overflow:auto}
