@@ -380,7 +380,7 @@ function chart(){
  };
  const W=window.matchMedia('(max-width:780px)').matches?520:900,selected=st.scatterteam||'all';
  const posok=p=>st.chart==='faceoff'||st.scatterpos==='all'||(st.scatterpos==='D'?/D|^B/.test(p.position||''):p.position&&!/D|^B|^G/.test(p.position));
- const minCtl=document.querySelector('.scatter-min-range');if(minCtl)minCtl.style.display=cfg.ignoreToi?'none':'';
+ const minCtl=document.querySelector('.scatter-min-range');if(minCtl)minCtl.style.display=cfg.ignoreToi&&st.chart!=='faceoff'?'none':'';
  const rows=chartPlayers.filter(p=>p.games_played>0&&(cfg.ignoreToi||analysisNumber(p.toi_ev)>=st.scatterMin)&&cfg.ok(p)&&Number.isFinite(cfg.x(p))&&Number.isFinite(cfg.y(p))&&posok(p)).sort((a,b)=>(b.points||0)-(a.points||0)||a.player_name.localeCompare(b.player_name,'sv'));
  const withoutGoalShare=st.chart==='goalshare'?chartPlayers.filter(p=>p.games_played>0&&p.toi_ev>=st.scatterMin&&analysisXgf(p)!=null&&analysisGoals(p)==null&&posok(p)&&(selected==='all'||p.team===selected)).sort((a,b)=>a.player_name.localeCompare(b.player_name,'sv')):[];
  const missingGoalsNote=withoutGoalShare.length?`<details class="analysis-missing-goals" data-eh-i18n-own><summary>${withoutGoalShare.length} ${analysisText('spelare utan beräkningsbar MÅL%','players without a calculable GOAL%')}</summary><p>${analysisText('Målandel kräver minst ett registrerat mål för eller emot på isen. Saknade mål räknas inte som noll.','Goal share requires at least one recorded goal for or against on ice. Missing goals are not counted as zero.')}</p><p>${withoutGoalShare.map(p=>esc(p.player_name+' · '+p.team)).join(', ')}</p></details>`:'';
