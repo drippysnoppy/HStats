@@ -5,7 +5,7 @@
   if (new URLSearchParams(location.search).get('embed')) return;
   const $ = (s) => document.querySelector(s);
   const TABS = [
-    ['points', 'Poängligan', 'Points', ['#points']],
+    ['points', 'Poängligan', 'Points', ['#points', '.points-side']],
     // Spelaranalys ligger under rinkarna på Zoner-sidan; fliken hoppar dit.
     ['zones', 'Zoner', 'Zones', ['.rinkgrid', '#teamAgainst', '.eh-lock-cta', '#analysis', '#formations', '.portraitpanel']],
     ['analysis', 'Spelaranalys', 'Player analysis', [], 'zones', '#analysis'],
@@ -101,12 +101,49 @@
       e.currentTarget.textContent = open ? (en() ? 'Show top 15' : 'Visa topp 15') : (en() ? 'Show full list' : 'Visa hela listan');
     });
   }
+  /** Poängsidan: tabellen som en del, små topplistor bredvid (mål, assist, PP-poäng, plus/minus). */
+  const MINI = [
+    ['goals', 'Mål', 'Goals'], ['assists', 'Assist', 'Assists'],
+    ['pp_points', 'PP-poäng', 'PP points'], ['plus_minus', 'Plus/minus', 'Plus/minus'],
+  ];
+  function pointsSide() {
+    let side = $('.points-side');
+    const pts = $('#points');
+    if (!pts) return;
+    if (!side) {
+      side = document.createElement('aside');
+      side.className = 'points-side';
+      pts.after(side);
+      const wrap = document.createElement('div');
+      wrap.className = 'points-page';
+      pts.before(wrap); wrap.append(pts, side);
+    }
+    const league = (typeof st !== 'undefined' && st.league) || 'SHL';
+    const merged = new Map();
+    for (const r of (window.HOCKEY_DATA?.team_player_stats || [])) {
+      if (r.league !== league) continue;
+      const k = r.player_name;
+      const m = merged.get(k) || { name: r.player_name, team: r.team, goals: 0, assists: 0, pp_points: 0, plus_minus: 0 };
+      for (const f of ['goals', 'assists', 'pp_points', 'plus_minus']) m[f] += +r[f] || 0;
+      m.team = r.team;
+      merged.set(k, m);
+    }
+    const all = [...merged.values()];
+    side.innerHTML = `<div class="ps-head">${en() ? 'Leaders' : 'Topplistor'} · ${league === 'HA' ? 'HockeyAllsvenskan' : 'SHL'}</div>` + MINI.map(([f, sv, eng]) => {
+      const top = all.slice().sort((a, b) => b[f] - a[f] || a.name.localeCompare(b.name, 'sv')).slice(0, 5);
+      return `<section class="ps-card"><h3>${en() ? eng : sv}</h3>${top.map((p, i) => `<div class="ps-row"><span class="ps-rank">${i + 1}</span>${logo(p.team) ? `<img src="${logo(p.team)}" alt="">` : '<span class="ps-nologo"></span>'}<span class="ps-name">${esc(p.name)}<small>${esc(p.team)}</small></span><b>${f === 'plus_minus' && p[f] > 0 ? '+' : ''}${p[f]}</b></div>`).join('')}</section>`;
+    }).join('') + `<a class="ps-link" href="/topplistor" target="_top">${en() ? 'All leaderboards' : 'Alla topplistor'} →</a>`;
+  }
   function build() {
     const nav = $('.anchors');
     if (!nav) return;
     arrange();
     watchRinks();
     compactPoints();
+    pointsSide();
+    // Byter man liga ritas tabellen om; topplistorna följer med.
+    const tb = $('#tbody');
+    if (tb) new MutationObserver(() => pointsSide()).observe(tb, { childList: true });
     // Klick på en spelare i poängligan visar hans zoner: byt till Zoner-fliken.
     $('#tbody')?.addEventListener('click', (e) => { if (e.target.closest('tr[data-pname]')) show('zones', true); });
     nav.setAttribute('role', 'tablist');

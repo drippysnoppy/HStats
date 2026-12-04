@@ -69,3 +69,25 @@ html.eh-admin .copy-visual{display:inline-flex!important}
 .points-toggle{background:#1a2230;border:1px solid #344055;color:#fff;border-radius:8px;padding:10px 16px;font-weight:700;font-size:13px}
 .points-toggle:hover{border-color:var(--red)}
 .points-toplist{color:#f3d38a;font-weight:700;font-size:13px}
+
+/* Poängsidan: tabellen + små topplistor bredvid */
+@media(min-width:1100px){
+  html[data-tab=points] .points-page{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+}
+html[data-tab]:not([data-tab=points]) .points-page>.points-side{display:none}
+.points-page>#points{margin:0}
+.points-side{display:grid;gap:12px}
+.ps-head{font:800 20px 'Barlow Condensed',sans-serif;color:#fff;letter-spacing:.3px;padding:2px 2px 0}
+.ps-card{background:#10151e;border:1px solid #232c39;border-radius:12px;padding:12px 14px}
+.ps-card h3{margin:0 0 6px;font:800 15px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#f3d38a}
+.ps-row{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid #1d2531}
+.ps-row:first-of-type{border-top:0}
+.ps-rank{width:14px;color:#c9d0db;font-size:12px;text-align:right}
+.ps-row img,.ps-nologo{width:22px;height:22px;object-fit:contain;flex:none}
+.ps-name{flex:1;min-width:0;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-name small{display:block;color:#c9d0db;font-size:11px;font-weight:500}
+.ps-row b{font:800 20px 'Barlow Condensed',sans-serif;color:#fff;min-width:28px;text-align:right}
+.ps-link{color:#f3d38a;font-weight:700;font-size:13px;padding:2px}
+/* Tabellen: tätare och inte utdragen över hela skärmen */
+#points table{font-size:13px}
+#points th,#points td{padding-top:8px;padding-bottom:8px}
