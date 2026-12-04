@@ -61,7 +61,15 @@
       const one = singleTeam();
       svg.classList.toggle('one-team', !!one);
       teamBadge(one);
-      if (one) { delete svg.dataset.bigBusy; return; }
+      if (one) {
+        // Siffra och etikett rakt ovanför namnet (ingen logga i zonen).
+        svg.querySelectorAll('.zone-content').forEach((g) => {
+          const name = g.querySelector('text.zone-name'); if (!name) return;
+          g.classList.add('big-logo');
+          g.querySelectorAll('text.zone-number,text.zone-metric').forEach((t) => t.setAttribute('x', name.getAttribute('x')));
+        });
+        delete svg.dataset.bigBusy; return;
+      }
     }
     const paths = [...svg.querySelectorAll('path.zone')];
     const NS = 'http://www.w3.org/2000/svg';
@@ -184,14 +192,23 @@
     // Rubrik
     const league = st.league === 'HA' ? 'HOCKEYALLSVENSKAN' : 'SHL';
     const metric = playerZoneMetricLabel();
-    g.fillStyle = NAVY; g.textAlign = 'center';
-    g.font = `800 78px ${BC}`;
-    g.fillText(player ? player.name : (en() ? 'WHO OWNS THE ZONE?' : 'VEM ÄGER ZONEN?'), W / 2, 98);
-    g.font = `800 44px ${BC}`;
-    g.fillText([metric, player ? player.team.toUpperCase() : team ? team.toUpperCase() : league, strength === '5v5' ? '5V5' : '2026/27'].join(' · '), W / 2, 152);
-    if (team || player) {
-      const li = await loadImg(logo(team || player.team));
-      if (li) { g.globalAlpha = 1; g.drawImage(li, W - 150, 40, 100, 100); g.drawImage(li, 50, 40, 100, 100); }
+    g.fillStyle = NAVY;
+    const head = player ? player.name : team ? team : (en() ? 'WHO OWNS THE ZONE?' : 'VEM ÄGER ZONEN?');
+    const sub = [metric, player ? player.team.toUpperCase() : team ? '' : league, strength === '5v5' ? '5V5' : '2026/27'].filter(Boolean).join(' · ');
+    const li = (team || player) ? await loadImg(logo(team || player.team)) : null;
+    if (li) {
+      // En stor logga till vänster om rubriken, allt centrerat som ett block.
+      const LS = 132, k = LS / Math.max(li.naturalWidth || 1, li.naturalHeight || 1), lw = (li.naturalWidth || 1) * k, lh = (li.naturalHeight || 1) * k;
+      g.font = `800 74px ${BC}`; const tw = Math.max(g.measureText(head).width, (g.font = `800 42px ${BC}`, g.measureText(sub).width));
+      const x0 = W / 2 - (LS + 28 + tw) / 2;
+      g.drawImage(li, x0 + (LS - lw) / 2, 26 + (LS - lh) / 2, lw, lh);
+      g.textAlign = 'left';
+      g.font = `800 74px ${BC}`; g.fillText(head, x0 + LS + 28, 96);
+      g.font = `800 42px ${BC}`; g.fillText(sub, x0 + LS + 28, 146);
+    } else {
+      g.textAlign = 'center';
+      g.font = `800 78px ${BC}`; g.fillText(head, W / 2, 98);
+      g.font = `800 44px ${BC}`; g.fillText(sub, W / 2, 152);
     }
     g.save(); g.translate(OX, OY); g.scale(S, S);
     const board = new Path2D('M120 25H480Q548 25 575 120V530H25V120Q52 25 120 25Z');
@@ -247,18 +264,18 @@
     g.textAlign = 'left';
     if (!player) {
       // Tre kolumner inom rinkens bredd: vänster kant, mitten, höger kant.
-      const L = OX + 14, R = OX + 600 * S - 14, cols = 3, colW = (R - L) / cols;
+      const L = OX + 25 * S + 6, R = OX + 575 * S - 6, cols = 3, colW = (R - L) / cols;
       rows.forEach((z, i) => {
-        const col = i % cols, cy = listTop + Math.floor(i / cols) * 33;
+        const col = i % cols, cy = listTop + 4 + Math.floor(i / cols) * 37;
         if (!z.r) return;
         const v = val(z.r), full = z.r.player_name;
-        g.font = `italic 800 28px ${BC}`; const w = g.measureText(v + ' ').width;
-        let fs = 26; g.font = `800 ${fs}px ${BC}`;
+        g.font = `italic 800 32px ${BC}`; const w = g.measureText(v + ' ').width;
+        let fs = 30; g.font = `800 ${fs}px ${BC}`;
         while (fs > 17 && w + g.measureText(full).width > colW - 12) { fs -= 1; g.font = `800 ${fs}px ${BC}`; }
         const tw = w + g.measureText(full).width;
         const x0 = col === 0 ? L : col === 1 ? W / 2 - tw / 2 : R - tw;
         g.textAlign = 'left';
-        g.font = `italic 800 28px ${BC}`; g.fillStyle = '#1d5fbf'; g.fillText(v, x0, cy);
+        g.font = `italic 800 32px ${BC}`; g.fillStyle = '#1d5fbf'; g.fillText(v, x0, cy);
         g.font = `800 ${fs}px ${BC}`; g.fillStyle = NAVY; g.fillText(full, x0 + w, cy);
       });
     } else {

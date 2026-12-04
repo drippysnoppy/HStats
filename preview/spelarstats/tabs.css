@@ -138,3 +138,8 @@ a.ps-card h3 span{color:#fff}
 .zone-team-list b{color:#fff!important;font:800 24px 'Barlow Condensed',sans-serif!important}
 .zone-team-list>div:first-child b{color:#f3d38a!important}
 .zone-team-rank{color:#c9d2df!important;font-size:13px}
+#playerRink.one-team .zone-content.big-logo text.zone-number{font-size:40px}
+.zone-team-badge img{width:68px;height:68px}
+.zone-team-badge{font-size:26px}
+/* "Mest emot"-rutan behövs inte: välj laget i filtret */
+#againstSummary{display:none!important}
