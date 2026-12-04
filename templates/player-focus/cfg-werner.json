@@ -1,0 +1,92 @@
+{
+ "league": "HOCKEYALLSVENSKAN",
+ "team": "MoDo Hockey",
+ "logo": "MoDo_Hockey.png",
+ "name": "Adam Werner",
+ "first": "Adam",
+ "last": "Werner",
+ "hook": {
+  "value": 7.34,
+  "signed": true,
+  "label": "räddade mål över<br>förväntat vid 5 mot 5",
+  "note": "Bara Love Härenstam har fler i HockeyAllsvenskan den här säsongen."
+ },
+ "game": {
+  "kicker": "2/12 MOT VISBY/ROMA",
+  "mega": 21,
+  "megaLabel": "räddningar",
+  "d1": "1",
+  "d1Label": "Insläppt",
+  "d2": 1.28,
+  "d2signed": true,
+  "d2Label": "Över förväntat 5 mot 5"
+ },
+ "series": [
+  -0.45,
+  -0.44,
+  -1.34,
+  0.16,
+  1.79,
+  0.09,
+  1.1,
+  1.22,
+  1.25,
+  -0.11,
+  2.43,
+  0.36,
+  1.28
+ ],
+ "seriesTitle": "Räddade mål<br>över förväntat",
+ "seriesSub": "5 mot 5 · alla 13 matcher den här säsongen",
+ "seriesCap": "+1,3 mot Visby/Roma",
+ "cumTitle": "Plus i 9 av<br>10 senaste",
+ "cumSub": "Räddade mål över förväntat, ihopräknat",
+ "top5Kicker": "MÅLVAKTERNA I HOCKEYALLSVENSKAN",
+ "top5Title": "Tvåa bland<br>alla målvakter",
+ "top5Sub": "Räddade mål över förväntat vid 5 mot 5",
+ "top5": [
+  [
+   "Love Härenstam",
+   "Sodertalje_SK.png",
+   15.1
+  ],
+  [
+   "Adam Werner",
+   "MoDo_Hockey.png",
+   7.34
+  ],
+  [
+   "Olof Lindbom",
+   "BIK_Karlskoga.png",
+   6.18
+  ],
+  [
+   "Brett Brochu",
+   "Kalmar_HC.png",
+   6.05
+  ],
+  [
+   "Oliver Håkanson",
+   "Vasteras_IK.png",
+   5.19
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   13,
+   false
+  ],
+  [
+   "Räddningar",
+   318,
+   false
+  ],
+  [
+   "Över förväntat",
+   7.34,
+   true
+  ]
+ ],
+ "hi": 1
+}

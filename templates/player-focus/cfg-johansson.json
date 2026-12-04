@@ -1,0 +1,92 @@
+{
+ "league": "SHL",
+ "team": "Frölunda HC",
+ "logo": "Frolunda_HC.png",
+ "name": "Lars Johansson",
+ "first": "Lars",
+ "last": "Johansson",
+ "hook": {
+  "value": 6.63,
+  "signed": true,
+  "label": "räddade mål över<br>förväntat vid 5 mot 5",
+  "note": "Bara Marek Langhamer och Filip Larsson har fler i SHL den här säsongen."
+ },
+ "game": {
+  "kicker": "3/12 MOT TIMRÅ IK",
+  "mega": 18,
+  "megaLabel": "räddningar",
+  "d1": "1",
+  "d1Label": "Insläppt",
+  "d2": -0.29,
+  "d2signed": true,
+  "d2Label": "Över förväntat 5 mot 5"
+ },
+ "series": [
+  -1.48,
+  0.85,
+  -0.68,
+  1.48,
+  0.34,
+  -0.06,
+  -0.39,
+  1.04,
+  2.2,
+  1.97,
+  2.43,
+  -0.77,
+  -0.29
+ ],
+ "seriesTitle": "Räddade mål<br>över förväntat",
+ "seriesSub": "5 mot 5 · alla 13 matcher den här säsongen",
+ "seriesCap": "−0,3 mot Timrå",
+ "cumTitle": "Tre raka matcher<br>utan 5 mot 5-mål",
+ "cumSub": "12/11–19/11 · räddade mål över förväntat, ihopräknat",
+ "top5Kicker": "MÅLVAKTERNA I SHL",
+ "top5Title": "Trea i SHL<br>den här säsongen",
+ "top5Sub": "Räddade mål över förväntat vid 5 mot 5",
+ "top5": [
+  [
+   "Marek Langhamer",
+   "Malmo_Redhawks.png",
+   11.72
+  ],
+  [
+   "Filip Larsson",
+   "Orebro_Hockey.png",
+   10.95
+  ],
+  [
+   "Lars Johansson",
+   "Frolunda_HC.png",
+   6.63
+  ],
+  [
+   "Joel Lassinantti",
+   "Lulea_Hockey.png",
+   6.49
+  ],
+  [
+   "Melker Thelin",
+   "Farjestad_BK.png",
+   6.23
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   13,
+   false
+  ],
+  [
+   "Räddningar",
+   315,
+   false
+  ],
+  [
+   "Över förväntat",
+   6.63,
+   true
+  ]
+ ],
+ "hi": 2
+}
