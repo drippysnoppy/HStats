@@ -494,8 +494,8 @@
     body: JSON.stringify({ _season: SEASON }),
   });
   window.__ehRpc = rpc;
-  const goalieZonePromise = rpc('get_goalie_zone_stats_v5').catch((e) => ({ ok: false, status: String(e) }));
-  const goalieZone5Promise = rpc('get_goalie_zone_stats_v5_5v5').catch(() => null);
+  const goalieZonePromise = rpc('get_goalie_zone_stats_v5_json').catch((e) => ({ ok: false, status: String(e) }));
+  const goalieZone5Promise = rpc('get_goalie_zone_stats_v5_5v5_json').catch(() => null);
   // GSAx per zon: bara medlemmar får rader (tom lista annars).
   const goalieZoneXgPromise = rpc('get_goalie_zone_xg_v5').catch(() => null);
   const goalieStrengthPromise = rpc('get_goalie_strength_stats').catch((e) => ({ ok: false, status: String(e) }));
