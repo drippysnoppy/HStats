@@ -779,11 +779,11 @@
       console.warn('Spelarstats: målvaktsdata live misslyckades, använder snapshot', err);
       await load('goalies.js');
     }
-    await load('zones-v5.js?v=2');
-    await load('goalie-view.js?v=25');
+    await load('zones-v5.js?v=3');
+    await load('goalie-view.js?v=26');
     await load('real-app.js?v=67');
     await load('formations.js?v=7');
-    await load('tabs.js?v=6');
+    await load('tabs.js?v=7');
     hideLoading();
   }
 

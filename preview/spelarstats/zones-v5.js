@@ -14,7 +14,7 @@
   const R_CREASE = 80, R_SLOT = 200, R_HIGH = 340;
 
   const ZONES = [
-    ['crease', 'Framför mål', 'In front of the net', 'M220 70A80 80 0 0 0 380 70Z', 300, 114],
+    ['crease', 'Framför mål', 'In front of the net', 'M220 70A80 80 0 0 0 380 70Z', 300, 102],
     ['slot', 'Slottet', 'Slot', 'M234.5 115.9L161 213.8A200 200 0 0 0 439 213.8L365.5 115.9A80 80 0 0 1 234.5 115.9Z', 300, 196],
     ['l_ring2', 'Vänster slot-kant', 'Left slot edge', 'M220 70H100A200 200 0 0 0 161 213.8L234.5 115.9A80 80 0 0 1 220 70Z', 172, 110],
     ['r_ring2', 'Höger slot-kant', 'Right slot edge', 'M380 70H500A200 200 0 0 1 439 213.8L365.5 115.9A80 80 0 0 0 380 70Z', 428, 110],
