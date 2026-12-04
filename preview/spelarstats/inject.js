@@ -1,6 +1,6 @@
 // Förhandsvisning av Spelarstats-grenen på riktig data (laddas i webbläsaren på expectedhockey.se). Inte en del av sajten.
 (async () => {
-  const RAW = 'https://raw.githubusercontent.com/drippysnoppy/HStats/main/preview/spelarstats/';
+  const RAW = 'https://raw.githubusercontent.com/drippysnoppy/HStats/' + (window.__ehSha || 'main') + '/preview/spelarstats/';
   const SITE = 'https://expectedhockey.se/spelarstats-app/';
   const nc = '?nc=' + Date.now();
   const txt = async (u) => (await fetch(u + nc)).text();
