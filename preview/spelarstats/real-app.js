@@ -233,7 +233,7 @@ function analysisShare(p,field,forKey,againstKey){
 }
 const analysisXgf=p=>analysisShare(p,'xgf_pct','xgf','xga');
 const analysisGoals=p=>analysisShare(p,'gf_pct','gf_on_ice','ga_on_ice');
-const analysisGroup=p=>/^D|^B|BACK/i.test(String(p.position||''))?'D':p.position&&!/^G|GOAL/i.test(String(p.position))?'F':null;
+const analysisGroup=p=>/^[LR]?D$|^D|^B|BACK|DEF/i.test(String(p.position||''))?'D':p.position&&!/^G|GOAL/i.test(String(p.position))?'F':null;
 const analysisMinutes=p=>analysisNumber(p.stats_scope==='all'?p.toi_total:p.toi_ev);
 const analysisRate=(p,key)=>{const value=analysisNumber(p[key]),toi=analysisMinutes(p);return value!=null&&toi>0?value/toi*60:null};
 function analysisPercentile(p,key,seasonRows,minMinutes=30){
@@ -295,6 +295,7 @@ function zonePlayerValues(p){
  const values=[[analysisText('Skott/60','Shots/60'),rate(analysisSog(p))],[analysisText('Skottförsök/60','Shot attempts/60'),rate(p.attempts)],[analysisText('Skott%','Shooting %'),shotPct==null?'—':f(shotPct,1)+'%'],[analysisText('Poäng','Points'),number(p.points)+' ('+number(p.goals)+'+'+number(p.assists)+')'],[analysisText('Matcher','Games'),number(p.games_played)],[analysisText('Istid/match','Ice time/game'),toi(p.toi_total)],[analysisText('5v5-istid/match','5v5 ice time/game'),toi(p.toi_ev)],['Game Score / '+analysisText('match','game'),f(p.gs_match,2)]];
  return `<div class="analysis-inline" data-eh-i18n-own><div class="analysis-secondary">${values.map(([label,value])=>`<span><small>${label}</small><b>${value}</b></span>`).join('')}</div></div>`;
 }
+function profileUrl(name,team,league){const lg=String(league||st.league||'').toUpperCase()==='HA'?'HA':'SHL',q=new URLSearchParams({lag:team||'',liga:lg}),slug=String(name||'').replace(/[øØ]/g,'o').replace(/[æÆ]/g,'ae').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return `/spelare/${slug}?${q}`}
 function profileLink(p){
  // Opens the full player profile in the main site (outside the iframe); the profile resolves name + club.
  const league=String(p.league||st.league||'').toUpperCase()==='HA'?'HA':'SHL';

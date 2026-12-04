@@ -169,3 +169,11 @@ a.ps-card h3 span{color:#fff}
 .goalie-pergame{display:inline-flex;align-items:center;gap:6px;color:#e6ebf2;font-size:12px;font-weight:600;cursor:pointer}
 .goalie-pergame input{width:16px;height:16px;min-height:0;accent-color:#e23636}
 .goalie-pergame[hidden]{display:none!important}
+/* Målvaktsrinken: tydliga namn som på zonrinken */
+#goalieRink text.zone-number,#goalieRink text.zone-name,#goalieRink text.zone-metric,#goalieRink text.zone-average{paint-order:stroke;stroke:#fff!important;stroke-linejoin:round}
+#goalieRink text.zone-number{stroke-width:6px;fill:#0b2a5b!important;font-style:italic;font-weight:800}
+#goalieRink text.zone-name{stroke-width:5px;fill:#0b2a5b!important;font-size:17px!important;font-weight:800!important}
+#goalieRink text.zone-metric{stroke-width:4px;fill:#33415c!important;font-weight:700}
+#goalieRink text.zone-average{stroke-width:4px;fill:#33415c!important;font-size:12px!important;font-weight:600}
+a.gk-profile{color:#fff;text-decoration:none}
+a.gk-profile:hover b{color:#ff8a8a;text-decoration:underline}
