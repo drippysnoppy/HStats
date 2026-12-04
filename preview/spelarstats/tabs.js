@@ -249,8 +249,11 @@
         g.font = `800 26px ${BC}`; g.fillStyle = NAVY;
         const nm = z.r.player_name.split(' ').at(-1).toUpperCase(); g.fillText(nm, cx + w, cy);
         const w2 = g.measureText(nm + ' ').width;
-        g.font = `700 22px ${BC}`; g.fillStyle = '#334a6b';
-        g.fillText('(' + (z.r.team || '').replace(/ (Hockey|IF|HC|BK|IK|HK)$/, '').toUpperCase() + ')', cx + w + w2, cy);
+        g.fillStyle = '#334a6b';
+        const tm = '(' + (z.r.team || '').replace(/ (Hockey|IF|HC|BK|IK|HK|AIK)$/, '').replace(/s$/, '').toUpperCase() + ')';
+        let fs = 22; g.font = `700 ${fs}px ${BC}`;
+        while (fs > 14 && w + w2 + g.measureText(tm).width > colW - 14) { fs -= 1; g.font = `700 ${fs}px ${BC}`; }
+        g.fillText(tm, cx + w + w2, cy);
       });
     } else {
       const tot = rows.reduce((a, z) => a + (z.r ? (+zoneVal(z.r) || 0) : 0), 0);
