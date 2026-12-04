@@ -5,15 +5,12 @@
   const nc = '?nc=' + Date.now();
   const txt = async (u) => (await fetch(u + nc)).text();
   const [html0, live0, app0, zones, tabs, css, gv, real] = await Promise.all([
-    txt(SITE + 'index.html'), txt(SITE + 'live-data.js'), txt(SITE + 'real-app.js'),
+    txt(SITE + 'index.html'), txt(RAW + 'live-data.js'), txt(SITE + 'real-app.js'),
     txt(RAW + 'zones-v5.js'), txt(RAW + 'tabs.js'), txt(RAW + 'tabs.css'), txt(RAW + 'goalie-view.js'), txt(RAW + 'real-app.js'),
   ]);
   const blob = (c) => URL.createObjectURL(new Blob([c], { type: 'text/javascript' }));
-  const live = live0.replace("rpc('get_goalie_zone_stats')", "rpc('get_goalie_zone_stats_v5')")
-    .replace("fetchAll('player_zone_stats', '*')", "fetchAll('player_zone_stats_v5', '*')")
-    .replace("fetchAll('team_zone_stats', '*')", "fetchAll('team_zone_stats_v5', '*')")
-    .replace("await load('formations.js?v=6');", "await load('formations.js?v=6');await load('" + blob(tabs) + "');");
-  window.__map = { 'real-app.js': blob(real), 'goalie-view.js': blob(gv), 'zones-v5.js': blob(zones) };
+  const live = live0;
+  window.__map = { 'real-app.js': blob(real), 'goalie-view.js': blob(gv), 'zones-v5.js': blob(zones), 'tabs.js': blob(tabs) };
   const liveUrl = blob(live);
   const idx = await txt(RAW + 'index.html');
   let html = idx.replace('<head>', '<head><base href="' + SITE + '">').replace('</head>', '<style>' + css + '</style></head>')
