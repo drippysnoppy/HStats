@@ -246,17 +246,20 @@
     const listTop = OY + 540 * S + 30;
     g.textAlign = 'left';
     if (!player) {
-      const cols = 3, colW = (W - 120) / cols;
+      // Tre kolumner inom rinkens bredd: vänster kant, mitten, höger kant.
+      const L = OX + 14, R = OX + 600 * S - 14, cols = 3, colW = (R - L) / cols;
       rows.forEach((z, i) => {
-        const cx = 60 + (i % cols) * colW, cy = listTop + Math.floor(i / cols) * 33;
+        const col = i % cols, cy = listTop + Math.floor(i / cols) * 33;
         if (!z.r) return;
-        g.font = `italic 800 28px ${BC}`; g.fillStyle = '#1d5fbf';
-        const v = val(z.r); g.fillText(v, cx, cy); const w = g.measureText(v + ' ').width;
-        // Hela namnet, inget lagnamn.
-        const full = z.r.player_name;
-        let fs = 26; g.font = `800 ${fs}px ${BC}`; g.fillStyle = NAVY;
+        const v = val(z.r), full = z.r.player_name;
+        g.font = `italic 800 28px ${BC}`; const w = g.measureText(v + ' ').width;
+        let fs = 26; g.font = `800 ${fs}px ${BC}`;
         while (fs > 17 && w + g.measureText(full).width > colW - 12) { fs -= 1; g.font = `800 ${fs}px ${BC}`; }
-        g.fillText(full, cx + w, cy);
+        const tw = w + g.measureText(full).width;
+        const x0 = col === 0 ? L : col === 1 ? W / 2 - tw / 2 : R - tw;
+        g.textAlign = 'left';
+        g.font = `italic 800 28px ${BC}`; g.fillStyle = '#1d5fbf'; g.fillText(v, x0, cy);
+        g.font = `800 ${fs}px ${BC}`; g.fillStyle = NAVY; g.fillText(full, x0 + w, cy);
       });
     } else {
       const tot = rows.reduce((a, z) => a + (z.r ? (+zoneVal(z.r) || 0) : 0), 0);
