@@ -421,6 +421,21 @@
     if (tabId === 'goalies') goalieCards();
     else if (box.querySelector('.gk-card') && typeof cards === 'function') cards();
   }
+  /** Gratis: Poängligan, zonledare på mål och målvakternas räddningar/skott är öppna.
+      Formtrend syns (Net xG, topp 3) men går inte att ändra. Spelaranalys, lagzoner och GSAx är låsta. */
+  function freeAccess() {
+    const locked = document.documentElement.classList.contains('eh-locked');
+    const gk = $('#goalies'), ft = $('#formtrend');
+    if (gk) gk.classList.remove('eh-lock-area');
+    if (ft) { ft.classList.remove('eh-lock-area'); ft.classList.toggle('eh-view-only', locked); }
+    if (ft && !ft.querySelector('.eh-view-shield')) {
+      const sh = document.createElement('button');
+      sh.type = 'button'; sh.className = 'eh-view-shield';
+      sh.innerHTML = '<span>🔒 Välj egna spelare, lag och statistik med Andra kedjan</span>';
+      sh.addEventListener('click', () => parent.postMessage({ type: 'eh-paywall' }, location.origin));
+      ft.appendChild(sh);
+    }
+  }
   function build() {
     const nav = $('.anchors');
     if (!nav) return;
@@ -436,6 +451,9 @@
     window.addEventListener('eh-zoneteam', () => bigLogos($('#playerRink')));
     zoneCopy();
     pointsHeadLink();
+    freeAccess();
+    window.addEventListener('eh-access-change', freeAccess);
+    setTimeout(freeAccess, 300);
     nav.setAttribute('role', 'tablist');
     nav.innerHTML = TABS.map(([id, sv, eng]) => `<a href="#${id}" role="tab" data-tab="${id}">${en() ? eng : sv}</a>`).join('');
     nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(a.dataset.tab, true); }));

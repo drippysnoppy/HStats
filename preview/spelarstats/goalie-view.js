@@ -9,7 +9,7 @@ function goalieOptions(){
  goalieSelect.innerHTML='<option value="all">Alla målvakter · zonledare</option>'+list.map(r=>`<option value="${esc(r.key)}">${esc(r.name)} · ${esc(r.team)}</option>`).join('');goalieSelect.value=list.some(r=>r.key===previousGoalie)?previousGoalie:'all';
 }
 function goalieRink(){
- st.goaliestrength??='all';const five=st.goaliestrength==='5v5';
+ st.goaliestrength??='all';if($('#goalieMetric').value==='gsax'&&document.documentElement.classList.contains('eh-locked')){$('#goalieMetric').value='sv';parent.postMessage({type:'eh-paywall'},location.origin)}const five=st.goaliestrength==='5v5';
  {const m=$('#goalieMetric').value,pgBox=$('#goaliePerGame');if(pgBox){pgBox.closest('label').hidden=!(m==='shots'||m==='saves');if(!pgBox.dataset.wired){pgBox.dataset.wired='1';pgBox.onchange=goalieRink}}}
  const data=window.GOALIE_DATA,leagueRows=goalieLeagueRows(),rows=goalieRows(),min=+$('#goalieMin').value,selected=$('#goalieSelect').value,metric=$('#goalieMetric').value,team=$('#goalieTeam').value,c=data.coverage[st.league];
  const gp=new Map((data.goalies||[]).map(g=>[g.key,+g.games||0])),pg=(n,r)=>{const g=gp.get(r.goalie_key);return g>0?n/g:null};

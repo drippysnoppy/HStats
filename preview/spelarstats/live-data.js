@@ -781,10 +781,10 @@
       await load('goalies.js');
     }
     await load('zones-v5.js?v=3');
-    await load('goalie-view.js?v=26');
-    await load('real-app.js?v=70');
+    await load('goalie-view.js?v=27');
+    await load('real-app.js?v=71');
     await load('formations.js?v=7');
-    await load('tabs.js?v=13');
+    await load('tabs.js?v=14');
     hideLoading();
   }
 
