@@ -186,7 +186,7 @@
     const metric = playerZoneMetricLabel();
     g.fillStyle = NAVY; g.textAlign = 'center';
     g.font = `800 78px ${BC}`;
-    g.fillText(player ? player.name.toUpperCase() : (en() ? 'WHO OWNS THE ZONE?' : 'VEM ÄGER ZONEN?'), W / 2, 98);
+    g.fillText(player ? player.name : (en() ? 'WHO OWNS THE ZONE?' : 'VEM ÄGER ZONEN?'), W / 2, 98);
     g.font = `800 44px ${BC}`;
     g.fillText([metric, player ? player.team.toUpperCase() : team ? team.toUpperCase() : league, strength === '5v5' ? '5V5' : '2026/27'].join(' · '), W / 2, 152);
     if (team || player) {
@@ -237,7 +237,7 @@
       g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 8; g.strokeText(val(z.r), X, Y + 8);
       g.fillStyle = NAVY; g.fillText(val(z.r), X, Y + 8);
       if (!player) {
-        const nm = surname(z.r.player_name).toUpperCase();
+        const nm = surname(z.r.player_name);
         g.font = `800 26px ${BC}`;
         g.lineWidth = 7; g.strokeText(nm, X, Y + 38); g.fillText(nm, X, Y + 38);
       }
@@ -253,7 +253,7 @@
         g.font = `italic 800 28px ${BC}`; g.fillStyle = '#1d5fbf';
         const v = val(z.r); g.fillText(v, cx, cy); const w = g.measureText(v + ' ').width;
         // Hela namnet, inget lagnamn.
-        const full = z.r.player_name.toUpperCase();
+        const full = z.r.player_name;
         let fs = 26; g.font = `800 ${fs}px ${BC}`; g.fillStyle = NAVY;
         while (fs > 17 && w + g.measureText(full).width > colW - 12) { fs -= 1; g.font = `800 ${fs}px ${BC}`; }
         g.fillText(full, cx + w, cy);
