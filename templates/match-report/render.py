@@ -7,7 +7,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 pf = os.path.join(here, "..", "player-focus")
 cfg_path, out, logos = sys.argv[1], sys.argv[2], sys.argv[3]
 only = [float(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 and sys.argv[4] == "--frames" else None
-cfg = json.load(open(cfg_path)); DUR = cfg.get("duration", 14.5)
+cfg = json.load(open(cfg_path)); DUR = cfg.get("duration", 15.5)
 cfg["model"] = json.load(open(os.path.join(here, "xg_logreg.json")))
 work = tempfile.mkdtemp()
 shutil.copy(os.path.join(here, "template.html"), work); shutil.copy(os.path.join(pf, "common.css"), work)
@@ -25,7 +25,7 @@ with sync_playwright() as p:
             pg.evaluate(f"draw({t})"); pg.screenshot(path=f"{out}_{t}.png")
         sys.exit(0)
     for i in range(int(DUR * 30)):
-        pg.evaluate(f"draw({2.5 if i == 0 else i/30})"); pg.screenshot(path=f"{frames}/f{i:04d}.jpg", type="jpeg", quality=92)
+        pg.evaluate(f"draw({cfg.get('cover', 1.8) if i == 0 else i/30})"); pg.screenshot(path=f"{frames}/f{i:04d}.jpg", type="jpeg", quality=92)
     b.close()
 bed = os.path.join(work, "bed.wav")
 subprocess.run([sys.executable, os.path.join(pf, "synth.py"), bed], check=True)
