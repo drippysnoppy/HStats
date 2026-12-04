@@ -160,6 +160,8 @@
   function loadImg(src) {
     return new Promise((res) => { if (!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
   }
+  // Efternamn med prefix (Di Giuseppe, Van der …) hålls ihop.
+  function surname(n) { const p = n.trim().split(/\s+/); let i = p.length - 1; while (i > 1 && /^(di|de|da|del|van|von|der|la|le|mac|st\.?)$/i.test(p[i - 1])) i--; return p.slice(i).join(' '); }
   async function zoneGraphic() {
     const W = 1080, H = 1350, S = 1.64, OX = 48, OY = 178;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -235,7 +237,7 @@
       g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 8; g.strokeText(val(z.r), X, Y + 8);
       g.fillStyle = NAVY; g.fillText(val(z.r), X, Y + 8);
       if (!player) {
-        const nm = z.r.player_name.split(' ').at(-1).toUpperCase();
+        const nm = surname(z.r.player_name).toUpperCase();
         g.font = `800 26px ${BC}`;
         g.lineWidth = 7; g.strokeText(nm, X, Y + 38); g.fillText(nm, X, Y + 38);
       }
