@@ -124,7 +124,10 @@
       const cp = document.createElementNS(NS, 'path'); cp.setAttribute('d', path.getAttribute('d')); clip.appendChild(cp); defs.appendChild(clip);
       const big = document.createElementNS(NS, 'image');
       big.classList.add('bg-logo'); big.setAttribute('href', img.getAttribute('href'));
-      big.setAttribute('x', b.x + b.width / 2 - size / 2); big.setAttribute('y', b.y + b.height / 2 - size / 2);
+      // Mitt i zonen där texten står (bbox-mitten hamnar utanför i de sneda zonerna).
+      const zid = path.dataset.zone || path.dataset.teamzone || path.dataset.goaliezone, zdef = Z.find((q) => q[0] === zid);
+      const cx0 = zdef && zid !== 'crease' ? zdef[3] : b.x + b.width / 2, cy0 = zdef && zid !== 'crease' ? zdef[4] - 6 : b.y + b.height / 2;
+      big.setAttribute('x', cx0 - size / 2); big.setAttribute('y', cy0 - size / 2);
       big.setAttribute('width', size); big.setAttribute('height', size); big.setAttribute('clip-path', `url(#${id})`);
       big.setAttribute('pointer-events', 'none'); big.setAttribute('preserveAspectRatio', 'xMidYMid meet');
       path.after(big);
@@ -286,7 +289,8 @@
         const cy = z.id === 'crease' ? b.y + b.height * 0.55 : b.y + b.height / 2;
         const boost = await logoBoost(im.src);
         g.save(); g.clip(p); g.globalAlpha = Math.min(0.34, 0.16 * boost);
-        g.drawImage(im, b.x + b.width / 2 - iw / 2, cy - ih / 2, iw, ih);
+        const cx0 = z.id === 'crease' ? b.x + b.width / 2 : z.x, cy1 = z.id === 'crease' ? cy : z.y - 6;
+        g.drawImage(im, cx0 - iw / 2, cy1 - ih / 2, iw, ih);
         g.restore();
       }
     }
