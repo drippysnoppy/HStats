@@ -161,7 +161,7 @@
     return new Promise((res) => { if (!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
   }
   async function zoneGraphic() {
-    const W = 1080, H = 1350, S = 1.5, OX = 90, OY = 200;
+    const W = 1080, H = 1350, S = 1.64, OX = 48, OY = 178;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d');
     try { await Promise.all([document.fonts.load('800 60px "Barlow Condensed"'), document.fonts.load('italic 800 60px "Barlow Condensed"'), document.fonts.load('700 20px Inter')]); } catch {}
@@ -241,23 +241,20 @@
       }
     });
     // Lista under rinken
-    const listTop = OY + 540 * S + 40;
+    const listTop = OY + 540 * S + 30;
     g.textAlign = 'left';
     if (!player) {
       const cols = 3, colW = (W - 120) / cols;
       rows.forEach((z, i) => {
-        const cx = 60 + (i % cols) * colW, cy = listTop + Math.floor(i / cols) * 34;
+        const cx = 60 + (i % cols) * colW, cy = listTop + Math.floor(i / cols) * 33;
         if (!z.r) return;
         g.font = `italic 800 28px ${BC}`; g.fillStyle = '#1d5fbf';
         const v = val(z.r); g.fillText(v, cx, cy); const w = g.measureText(v + ' ').width;
-        g.font = `800 26px ${BC}`; g.fillStyle = NAVY;
-        const nm = z.r.player_name.split(' ').at(-1).toUpperCase(); g.fillText(nm, cx + w, cy);
-        const w2 = g.measureText(nm + ' ').width;
-        g.fillStyle = '#334a6b';
-        const tm = '(' + (z.r.team || '').replace(/ (Hockey|IF|HC|BK|IK|HK|AIK)$/, '').toUpperCase() + ')';
-        let fs = 22; g.font = `700 ${fs}px ${BC}`;
-        while (fs > 14 && w + w2 + g.measureText(tm).width > colW - 14) { fs -= 1; g.font = `700 ${fs}px ${BC}`; }
-        g.fillText(tm, cx + w + w2, cy);
+        // Hela namnet, inget lagnamn.
+        const full = z.r.player_name.toUpperCase();
+        let fs = 26; g.font = `800 ${fs}px ${BC}`; g.fillStyle = NAVY;
+        while (fs > 17 && w + g.measureText(full).width > colW - 12) { fs -= 1; g.font = `800 ${fs}px ${BC}`; }
+        g.fillText(full, cx + w, cy);
       });
     } else {
       const tot = rows.reduce((a, z) => a + (z.r ? (+zoneVal(z.r) || 0) : 0), 0);
@@ -265,10 +262,10 @@
       if (!pctM) g.fillText(`${en() ? 'TOTAL' : 'TOTALT'}: ${f(tot, 0)} ${metric}`, W / 2, listTop + 20);
     }
     // Vattenmärke: mörk list, vit text (en färg)
-    g.fillStyle = '#0b1f3f'; g.fillRect(0, H - 86, W, 86);
+    g.fillStyle = '#e23636'; g.fillRect(0, H - 80, W, 80);
     g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.font = `800 40px ${BC}`;
     if ('letterSpacing' in g) g.letterSpacing = '4px';
-    g.fillText('EXPECTEDHOCKEY.SE', W / 2, H - 30);
+    g.fillText('EXPECTEDHOCKEY.SE', W / 2, H - 26);
     return new Promise((res) => c.toBlob(res, 'image/png'));
   }
   function zoneCopy() {
