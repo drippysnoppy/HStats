@@ -111,3 +111,20 @@ a.ps-card{display:block;color:inherit;text-decoration:none;transition:border-col
 a.ps-card:hover{border-color:var(--red)}
 a.ps-card h3{display:flex;justify-content:space-between}
 a.ps-card h3 span{color:#fff}
+/* Vilket lag äger zonen? – lagets spelare i vald zon */
+#teamdetail .zone-mode-tabs{display:flex;margin:0 0 14px}
+#teamdetail .zone-mode-tabs button{flex:1}
+.tz-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.tz-head img{width:44px;height:44px;object-fit:contain}
+.tz-head b{display:block;color:#fff;font:700 21px 'Barlow Condensed',sans-serif;letter-spacing:.3px}
+.tz-head small{display:block;color:#c9d2df;font-size:12px;margin-top:2px}
+.tz-players{max-height:380px;overflow:auto}
+.tz-row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid #253144}
+.tz-rank{width:18px;color:#c9d2df;font-size:13px;text-align:right}
+.tz-name{position:relative;flex:1;min-width:0;padding-bottom:7px}
+.tz-name b{display:block;color:#fff;font-size:14px;font-weight:600}
+.tz-name small{display:block;color:#c9d2df;font-size:12px;margin-top:2px}
+.tz-name i{position:absolute;left:0;bottom:0;height:3px;border-radius:2px;background:linear-gradient(90deg,#e23636,#ff7a7a)}
+.tz-row strong{color:#fff;font:800 24px 'Barlow Condensed',sans-serif;min-width:40px;text-align:right}
+.tz-row:first-child strong{color:#f3d38a}
+.tz-foot{margin-top:10px;padding-top:10px;border-top:1px solid #253144;color:#c9d2df;font-size:12px}
