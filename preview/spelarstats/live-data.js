@@ -475,6 +475,7 @@
     headers: { apikey: KEY, Authorization: `Bearer ${authToken()}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ _season: SEASON }),
   });
+  window.__ehRpc = rpc;
   const goalieZonePromise = rpc('get_goalie_zone_stats_v5').catch((e) => ({ ok: false, status: String(e) }));
   const goalieZone5Promise = rpc('get_goalie_zone_stats_v5_5v5').catch(() => null);
   // GSAx per zon: bara medlemmar får rader (tom lista annars).
@@ -783,7 +784,7 @@
     await load('goalie-view.js?v=26');
     await load('real-app.js?v=67');
     await load('formations.js?v=7');
-    await load('tabs.js?v=10');
+    await load('tabs.js?v=11');
     hideLoading();
   }
 

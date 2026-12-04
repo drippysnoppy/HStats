@@ -378,12 +378,16 @@
   }
   /** Målvaktsfliken: de fyra korten högst upp visar målvakter i stället för utespelare. */
   let gsFile = null;
+  let matchSaves = null;
   async function goalieCards() {
     const box = $('#leaders');
     if (!box) return;
     const league = (typeof st !== 'undefined' && st.league) || 'SHL';
     if (!gsFile) {
       try { gsFile = await (await fetch('https://vgegubrohcaraocfgjog.supabase.co/storage/v1/object/public/graph-images/tools/leader-gamescore-2026-27.json', { cache: 'no-cache' })).json(); } catch { gsFile = { players: [], best: [] }; }
+    }
+    if (!matchSaves) {
+      try { const r = await window.__ehRpc?.('get_goalie_match_saves_v5'); matchSaves = r?.ok ? await r.json() : []; } catch { matchSaves = []; }
     }
     if (document.documentElement.dataset.tab !== 'goalies') return;
     const gks = (window.GOALIE_DATA?.goalies || []).filter((g) => g.league === league && g.shots > 0);
@@ -395,7 +399,7 @@
     const sv = top(gks.filter((g) => g.games >= minGp), (g) => g.saves / g.shots);
     const gsm = top(gsPl.filter((p) => p.gp >= minGsGp), (p) => p.gs / p.gp);
     const bg = top(best, (b) => b.gs);
-    const saves = top(gks, (g) => g.saves);
+    const ms = (matchSaves || []).filter((r) => r.league === league)[0];
     const date = (d) => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' }); };
     const card = (title, value, unit, name, team, meta) => `<article class="card gk-card"><div class="cardlabel">${title}</div><div class="cardvalue">${value}<small>${unit}</small></div>${logo(team) ? `<img class="cardlogo" src="${logo(team)}" alt="">` : ''}<div class="cardname">${esc(name)}</div><div class="cardteam">${esc(team)} · ${meta}</div></article>`;
     const empty = (title) => `<article class="card gk-card"><div class="cardlabel">${title}</div><div class="cardvalue">—</div><div class="small">Underlag saknas</div></article>`;
@@ -403,7 +407,7 @@
       sv ? card('Räddnings %', f(sv.saves / sv.shots * 100, 1), '%', sv.name, sv.team, `${sv.games} matcher · minst ${minGp}`) : empty('Räddnings %'),
       gsm ? card('Game Score / match · målvakt', f(gsm.gs / gsm.gp, 2), 'GS/M', gsm.name, gsm.team, `${gsm.gp} matcher · minst ${minGsGp}`) : empty('Game Score / match'),
       bg ? card('Bästa match · Game Score', f(bg.gs, 1), 'GS', bg.name, bg.team, `${bg.svs} räddn. mot ${esc(bg.opponent)} · ${date(bg.date)}`) : empty('Bästa match'),
-      saves ? card('Flest räddningar', f(saves.saves, 0), 'RÄDDN.', saves.name, saves.team, `${saves.games} matcher · ${f(saves.saves / saves.shots * 100, 1)} %`) : empty('Flest räddningar'),
+      ms ? card('Flest räddningar i en match', f(ms.saves, 0), 'RÄDDN.', ms.goalie_name, ms.team, `${ms.saves} av ${ms.shots} skott mot ${esc(ms.opponent)} · ${date(ms.match_date)}`) : empty('Flest räddningar i en match'),
     ].join('');
   }
   function leaderCards(tabId) {
