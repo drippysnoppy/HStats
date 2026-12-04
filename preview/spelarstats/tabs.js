@@ -218,7 +218,7 @@
   function playerSpec() {
     const strength = playerZoneStrength(), min = +($('#playermin')?.value || 1), pctM = st.metric === 'pct';
     const team = singleTeam(), player = st.zp;
-    const val = (r) => f(zoneVal(r), pctM ? 1 : 0) + (pctM ? '%' : '');
+    const val = (r) => f(zoneVal(r), pctM ? 1 : pzP60() ? 2 : 0) + (pctM ? '%' : '');
     const rows = Z.map(([id, name, path, x, y]) => {
       let r;
       if (player) r = zs.find((z) => z.zone === id && z.strength === strength && zkey(z.player_name) === zkey(player.name) && zkey(z.team) === zkey(player.team));
@@ -229,10 +229,10 @@
     const league = st.league === 'HA' ? 'HOCKEYALLSVENSKAN' : 'SHL', metric = playerZoneMetricLabel();
     const tot = rows.reduce((a, z) => a + (z.r ? (+zoneVal(z.r) || 0) : 0), 0);
     return {
-      rows, longValue: pctM, names: !player, zoneLogos: !team && !player, logoTeam: team || player?.team || null,
+      rows, longValue: pctM || pzP60(), names: !player, zoneLogos: !team && !player, logoTeam: team || player?.team || null,
       head: player ? player.name : team ? team : (en() ? 'WHO OWNS THE ZONE?' : 'VEM ÄGER ZONEN?'),
-      sub: [metric, player ? player.team.toUpperCase() : team ? '' : league, strength === '5v5' ? '5V5' : '2026/27'].filter(Boolean).join(' · '),
-      total: player && !pctM ? `${en() ? 'TOTAL' : 'TOTALT'}: ${f(tot, 0)} ${metric}` : '',
+      sub: [metric, player ? player.team.toUpperCase() : team ? '' : league, strength === '5v5' ? '5V5' : strength === 'pp' ? 'POWERPLAY' : '2026/27'].filter(Boolean).join(' · '),
+      total: player && !pctM && !pzP60() ? `${en() ? 'TOTAL' : 'TOTALT'}: ${f(tot, 0)} ${metric}` : '',
     };
   }
   async function zoneGraphic(spec) {
