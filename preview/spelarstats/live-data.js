@@ -805,7 +805,7 @@
     await load('goalie-view.js?v=27');
     await load('real-app.js?v=72');
     await load('formations.js?v=8');
-    await load('tabs.js?v=14');
+    await load('tabs.js?v=15');
     hideLoading();
   }
 

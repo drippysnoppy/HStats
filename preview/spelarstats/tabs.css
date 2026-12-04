@@ -202,3 +202,12 @@ a.gk-profile:hover b{color:#ff8a8a;text-decoration:underline}
 .eh-view-only .eh-view-shield{display:flex;position:absolute;inset:0;z-index:5;background:transparent;border:0;cursor:pointer;align-items:flex-start;justify-content:center;padding-top:14px}
 .eh-view-only .eh-view-shield span{background:#e23636;color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .eh-view-only iframe{pointer-events:none}
+.eh-locked [data-group="pzstrength"] button:not([data-value="all"])::after,.eh-locked [data-group="pzrate"] button[data-value="p60"]::after{content:" 🔒";font-size:.85em}
+/* Ruta över Spelaranalys för gratisbesökare */
+.eh-analysis-cta{display:none}
+.eh-locked .eh-analysis-cta{display:block;margin:0 0 16px;padding:20px;border:1px solid rgba(226,54,54,.6);border-radius:10px;background:linear-gradient(135deg,rgba(226,54,54,.16),rgba(18,23,32,.97) 50%);color:#f3f4f6;text-align:center;scroll-margin-top:80px}
+.eh-locked .eh-analysis-cta[hidden]{display:none}
+.eh-analysis-cta .eh-lock-heading b{display:block;font:800 24px 'Barlow Condensed',sans-serif;letter-spacing:.5px}
+.eh-analysis-cta .eh-lock-heading span{display:block;color:#e6ebf2;font-size:14px;margin:6px 0 14px}
+.eh-analysis-cta .eh-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:14px;justify-content:center}
+@media(max-width:650px){.eh-analysis-cta .eh-plan-grid{grid-template-columns:1fr}}

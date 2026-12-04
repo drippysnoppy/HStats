@@ -6,7 +6,7 @@
   const $ = (s) => document.querySelector(s);
   const TABS = [
     // Spelaranalys ligger under rinkarna på Zoner-sidan; fliken hoppar dit.
-    ['zones', 'Zoner', 'Zones', ['.rinkgrid', '#teamAgainst', '.eh-lock-cta', '#analysis', '#formations', '.portraitpanel']],
+    ['zones', 'Zoner', 'Zones', ['.rinkgrid', '#teamAgainst', '.eh-lock-cta', '.eh-analysis-cta', '#analysis', '#formations', '.portraitpanel']],
     ['analysis', 'Spelaranalys', 'Player analysis', [], 'zones', '#analysis'],
     ['goalies', 'Målvakter', 'Goalies', ['#goalies']],
     ['formtrend', 'Formtrend', 'Form trend', ['#formtrend']],
@@ -36,7 +36,8 @@
     if (push) setTimeout(() => {
       const first = { zones: '#zones', goalies: '#goalies', formtrend: '#formtrend', points: '.points-page' }[tab[0]];
       const nav = $('.viewbar'), sticky = nav && getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight + 12 : 8;
-      scrollToEl($(clicked[5] || first), sticky);
+      const target = clicked[0] === 'analysis' && document.documentElement.classList.contains('eh-locked') ? $('.eh-analysis-cta') : $(clicked[5] || first);
+      scrollToEl(target, sticky);
     }, 60);
     document.querySelectorAll('.anchors a').forEach((a) => {
       const on = a.dataset.tab === clicked[0];
@@ -425,6 +426,18 @@
       Formtrend syns (Net xG, topp 3) men går inte att ändra. Spelaranalys, lagzoner och GSAx är låsta. */
   function freeAccess() {
     const locked = document.documentElement.classList.contains('eh-locked');
+    // Spelaranalys: tydlig ruta med medlemskapen precis ovanför den låsta analysen.
+    const an = $('#analysis');
+    if (an && !document.querySelector('.eh-analysis-cta')) {
+      const src = document.querySelector('.eh-lock-cta');
+      const box = document.createElement('section');
+      box.className = 'eh-analysis-cta';
+      box.innerHTML = src ? src.innerHTML : '';
+      const h = box.querySelector('.eh-lock-heading b'); if (h) h.textContent = '🔒 SPELARANALYS KRÄVER MEDLEMSKAP';
+      const sub = box.querySelector('.eh-lock-heading span'); if (sub) sub.textContent = 'xG, xGF/xGA, Corsi och percentiler för alla spelare – välj ett medlemskap för att låsa upp.';
+      box.addEventListener('click', (e) => { if (e.target.closest('button')) parent.postMessage({ type: 'eh-paywall' }, location.origin); });
+      an.before(box);
+    }
     const gk = $('#goalies'), ft = $('#formtrend');
     if (gk) gk.classList.remove('eh-lock-area');
     if (ft) { ft.classList.remove('eh-lock-area'); ft.classList.toggle('eh-view-only', locked); }
