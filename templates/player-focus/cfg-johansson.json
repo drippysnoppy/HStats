@@ -9,7 +9,7 @@
   "value": 6.63,
   "signed": true,
   "label": "räddade mål över<br>förväntat vid 5 mot 5",
-  "note": "Bara Marek Langhamer och Filip Larsson har fler i SHL den här säsongen."
+  "note": "Bara tre målvakter i SHL har fler den här säsongen."
  },
  "game": {
   "kicker": "3/12 MOT TIMRÅ IK",
@@ -42,28 +42,28 @@
  "cumTitle": "Tre raka matcher<br>utan 5 mot 5-mål",
  "cumSub": "12/11–19/11 · räddade mål över förväntat, ihopräknat",
  "top5Kicker": "MÅLVAKTERNA I SHL",
- "top5Title": "Trea i SHL<br>den här säsongen",
+ "top5Title": "Fyra i SHL<br>den här säsongen",
  "top5Sub": "Räddade mål över förväntat vid 5 mot 5",
  "top5": [
+  [
+   "Filip Larsson",
+   "Orebro_Hockey.png",
+   12.24
+  ],
   [
    "Marek Langhamer",
    "Malmo_Redhawks.png",
    11.72
   ],
   [
-   "Filip Larsson",
-   "Orebro_Hockey.png",
-   10.95
+   "Joel Lassinantti",
+   "Lulea_Hockey.png",
+   8.25
   ],
   [
    "Lars Johansson",
    "Frolunda_HC.png",
    6.63
-  ],
-  [
-   "Joel Lassinantti",
-   "Lulea_Hockey.png",
-   6.49
   ],
   [
    "Melker Thelin",
@@ -88,5 +88,5 @@
    true
   ]
  ],
- "hi": 2
+ "hi": 3
 }
