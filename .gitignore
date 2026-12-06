@@ -8,3 +8,11 @@ templates/post-a/common.css
 templates/post-a/logos/
 templates/post-a/node_modules
 templates/player-focus/node_modules
+templates/team-post/*_*.png
+templates/team-post/HV71.png
+templates/team-post/Bjorkloven.png
+templates/team-post/__pycache__/
+templates/team-post/bed.wav
+templates/team-post/cfg.js
+templates/team-post/common.css
+templates/team-post/node_modules

@@ -1,0 +1,168 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="cfg.js"></script><style>
+body.v{height:1920px}
+.logo-bg{position:absolute;right:-260px;top:300px;width:1000px;opacity:.07;filter:grayscale(1)}
+body.v .logo-bg{top:420px;width:1100px;right:-320px}
+.team{display:flex;align-items:center;gap:22px;margin-top:44px}
+.team img{width:92px;height:92px;object-fit:contain}
+.team span{font-size:40px;color:#c9d0db;font-weight:500}
+.name{font-family:Oswald;font-weight:700;font-size:118px;line-height:1.02;margin-top:26px;text-transform:uppercase}
+.name span{display:inline-block}
+.num{font-family:Oswald;font-weight:700;font-size:230px;line-height:.9;color:#e0423a;margin-top:30px;transform-origin:0 50%;display:inline-block}
+.lbl{font-family:Oswald;font-weight:500;font-size:50px;line-height:1.1;text-transform:uppercase;margin-top:26px}
+.note{margin-top:16px;font-size:36px;color:#dfe4ea;line-height:1.35}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #262c38;padding-top:34px}
+.stats div{font-family:Oswald;font-weight:700;font-size:76px;line-height:1}
+.stats small{display:block;font-family:Inter;font-weight:500;font-size:22px;color:#b4bcc8;letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
+h2{font-family:Oswald;font-weight:700;font-size:96px;line-height:1.04;text-transform:uppercase;margin-top:34px}
+h2 em{font-style:normal;color:#e0423a}
+.sub{font-size:34px;color:#c9d0db;margin-top:18px;line-height:1.3}
+/* före/efter */
+.cmp{margin-top:30px}
+.legend{display:flex;gap:40px;font-size:28px;color:#dfe4ea;margin-bottom:18px}
+.legend i{display:inline-block;width:26px;height:26px;border-radius:6px;vertical-align:-4px;margin-right:12px}
+.crow{padding:12px 0;border-bottom:2px solid #1f2430}
+.crow .cl{font-family:Oswald;font-weight:500;font-size:36px;text-transform:uppercase;letter-spacing:.02em}
+.bars{display:grid;grid-template-columns:1fr 150px;align-items:center;row-gap:8px;column-gap:18px;margin-top:8px}
+.bar2{height:28px;border-radius:6px}
+.bar2.b{background:#4a5263}.bar2.a{background:#e0423a}
+.bv{font-family:Oswald;font-weight:700;font-size:40px;line-height:1;text-align:right}
+.bv.b{color:#c9d0db}.bv.a{color:#fff}
+/* lista */
+.rows{margin-top:34px}
+.row{display:grid;grid-template-columns:56px 96px 1fr auto;align-items:center;gap:16px;padding:18px 0;border-bottom:2px solid #1f2430}
+.row .pos{font-family:Oswald;font-weight:700;font-size:54px;color:#8a93a3}
+.row img{width:78px;height:78px;object-fit:contain}
+.row b{font-family:Oswald;font-weight:700;font-size:50px;text-transform:uppercase;display:block;line-height:1.1}
+.row i{font-style:normal;font-size:28px;color:#b4bcc8}
+.row .val{font-family:Oswald;font-weight:700;font-size:76px}
+.row.hi .pos,.row.hi b,.row.hi .val{color:#e0423a}
+.bar{height:10px;border-radius:5px;background:#4a5263;margin-top:10px}
+.row.hi .bar{background:#e0423a}
+/* rink */
+.rinkwrap{margin-top:26px;position:relative}
+.rinkwrap svg{display:block}
+.rlegend{display:flex;gap:34px;font-size:28px;color:#dfe4ea;margin-top:16px}
+.rlegend i{display:inline-block;border-radius:50%;vertical-align:-3px;margin-right:12px}
+.browser{margin-top:46px;border:2px solid #262c38;border-radius:22px;overflow:hidden;background:#11141b}
+.browser .top{display:flex;align-items:center;gap:12px;padding:16px 20px;background:#151922}
+.browser .top i{width:16px;height:16px;border-radius:50%;background:#3a4252}
+.browser .top span{margin-left:28px;flex:1;background:#0b0d12;border-radius:20px;padding:10px 22px;font-size:26px;color:#e6e9ef}
+.browser img{display:block;width:100%}
+.big{font-family:Oswald;font-weight:700;font-size:128px;white-space:nowrap;line-height:1}
+.big span{color:#e0423a}
+.wipe{position:absolute;top:0;bottom:0;width:1300px;left:-2000px;background:#e0423a;transform:skewX(-12deg);z-index:5}
+.sc{position:absolute;top:260px;left:70px;right:160px;bottom:540px}
+body:not(.v) .mark{left:80px;bottom:70px}
+body.v .stats{padding-top:22px}
+body.v .stats div{font-size:66px}
+body.v .name{font-size:100px;margin-top:20px}
+body.v .num{font-size:200px;margin-top:20px}
+body.v .lbl{font-size:42px;margin-top:18px}
+body.v .note{font-size:31px;margin-top:12px}
+body.v .team{margin-top:30px}
+body.v .team img{width:80px;height:80px}
+body.v h2{font-size:78px;margin-top:24px}
+body.v .sub{font-size:30px}
+body.v .crow{padding:12px 0}
+body.v .crow .cl{font-size:34px}
+body.v .bar2{height:28px}
+body.v .bv{font-size:42px}
+body.v .bars{grid-template-columns:1fr 120px;row-gap:8px;margin-top:8px}
+body.v .legend{font-size:26px;margin-bottom:8px}
+body.v .row{grid-template-columns:48px 76px 1fr auto;padding:14px 0}
+body.v .row img{width:64px;height:64px}
+body.v .row b{font-size:44px}
+body.v .row i{font-size:25px}
+body.v .row .val{font-size:64px}
+body.v .row .pos{font-size:46px}
+body.v .rlegend{font-size:26px}
+body.v .mark{left:70px;top:1335px;bottom:auto;z-index:6}
+</style></head><body>
+<img class="logo-bg" id="bg">
+<div id="root"></div>
+<div class="mark" id="m">EXPECTEDHOCKEY.SE</div>
+<script>
+const C=window.CFG, M=window.MODE;
+const fmt=v=>String(v).replace(".",",");
+const kick=t=>`<div class="kicker">${t}</div>`;
+const teamRow=`<div class="team"><img src="${C.logo}"><span>${C.teamLine}</span></div>`;
+const nameH=`<div class="name"><span id="w1">${C.first}</span><br><span id="w2">${C.last}</span></div>`;
+const statsH=`<div class="stats" id="st">${C.stats.map(s=>`<div>${s[0]}<small>${s[1]}</small></div>`).join("")}</div>`;
+const s1=()=>`${kick(C.league)}${teamRow}${nameH}<div class="num" id="n1">${C.hook.value}</div><div class="lbl" id="l1">${C.hook.label}</div><p class="note" id="no1">${C.hook.note}</p>`;
+// scen 2: före/efter eller lista
+function s2(){
+ const P=C.s2;
+ if(P.type==="cmp"){
+  const rows=P.rows.map((r,i)=>{const mx=Math.max(r[1],r[2]);return `<div class="crow"><div class="cl">${r[0]}</div><div class="bars">
+   <div class="bar2 b" id="cb${i}" data-w="${100*r[1]/mx}" style="width:${100*r[1]/mx}%"></div><div class="bv b">${r[3]}</div>
+   <div class="bar2 a" id="ca${i}" data-w="${100*r[2]/mx}" style="width:${100*r[2]/mx}%"></div><div class="bv a">${r[4]}</div></div></div>`}).join("");
+  return `${kick(P.kicker)}<h2>${P.title}</h2><div class="sub">${P.sub}</div><div class="cmp"><div class="legend"><span><i style="background:#4a5263"></i>${P.lb}</span><span><i style="background:#e0423a"></i>${P.la}</span></div>${rows}</div>`;
+ }
+ const rows=P.rows.map((r,i)=>`<div class="row${i===P.hi?" hi":""}"><div class="pos">${i+1}</div><img src="${r[1]}"><div><b>${r[0]}</b><i>${r[2]}</i><div class="bar" id="bar${i}" data-w="${100*r[3]/P.rows[0][3]}" style="width:${100*r[3]/P.rows[0][3]}%"></div></div><div class="val">${fmt(r[3])}</div></div>`).join("");
+ return `${kick(P.kicker)}<h2>${P.title}</h2><div class="sub">${P.sub}</div><div class="rows">${rows}</div>`;
+}
+// scen 3: rink (halv zon, mål uppåt). Koordinater i dm: x = ut från mållinjen, y = i sidled.
+function rink(W){
+ const s=W/310, H=(40+215)*s, X=y=>W/2+y*s, Y=x=>(x+40)*s;
+ const ln=(x,c,w)=>`<line x1="${X(-150)}" x2="${X(150)}" y1="${Y(x)}" y2="${Y(x)}" stroke="${c}" stroke-width="${w*s}"/>`;
+ let g=`<clipPath id="rc"><path d="M${X(-150)} ${Y(215)} L${X(-150)} ${Y(-40+85)} Q${X(-150)} ${Y(-40)} ${X(-65)} ${Y(-40)} L${X(65)} ${Y(-40)} Q${X(150)} ${Y(-40)} ${X(150)} ${Y(45)} L${X(150)} ${Y(215)} Z"/></clipPath>`;
+ g+=`<g clip-path="url(#rc)"><rect x="0" y="0" width="${W}" height="${H}" fill="#f4f6f9"/>`;
+ g+=ln(0,"#d33",1)+ln(189,"#2f5fd0",3);
+ g+=`<path d="M${X(-18)} ${Y(0)} A${18*s} ${18*s} 0 0 0 ${X(18)} ${Y(0)} Z" fill="#bcd6f2" stroke="#d33" stroke-width="${0.5*s}"/>`;
+ g+=`<rect x="${X(-9)}" y="${Y(-11)}" width="${18*s}" height="${11*s}" fill="none" stroke="#d33" stroke-width="${0.8*s}"/>`;
+ [-70,70].forEach(y=>{g+=`<circle cx="${X(y)}" cy="${Y(60)}" r="${45*s}" fill="none" stroke="#d33" stroke-width="${0.6*s}"/><circle cx="${X(y)}" cy="${Y(60)}" r="${3*s}" fill="#d33"/>`;});
+ g+=`</g><path d="M${X(-150)} ${Y(215)} L${X(-150)} ${Y(45)} Q${X(-150)} ${Y(-40)} ${X(-65)} ${Y(-40)} L${X(65)} ${Y(-40)} Q${X(150)} ${Y(-40)} ${X(150)} ${Y(45)} L${X(150)} ${Y(215)}" fill="none" stroke="#9aa3b2" stroke-width="${1.2*s}"/>`;
+ const pts=C.shots.split(";").map(t=>t.split(",").map(Number)).filter(p=>p[0]<=212&&p[0]>=-38);
+ const sh=pts.filter(p=>!p[2]), go=pts.filter(p=>p[2]);
+ sh.forEach((p,i)=>{g+=`<circle class="sd" data-i="${i}" cx="${X(p[1])}" cy="${Y(p[0])}" r="${2.4*s}" fill="#5b6474" fill-opacity=".55"/>`});
+ go.forEach((p,i)=>{g+=`<circle class="gd" data-i="${i}" cx="${X(p[1])}" cy="${Y(p[0])}" r="${3.6*s}" fill="#e0423a" stroke="#fff" stroke-width="${0.8*s}"/>`});
+ return {svg:`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`,ns:sh.length,ng:go.length};
+}
+function s3(W){
+ const P=C.s3,r=rink(W);
+ const leg=`<div class="rlegend"><span><i style="width:24px;height:24px;background:#e0423a;border:3px solid #fff"></i>Mål</span>${r.ns?`<span><i style="width:18px;height:18px;background:#8a93a3"></i>Skott på mål</span>`:""}</div>`;
+ return `${kick(P.kicker)}<h2>${P.title}</h2><div class="sub">${P.sub}</div><div class="rinkwrap">${r.svg}</div>${leg}`;
+}
+document.getElementById("bg").src=C.logo;
+const R=document.getElementById("root");
+const hideBg=()=>document.getElementById("bg").style.display="none";
+if(M==="img1"){R.innerHTML=`<div class="wrap">${s1()}<div style="position:absolute;left:0;right:0;bottom:110px">${statsH}</div></div>`;}
+if(M==="img2"){hideBg();R.innerHTML=`<div class="wrap">${s2()}</div>`;}
+if(M==="img3"){hideBg();R.innerHTML=`<div class="wrap">${s3(C.rinkW||790)}</div>`;}
+if(M==="img4"){hideBg();R.innerHTML=`<div class="wrap">${kick("SHL · HOCKEYALLSVENSKAN")}<h2>${C.site.title}</h2><div class="sub">${C.site.sub}</div><div class="browser"><div class="top"><i></i><i></i><i></i><span>expectedhockey.se</span></div><img src="site.png"></div></div><div class="big" id="big" style="position:absolute;left:80px;bottom:70px">expectedhockey<span>.se</span></div>`;document.getElementById("m").style.display="none";
+  const b=document.getElementById("big");b.style.fontSize=Math.floor(128*920/b.offsetWidth)+"px";}
+if(M==="video"){
+ document.body.className="v";
+ R.innerHTML=`<div class="sc" id="s1">${s1()}<div style="margin-top:30px">${statsH}</div></div>
+ <div class="sc" id="s2" style="opacity:0">${s2()}</div>
+ <div class="sc" id="s3" style="opacity:0">${s3(C.rinkWV||760)}</div>
+ <div class="sc" id="s4" style="opacity:0"><div style="position:absolute;top:330px;left:0;right:0">${kick(C.endKicker)}<div class="lbl" style="font-size:64px;margin-top:40px">Mer statistik på</div><div class="big" id="big" style="margin-top:20px">expectedhockey<span>.se</span></div><div class="note" style="font-size:40px;margin-top:34px">Statistik, xG och spelarprofiler för SHL och HockeyAllsvenskan.</div></div></div>
+ <div class="wipe" id="wp"></div><div id="fl" style="position:absolute;inset:0;background:#e0423a;opacity:0;z-index:7"></div>`;
+ const b=document.getElementById("big");b.style.fontSize=Math.floor(128*850/b.offsetWidth)+"px";
+}
+const $=id=>document.getElementById(id);
+const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const shake=(t,t0)=>{const k=Math.max(0,1-(t-t0)/0.35);return t>=t0&&k>0?`translate(${Math.sin(t*90)*14*k}px,${Math.cos(t*70)*10*k}px)`:""};
+const S=[["s1",-1,5],["s2",5,10],["s3",10,15],["s4",15,99]];
+const scene=(id,a,b,t)=>{const fi=a<0?1:ease((t-a)/0.32),fo=ease((t-(b-0.22))/0.22),e=$(id);
+ e.style.opacity=Math.min(fi,1-fo);e.style.transform=`translateX(${(1-fi)*140-fo*160}px) skewX(${(1-fi)*-4}deg)`};
+const SD=[...document.querySelectorAll(".sd")],GD=[...document.querySelectorAll(".gd")];
+window.draw=t=>{
+ S.forEach(s=>scene(s[0],s[1],s[2],t));
+ const near=[5,10,15].find(x=>t>=x-0.3&&t<x+0.25);$("wp").style.left=near===undefined?"-2000px":(-1700+(t-(near-0.3))/0.55*3100)+"px";
+ // KROK: allt synligt i bildruta 0, siffran slår in 1,3 -> 1 med skak, röd blixt, loggan stark första halvsekunden
+ $("bg").style.opacity=t<0.5?0.3:0.07+0.23*(1-ease((t-0.5)/0.6));
+ $("bg").style.transform=`translate(${-t*6}px,${Math.sin(t*.7)*12}px) scale(${1+0.12*(1-ease(t/0.5))})`;
+ [$("w1"),$("w2")].forEach((e,i)=>{const p=back(t/0.2);e.style.transform=`translateX(${(1-p)*(i?-60:60)}px)`});
+ $("n1").style.transform=`scale(${1+0.3*(1-back(t/0.25))}) ${shake(t,0.2)}`;
+ $("l1").style.opacity=cl((t-0.1)/0.12);$("no1").style.opacity=cl((t-0.18)/0.15);
+ $("fl").style.opacity=t<0.2?0.5*(1-t/0.2):0;
+ const st=$("st");st.style.opacity=cl((t-1.0)/0.4);st.style.transform=`translateY(${(1-ease((t-1.0)/0.4))*40}px)`;
+ // scen 2: staplar växer
+ document.querySelectorAll("#s2 [data-w]").forEach((e,i)=>{const k=Math.floor(i/2),p=back((t-5.4-k*0.18-(e.classList.contains("a")?0.25:0))/0.6);e.style.width=(Math.max(0,p)*e.dataset.w)+"%"});
+ // scen 3: skotten tänds, sedan målen
+ const ps=cl((t-10.4)/1.6);SD.forEach((e,i)=>{const on=i/Math.max(1,SD.length)<ps;e.style.opacity=on?1:0});
+ GD.forEach((e,i)=>{const p=back((t-(SD.length?11.9:10.5)-i*(1.8/Math.max(1,GD.length)))/0.25);e.style.opacity=p>0?1:0;e.setAttribute("r",(Math.max(0,p)*parseFloat(e.dataset.r0||(e.dataset.r0=e.getAttribute("r")))).toFixed(1))});
+ $("m").style.opacity=t<15?1:1-ease((t-15)/0.3);
+};
+</script></body></html>
