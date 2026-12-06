@@ -1,0 +1,10 @@
+templates/post-a/*_*.png
+templates/post-a/AIK.png
+templates/post-a/HV71.png
+templates/post-a/__pycache__/
+templates/post-a/bed14.wav
+templates/post-a/cfg.js
+templates/post-a/common.css
+templates/post-a/logos/
+templates/post-a/node_modules
+templates/player-focus/node_modules
