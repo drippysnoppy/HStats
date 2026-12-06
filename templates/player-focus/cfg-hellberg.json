@@ -1,0 +1,97 @@
+{
+ "league": "SHL",
+ "team": "Djurgårdens IF",
+ "logo": "Djurgardens_IF.png",
+ "name": "Magnus Hellberg",
+ "first": "Magnus",
+ "last": "Hellberg",
+ "hook": {
+  "value": 5.82,
+  "signed": true,
+  "label": "räddade mål över<br>förväntat vid 5 mot 5",
+  "note": "Minus efter 8 matcher. Sedan dess +8,3 på 10 matcher."
+ },
+ "game": {
+  "kicker": "5/12 MOT TIMRÅ IK",
+  "mega": 27,
+  "megaLabel": "räddningar",
+  "d1": "1",
+  "d1Label": "Insläppt",
+  "d2": 1.37,
+  "d2signed": true,
+  "d2Label": "Över förväntat 5 mot 5"
+ },
+ "series": [
+  -2.21,
+  -1.14,
+  0.52,
+  0.32,
+  0.94,
+  1.15,
+  -1.28,
+  -0.79,
+  0.31,
+  1.27,
+  2.18,
+  1.69,
+  1.31,
+  -0.38,
+  -1.04,
+  0.83,
+  0.74,
+  1.37
+ ],
+ "seriesTitle": "Räddade mål<br>över förväntat",
+ "seriesSub": "5 mot 5 · alla 18 matcher den här säsongen",
+ "seriesCap": "+1,4 mot Timrå",
+ "cumTitle": "Från minus<br>till plus",
+ "cumSub": "Räddade mål över förväntat, ihopräknat",
+ "top5Kicker": "MAGNUS HELLBERG · BÄSTA MATCHERNA",
+ "top5Title": "Hans fem<br>bästa matcher",
+ "top5Sub": "Räddade mål över förväntat vid 5 mot 5",
+ "top5": [
+  [
+   "29/10 mot HV71",
+   "HV71.png",
+   2.18
+  ],
+  [
+   "31/10 mot Brynäs IF",
+   "Brynas_IF.png",
+   1.69
+  ],
+  [
+   "5/12 mot Timrå IK",
+   "Timra_IK.png",
+   1.37
+  ],
+  [
+   "14/11 mot Örebro",
+   "Orebro_Hockey.png",
+   1.31
+  ],
+  [
+   "24/10 mot Luleå",
+   "Lulea_Hockey.png",
+   1.27
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   18,
+   false
+  ],
+  [
+   "Räddningar",
+   504,
+   false
+  ],
+  [
+   "Över förväntat",
+   5.82,
+   true
+  ]
+ ],
+ "hi": -1
+}

@@ -37,6 +37,12 @@ h2 em{font-style:normal;color:#e0423a}
 .sc{position:absolute;top:260px;left:70px;right:160px;bottom:540px}
 body:not(.v) .mark{left:80px;bottom:70px}
 body.v .stats{padding-top:22px}
+body.v .name{font-size:100px;margin-top:20px}
+body.v .num{font-size:200px;margin-top:20px}
+body.v .lbl{font-size:42px;margin-top:18px}
+body.v .note{font-size:31px;margin-top:12px}
+body.v .team{margin-top:30px}
+body.v .team img{width:80px;height:80px}
 body.v .stats div{font-size:66px}
 body.v h2{font-size:80px;margin-top:26px}
 body.v .sub{font-size:32px}
@@ -47,6 +53,19 @@ body.v .row i{font-size:25px}
 body.v .row .val{font-size:64px}
 body.v .row .pos{font-size:46px}
 body.v .mark{left:70px;top:1335px;bottom:auto;z-index:6}
+html.many .row{padding:8px 0}
+html.many .row img{width:62px;height:62px}
+html.many .row b{font-size:42px}
+html.many .row .val{font-size:60px}
+html.many body.v .row{padding:6px 0}
+html.many body.v .row img{width:56px;height:56px}
+html.many body.v .row b{font-size:38px}
+html.many body.v .row i{font-size:23px}
+html.many body.v .row .val{font-size:54px}
+html.dates .row{grid-template-columns:150px 70px 1fr auto}
+html.dates .row .pos{font-size:36px;color:#cfd5df}
+html.dates body.v .row{grid-template-columns:130px 60px 1fr auto}
+html.dates body.v .row .pos{font-size:32px}
 </style></head><body>
 <img class="logo-bg" id="bg">
 <div id="root"></div>
@@ -58,7 +77,9 @@ const kick=t=>`<div class="kicker">${t}</div>`;
 const teamRow=`<div class="team"><img src="${C.logo}"><span>${C.team}</span></div>`;
 const nameH=`<div class="name"><span id="w1">${C.first}</span><br><span id="w2">${C.last}</span></div>`;
 const statsH=`<div class="stats" id="st">${C.stats.map(s=>`<div>${s[0]}<small>${s[1]}</small></div>`).join("")}</div>`;
-const rowsH=C.top5.map((r,i)=>`<div class="row${i===C.hi?" hi":""}"><div class="pos">${i+1}</div><img src="${r[1]}"><div><b>${r[0]}</b><i>${r[2]}</i><div class="bar" id="bar${i}" style="width:${Math.round(100*r[3]/C.top5[0][3])}%"></div></div><div class="val">${fmt(r[3])}</div></div>`).join("");
+const rowsH=C.top5.map((r,i)=>`<div class="row${i===C.hi?" hi":""}"><div class="pos">${C.posLabels?C.posLabels[i]:i+1}</div><img src="${r[1]}"><div><b>${r[0]}</b><i>${r[2]}</i><div class="bar" id="bar${i}" style="width:${Math.round(100*r[3]/C.top5[0][3])}%;${C.noBars?"display:none":""}"></div></div><div class="val">${r[4]!==undefined?r[4]:fmt(r[3])}</div></div>`).join("");
+if(C.top5.length>5)document.documentElement.classList.add("many");
+if(C.posLabels)document.documentElement.classList.add("dates");
 const s1=()=>`${kick(C.league)}${teamRow}${nameH}<div class="num" id="n1">${C.hook.value}</div><div class="lbl" id="l1">${C.hook.label}</div><p class="note" id="no1">${C.hook.note}</p>`;
 const s2=()=>`${kick(C.top5Kicker)}<h2>${C.top5Title}</h2><div class="sub">${C.top5Sub}</div><div class="rows">${rowsH}</div>`;
 document.getElementById("bg").src=C.logo;
@@ -74,7 +95,7 @@ if(M==="video"){
  <div class="sc" id="s3" style="opacity:0"><div style="position:absolute;top:330px;left:0;right:0">${kick(C.endKicker)}<div class="lbl" style="font-size:64px;margin-top:40px">Mer statistik på</div><div class="big" id="big" style="margin-top:20px">expectedhockey<span>.se</span></div><div class="note" style="font-size:40px;margin-top:34px">Statistik, xG och spelarprofiler för SHL och HockeyAllsvenskan.</div></div></div>
  <div class="wipe" id="wp"></div><div id="fl" style="position:absolute;inset:0;background:#e0423a;opacity:0;z-index:7"></div>`;
  const b=document.getElementById("big");b.style.fontSize=Math.floor(128*850/b.offsetWidth)+"px";
- document.querySelectorAll("#s2 .row").forEach(r=>{r.style.padding="18px 0"});
+ document.querySelectorAll("#s2 .row").forEach(r=>{r.style.padding=C.top5.length>5?"7px 0":"18px 0"});
 }
 const $=id=>document.getElementById(id);
 const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};

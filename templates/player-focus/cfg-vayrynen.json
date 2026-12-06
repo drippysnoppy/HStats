@@ -1,0 +1,99 @@
+{
+ "league": "HOCKEYALLSVENSKAN",
+ "team": "Södertälje SK",
+ "logo": "Sodertalje_SK.png",
+ "name": "Teemu Väyrynen",
+ "first": "Teemu",
+ "last": "Väyrynen",
+ "int": true,
+ "hook": {
+  "value": 6,
+  "signed": false,
+  "label": "mål på de 7<br>senaste matcherna",
+  "note": "Poäng i alla sju matcher under Södertäljes segersvit."
+ },
+ "game": {
+  "kicker": "5/12 MOT VIMMERBY HOCKEY",
+  "mega": 1,
+  "megaLabel": "mål",
+  "d1": "4–1",
+  "d1Label": "Södertälje vann",
+  "d2": 1,
+  "d2signed": false,
+  "d2Label": "Skott på mål"
+ },
+ "series": [
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  1,
+  1,
+  0,
+  2,
+  1
+ ],
+ "seriesTitle": "Mål<br>match för match",
+ "seriesSub": "Alla 24 matcher den här säsongen",
+ "seriesCap": "1 mot Vimmerby",
+ "cumTitle": "Tio mål,<br>sex på sju matcher",
+ "cumSub": "Mål ihopräknat den här säsongen",
+ "top5Kicker": "SÖDERTÄLJE SK · MÅL",
+ "top5Title": "Näst flest mål<br>i Södertälje",
+ "top5Sub": "Den här säsongen",
+ "top5": [
+  [
+   "Carter Souch",
+   "Sodertalje_SK.png",
+   11
+  ],
+  [
+   "Teemu Väyrynen",
+   "Sodertalje_SK.png",
+   10
+  ],
+  [
+   "Andrew Vanderbeck",
+   "Sodertalje_SK.png",
+   9
+  ],
+  [
+   "Tarun Fizer",
+   "Sodertalje_SK.png",
+   8
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   24,
+   false
+  ],
+  [
+   "Mål",
+   10,
+   false
+  ],
+  [
+   "Poäng",
+   17,
+   false
+  ]
+ ],
+ "hi": 1
+}

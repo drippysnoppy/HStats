@@ -1,0 +1,101 @@
+{
+ "league": "HOCKEYALLSVENSKAN",
+ "team": "Mora IK",
+ "logo": "Mora_IK.png",
+ "name": "Oliver Tärnström",
+ "first": "Oliver",
+ "last": "Tärnström",
+ "int": true,
+ "hook": {
+  "value": 8,
+  "signed": false,
+  "label": "raka matcher<br>med poäng",
+  "note": "Längst i HockeyAllsvenskan just nu."
+ },
+ "game": {
+  "kicker": "5/12 MOT LEKSANDS IF",
+  "mega": 1,
+  "megaLabel": "assist",
+  "d1": "3–2",
+  "d1Label": "Mora vann",
+  "d2": 4,
+  "d2signed": false,
+  "d2Label": "Skott på mål"
+ },
+ "series": [
+  1,
+  0,
+  0,
+  1,
+  1,
+  1,
+  0,
+  0,
+  2,
+  0,
+  2,
+  0,
+  2,
+  2,
+  2,
+  2,
+  0,
+  0,
+  1,
+  2,
+  1,
+  1,
+  1,
+  2,
+  2,
+  1
+ ],
+ "seriesTitle": "Poäng<br>match för match",
+ "seriesSub": "Alla 26 matcher den här säsongen",
+ "seriesCap": "1 mot Leksand",
+ "cumTitle": "27 poäng,<br>20 av dem assist",
+ "cumSub": "Poäng ihopräknat den här säsongen",
+ "top5Kicker": "MORA IK · POÄNG",
+ "top5Title": "Flest poäng<br>i Mora",
+ "top5Sub": "Den här säsongen",
+ "top5": [
+  [
+   "Oliver Tärnström",
+   "Mora_IK.png",
+   27
+  ],
+  [
+   "Hampus Larsson",
+   "Mora_IK.png",
+   21
+  ],
+  [
+   "Ryland Mosley",
+   "Mora_IK.png",
+   20
+  ],
+  [
+   "Marcus Karlström",
+   "Mora_IK.png",
+   15
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   26,
+   false
+  ],
+  [
+   "Assist",
+   20,
+   false
+  ],
+  [
+   "Poäng",
+   27,
+   false
+  ]
+ ],
+ "hi": 0
+}
