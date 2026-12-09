@@ -1,0 +1,97 @@
+{
+ "league": "HOCKEYALLSVENSKAN",
+ "team": "Kalmar HC",
+ "logo": "Kalmar_HC.png",
+ "name": "Viktor Klingsell",
+ "first": "Viktor",
+ "last": "Klingsell",
+ "int": true,
+ "hook": {
+  "value": 8,
+  "signed": false,
+  "label": "mål på de 10<br>senaste matcherna",
+  "note": "Uttagen till JVM. På de 17 första matcherna blev det 4 mål."
+ },
+ "game": {
+  "kicker": "SENASTE MÅLEN: 4/12 MOT MORA IK",
+  "mega": 2,
+  "megaLabel": "mål",
+  "d1": "4–3",
+  "d1Label": "Kalmar vann",
+  "d2": 3,
+  "d2signed": false,
+  "d2Label": "Skott på mål"
+ },
+ "series": [
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  2,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  0,
+  1,
+  0,
+  1,
+  2,
+  0,
+  0,
+  2,
+  0
+ ],
+ "seriesTitle": "Mål<br>match för match",
+ "seriesSub": "Alla 27 matcher den här säsongen",
+ "seriesCap": "8 på de 10 senaste",
+ "cumTitle": "12 mål, 8 av dem<br>sedan 11 november",
+ "cumSub": "Mål ihopräknat den här säsongen",
+ "top5Kicker": "KALMAR HC · POÄNG",
+ "top5Title": "Flest poäng<br>i Kalmar",
+ "top5Sub": "Den här säsongen, t.o.m. 6/12",
+ "top5Fmt": "int",
+ "top5": [
+  [
+   "Viktor Klingsell",
+   "Kalmar_HC.png",
+   25
+  ],
+  [
+   "Allan McShane",
+   "Kalmar_HC.png",
+   23
+  ],
+  [
+   "Christian Felton",
+   "Kalmar_HC.png",
+   21
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   27,
+   false
+  ],
+  [
+   "Mål",
+   12,
+   false
+  ],
+  [
+   "Poäng",
+   25,
+   false
+  ]
+ ]
+}

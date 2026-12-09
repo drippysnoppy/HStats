@@ -84,3 +84,24 @@ P["roos"]=dict(league="SHL",team="Färjestad BK",logo="Farjestad_BK.png",first="
         ["Hugo Fransson","HV71.png","HV71 · 22 matcher",15]],
   site=dict(title="Varje back,<br><em>varje siffra</em>",sub="Poäng, skott och xG för alla spelare i SHL och HockeyAllsvenskan."),
   endKicker="SHL · HOCKEYALLSVENSKAN")
+
+# v2 efter Antons feedback 9/12
+P["hv71"]=dict(league="SHL",team="HV71",logo="HV71.png",first="HV71",last="",
+  hook=dict(value="−14,7",label="mål färre än förväntat vid 5 mot 5",note="40 mål på 54,7 förväntade. Bara Björklöven har större minus, och HV71 ligger sist i tabellen."),
+  stats=[["54,7","xG 5 mot 5"],["40","Mål 5 mot 5"],["21","Poäng"],["14:e","I tabellen"]],
+  top5Kicker="SHL · MÅL MINUS xG VID 5 MOT 5",top5Title="Skapar chanser,<br><em>får inte in dem</em>",top5Sub="Bara Färjestad och Frölunda har gjort fler mål än xG. T.o.m. 5/12.",hi=1,
+  top5=[["Björklöven","Bjorkloven.png","12:e i tabellen · 26 mål på 41,2 xG",15.20,"−15,2"],["HV71","HV71.png","14:e i tabellen · 40 mål på 54,7 xG",14.65,"−14,7"],
+        ["Malmö Redhawks","Malmo_Redhawks.png","5:a i tabellen · 40 mål på 54,3 xG",14.34,"−14,3"],["Timrå IK","Timra_IK.png","9:a i tabellen · 33 mål på 47,3 xG",14.28,"−14,3"],
+        ["Djurgårdens IF","Djurgardens_IF.png","11:e i tabellen · 33 mål på 44,2 xG",11.21,"−11,2"]],
+  site=dict(title="Varje lag,<br><em>match för match</em>",sub="Lagdata och xG vid 5 mot 5 för SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")
+P["ske"]=dict(league="SHL",team="Skellefteå AIK",logo="Skelleftea_AIK.png",first="Skellefteå",last="AIK",
+  hook=dict(value="87,9 %",label="räddningsprocent – lägst i SHL",note="Ändå släpper laget till minst skott och minst xG i ligan."),
+  stats=[["480","Skott emot"],["37,1","xG emot"],["−9,4","GSAx 5 mot 5"],["3:a","I tabellen"]],
+  top5Kicker="SHL · RÄDDNINGSPROCENT",top5Title="Topplag med<br><em>bottenräddningar</em>",top5Sub="Lagens målvakter, alla matcher t.o.m. 5/12",hi=0,noBars=True,
+  top5=[["Skellefteå AIK","Skelleftea_AIK.png","3:a i tabellen · GSAx −9,4",87.9,"87,9 %"],["Linköping HC","Linkoping_HC.png","13:e i tabellen · GSAx −6,3",88.3,"88,3 %"],
+        ["HV71","HV71.png","14:e i tabellen · GSAx −11,1",88.5,"88,5 %"],["Rögle BK","Rogle_BK.png","7:a i tabellen · GSAx +3,5",89.0,"89,0 %"],
+        ["Brynäs IF","Brynas_IF.png","8:a i tabellen · GSAx +1,6",89.7,"89,7 %"]],
+  site=dict(title="Varje målvakt,<br><em>match för match</em>",sub="Räddade mål över förväntat vid 5 mot 5 för SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")
+P["roos"]["hook"]=dict(value="19",label="poäng – flest bland backarna i SHL",note="16 av dem är assist, också flest av alla backar. Två poäng före Oliwer Kaski i Malmö.")
