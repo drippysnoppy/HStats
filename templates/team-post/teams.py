@@ -25,4 +25,13 @@ T={
   s3=dict(kicker="LINKÖPING HC · INSLÄPPTA MÅL",title="Alla 79 mål<br><em>mot Linköping</em>",sub="Varje prick är ett mål mot Linköping den här säsongen, alla spelformer."),
   site=dict(title="Lagdata för<br><em>varje lag</em>",sub="Form, xG och skottkartor för SHL och HockeyAllsvenskan."),
   endKicker="SHL · HOCKEYALLSVENSKAN"),
+"klingsell":dict(league="HOCKEYALLSVENSKAN",teamLine="Kalmar HC",logo="Kalmar_HC.png",first="Viktor",last="Klingsell",heat=True,
+  hook=dict(value="13",label="poäng på de 10 senaste matcherna",note="Uttagen till JVM. Åtta av poängen är mål, och med 25 poäng är han bäst i Kalmar den här säsongen."),
+  stats=[["27","Matcher"],["12","Mål"],["13","Assist"],["25","Poäng"]],
+  s2=dict(type="cmp",kicker="VIKTOR KLINGSELL · FORMEN",title="Så har han<br><em>tagit fart</em>",sub="Per match. De 17 första matcherna mot de 10 senaste.",
+    lb="Match 1–17",la="De 10 senaste",
+    rows=[["Poäng",0.71,1.3,"0,71","1,30"],["Mål",0.24,0.8,"0,24","0,80"],["Skott på mål",1.88,2.8,"1,9","2,8"]]),
+  s3=dict(kicker="VIKTOR KLINGSELL · SKOTTKARTA",title="Alla 12 mål<br><em>den här säsongen</em>",sub="Skott på mål och mål, alla spelformer."),
+  site=dict(title="Varje spelare,<br><em>varje skott</em>",sub="Spelarkort, skottkartor och poäng för SHL och HockeyAllsvenskan."),
+  endKicker="HOCKEYALLSVENSKAN · SHL"),
 }

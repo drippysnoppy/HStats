@@ -8,6 +8,7 @@ from shots import SHOTS
 LOGOS=os.environ.get("LOGOS",os.path.join(W,"..","post-a","logos"))
 OUT=sys.argv[1]; keys=sys.argv[2].split(","); what=sys.argv[3] if len(sys.argv)>3 else "all"
 os.makedirs(OUT,exist_ok=True); DUR=18
+SPEED=float(os.environ.get("SPEED","1"))  # >1 = snabbare klipp (kortare video)
 def page(b,cfg,mode,h):
     open(os.path.join(W,"cfg.js"),"w").write("window.CFG="+json.dumps(cfg,ensure_ascii=False)+";window.MODE='"+mode+"';")
     pg=b.new_page(viewport={"width":1080,"height":h}); pg.goto("file://"+W+"/page.html"); pg.wait_for_timeout(700); return pg
@@ -22,7 +23,7 @@ with sync_playwright() as p:
                 pg=page(b,c,f"img{i}",1350); pg.screenshot(path=f"{OUT}/{k}-{i}.png"); pg.close()
         if what in("all","video","frames"):
             pg=page(b,c,"video",1920); fr=tempfile.mkdtemp()
-            ts=[0,0.1,0.2,0.3,0.5,3,7,11,12.5,14.5,16.5] if what=="frames" else [2.0 if i==0 else i/30 for i in range(DUR*30)]
+            ts=[0,0.1,0.2,0.3,0.5,3,7,11,12.5,14.5,16.5] if what=="frames" else [2.0 if i==0 else i/30*SPEED for i in range(int(DUR*30/SPEED))]
             for i,t in enumerate(ts):
                 pg.evaluate(f"draw({t})"); pg.screenshot(path=f"{fr}/f{i:04d}.jpg",type="jpeg",quality=92)
             pg.close()

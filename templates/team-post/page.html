@@ -114,6 +114,8 @@ function rink(W){
  g+=`</g><path d="M${X(-150)} ${Y(215)} L${X(-150)} ${Y(45)} Q${X(-150)} ${Y(-40)} ${X(-65)} ${Y(-40)} L${X(65)} ${Y(-40)} Q${X(150)} ${Y(-40)} ${X(150)} ${Y(45)} L${X(150)} ${Y(215)}" fill="none" stroke="#9aa3b2" stroke-width="${1.2*s}"/>`;
  const pts=C.shots.split(";").map(t=>t.split(",").map(Number)).filter(p=>p[0]<=212&&p[0]>=-38);
  const sh=pts.filter(p=>!p[2]), go=pts.filter(p=>p[2]);
+ // heatmap (valfri): suddiga röda fläckar under prickarna
+ if(C.heat){g+=`<defs><filter id="hb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${9*s}"/></filter></defs><g filter="url(#hb)" class="heat" opacity="${M==="video"?0:1}">`+pts.map(p=>`<circle cx="${X(p[1])}" cy="${Y(p[0])}" r="${11*s}" fill="#e0423a" fill-opacity=".22"/>`).join("")+`</g>`;}
  sh.forEach((p,i)=>{g+=`<circle class="sd" data-i="${i}" cx="${X(p[1])}" cy="${Y(p[0])}" r="${2.4*s}" fill="#5b6474" fill-opacity=".55"/>`});
  go.forEach((p,i)=>{g+=`<circle class="gd" data-i="${i}" cx="${X(p[1])}" cy="${Y(p[0])}" r="${3.6*s}" fill="#e0423a" stroke="#fff" stroke-width="${0.8*s}"/>`});
  return {svg:`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`,ns:sh.length,ng:go.length};
@@ -161,6 +163,7 @@ window.draw=t=>{
  // scen 2: staplar växer
  document.querySelectorAll("#s2 [data-w]").forEach((e,i)=>{const k=Math.floor(i/2),p=back((t-5.4-k*0.18-(e.classList.contains("a")?0.25:0))/0.6);e.style.width=(Math.max(0,p)*e.dataset.w)+"%"});
  // scen 3: skotten tänds, sedan målen
+ document.querySelectorAll(".heat").forEach(e=>e.setAttribute("opacity",cl((t-10.2)/1.2)));
  const ps=cl((t-10.4)/1.6);SD.forEach((e,i)=>{const on=i/Math.max(1,SD.length)<ps;e.style.opacity=on?1:0});
  GD.forEach((e,i)=>{const p=back((t-(SD.length?11.9:10.5)-i*(1.8/Math.max(1,GD.length)))/0.25);e.style.opacity=p>0?1:0;e.setAttribute("r",(Math.max(0,p)*parseFloat(e.dataset.r0||(e.dataset.r0=e.getAttribute("r")))).toFixed(1))});
  $("m").style.opacity=t<15?1:1-ease((t-15)/0.3);
