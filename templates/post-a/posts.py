@@ -55,3 +55,32 @@ P={
   site=dict(title="Alla matcher<br><em>inför kvällen</em>",sub="Form, xG och spelare att hålla koll på."),
   endKicker="HOCKEYALLSVENSKAN · SHL"),
 }
+
+# 10–12 december (SHL-uppehåll: siffror efter omgången 5/12, ingen SHL-match före 17/12)
+P["hv71"]=dict(league="SHL",team="HV71",logo="HV71.png",first="HV71",last="",
+  hook=dict(value="54,7",label="förväntade mål vid 5 mot 5 – tvåa i SHL",note="Ändå sist i tabellen. Vid 5 mot 5 har HV71 gjort 40 mål och släppt in 55."),
+  stats=[["22","Matcher"],["21","Poäng"],["40","Mål 5 mot 5"],["55","Insläppta 5 mot 5"]],
+  top5Kicker="SHL · xG VID 5 MOT 5",top5Title="Skapar mycket,<br><em>får ut lite</em>",top5Sub="Förväntade mål (xG) vid 5 mot 5, t.o.m. 5/12",hi=1,
+  top5=[["Färjestad BK","Farjestad_BK.png","22 matcher · 1:a i tabellen",55.27,"55,3"],["HV71","HV71.png","22 matcher · 14:e i tabellen",54.65,"54,7"],
+        ["Malmö Redhawks","Malmo_Redhawks.png","22 matcher · 5:a i tabellen",54.34,"54,3"],["Rögle BK","Rogle_BK.png","23 matcher · 7:a i tabellen",53.99,"54,0"],
+        ["Brynäs IF","Brynas_IF.png","22 matcher · 8:a i tabellen",53.14,"53,1"]],
+  site=dict(title="Varje lag,<br><em>match för match</em>",sub="Lagdata och xG vid 5 mot 5 för SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")
+P["ske"]=dict(league="SHL",team="Skellefteå AIK",logo="Skelleftea_AIK.png",first="Skellefteå",last="AIK",
+  hook=dict(value="37,1",label="förväntade mål emot vid 5 mot 5 – minst i SHL",note="Ändå har Skellefteå släppt in 44 mål vid 5 mot 5. Färjestad har släppt in 25 på 42,4 xG emot."),
+  stats=[["22","Matcher"],["42","Poäng"],["704","Skott på mål"],["480","Skott emot"]],
+  top5Kicker="SHL · xG EMOT VID 5 MOT 5",top5Title="Minst xG emot,<br><em>med marginal</em>",top5Sub="Förväntade mål emot vid 5 mot 5, t.o.m. 5/12",hi=0,noBars=True,
+  top5=[["Skellefteå AIK","Skelleftea_AIK.png","22 matcher · 44 insläppta 5 mot 5",37.06,"37,1"],["Timrå IK","Timra_IK.png","22 matcher · 38 insläppta 5 mot 5",42.29,"42,3"],
+        ["Färjestad BK","Farjestad_BK.png","22 matcher · 25 insläppta 5 mot 5",42.35,"42,4"],["Brynäs IF","Brynas_IF.png","22 matcher · 38 insläppta 5 mot 5",43.05,"43,1"],
+        ["Rögle BK","Rogle_BK.png","23 matcher · 44 insläppta 5 mot 5",46.36,"46,4"]],
+  site=dict(title="Skott och målvakter,<br><em>lag för lag</em>",sub="Lagdata vid 5 mot 5 för SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")
+P["roos"]=dict(league="SHL",team="Färjestad BK",logo="Farjestad_BK.png",first="Filip",last="Roos",
+  hook=dict(value="19",label="poäng – flest bland backarna i SHL",note="Två poäng före Oliwer Kaski i Malmö. 16 av poängen är assist."),
+  stats=[["22","Matcher"],["3","Mål"],["16","Assist"],["+12","Plus/minus"]],
+  top5Kicker="SHL · BACKAR",top5Title="Poängbäst<br><em>bland backarna</em>",top5Sub="Poäng den här säsongen, t.o.m. 5/12",hi=0,
+  top5=[["Filip Roos","Farjestad_BK.png","Färjestad BK · 22 matcher",19],["Oliwer Kaski","Malmo_Redhawks.png","Malmö Redhawks · 22 matcher",17],
+        ["Jonathan Pudas","Skelleftea_AIK.png","Skellefteå AIK · 22 matcher",16],["Henrik Tömmernes","Frolunda_HC.png","Frölunda HC · 24 matcher",16],
+        ["Hugo Fransson","HV71.png","HV71 · 22 matcher",15]],
+  site=dict(title="Varje back,<br><em>varje siffra</em>",sub="Poäng, skott och xG för alla spelare i SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")

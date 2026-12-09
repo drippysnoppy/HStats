@@ -1,0 +1,90 @@
+{
+ "league": "SHL",
+ "team": "Färjestad BK",
+ "logo": "Farjestad_BK.png",
+ "name": "Emil Larmi",
+ "first": "Emil",
+ "last": "Larmi",
+ "hook": {
+  "value": 5.66,
+  "signed": true,
+  "label": "räddade mål över<br>förväntat vid 5 mot 5",
+  "note": "Färjestad har två målvakter på plus: Melker Thelin +6,2 och Emil Larmi +5,7."
+ },
+ "game": {
+  "kicker": "5/12 MOT HV71",
+  "mega": 16,
+  "megaLabel": "räddningar",
+  "d1": "5–2",
+  "d1Label": "Färjestad vann",
+  "d2": -0.77,
+  "d2signed": true,
+  "d2Label": "Över förväntat 5 mot 5"
+ },
+ "series": [
+  1.452,
+  0.059,
+  1.257,
+  -0.284,
+  -0.596,
+  1.084,
+  0.831,
+  0.698,
+  -0.138,
+  2.061,
+  -0.769
+ ],
+ "seriesTitle": "Räddade mål<br>över förväntat",
+ "seriesSub": "5 mot 5 · alla 11 matcher den här säsongen",
+ "seriesCap": "−0,8 mot HV71",
+ "cumTitle": "Plus i 7 av<br>11 matcher",
+ "cumSub": "Räddade mål över förväntat, ihopräknat",
+ "top5Kicker": "MÅLVAKTERNA I SHL",
+ "top5Title": "Sjua i SHL,<br>tvåa i Färjestad",
+ "top5Sub": "Över förväntat vid 5 mot 5 · plats 3–7",
+ "hi": 4,
+ "top5": [
+  [
+   "3. Joel Lassinantti",
+   "Lulea_Hockey.png",
+   8.25
+  ],
+  [
+   "4. Lars Johansson",
+   "Frolunda_HC.png",
+   6.63
+  ],
+  [
+   "5. Melker Thelin",
+   "Farjestad_BK.png",
+   6.23
+  ],
+  [
+   "6. Magnus Hellberg",
+   "Djurgardens_IF.png",
+   5.82
+  ],
+  [
+   "7. Emil Larmi",
+   "Farjestad_BK.png",
+   5.66
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   11,
+   false
+  ],
+  [
+   "Insläppta",
+   18,
+   false
+  ],
+  [
+   "Över förväntat",
+   5.66,
+   true
+  ]
+ ]
+}

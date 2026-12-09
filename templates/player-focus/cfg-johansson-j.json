@@ -1,0 +1,95 @@
+{
+ "league": "SHL",
+ "team": "Timrå IK",
+ "logo": "Timra_IK.png",
+ "name": "Jacob Johansson",
+ "first": "Jacob",
+ "last": "Johansson",
+ "hook": {
+  "value": 21,
+  "signed": false,
+  "label": "matcher – flest av<br>målvakterna i SHL",
+  "note": "Han har stått i 21 av Timrås 22 matcher den här säsongen. Tre av dem blev nollor."
+ },
+ "game": {
+  "kicker": "5/12 MOT DJURGÅRDENS IF",
+  "mega": 13,
+  "megaLabel": "räddningar",
+  "d1": "1–2",
+  "d1Label": "Timrå förlorade",
+  "d2": -0.8,
+  "d2signed": true,
+  "d2Label": "Över förväntat 5 mot 5"
+ },
+ "series": [
+  -0.76,
+  0.979,
+  1.354,
+  0.234,
+  -0.923,
+  0.653,
+  1.286,
+  1.098,
+  0.935,
+  0.492,
+  0.248,
+  2.435,
+  -1.312,
+  -2.195,
+  -2.445,
+  0.756,
+  1.917,
+  -1.719,
+  1.183,
+  -1.08,
+  -0.805
+ ],
+ "seriesTitle": "Räddade mål<br>över förväntat",
+ "seriesSub": "5 mot 5 · alla 21 matcher den här säsongen",
+ "seriesCap": "−0,8 mot DIF",
+ "cumTitle": "Uppe på +8,0<br>i oktober",
+ "cumSub": "Räddade mål över förväntat, ihopräknat",
+ "top5Kicker": "MÅLVAKTERNA I SHL",
+ "top5Title": "Ingen har<br>spelat mer",
+ "top5Sub": "Flest matcher den här säsongen",
+ "top5Fmt": "int",
+ "top5": [
+  [
+   "Jacob Johansson",
+   "Timra_IK.png",
+   21
+  ],
+  [
+   "Joel Lassinantti",
+   "Lulea_Hockey.png",
+   18
+  ],
+  [
+   "Magnus Hellberg",
+   "Djurgardens_IF.png",
+   18
+  ],
+  [
+   "Strauss Mann",
+   "Skelleftea_AIK.png",
+   18
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   21,
+   false
+  ],
+  [
+   "Nollor",
+   3,
+   false
+  ],
+  [
+   "Över förväntat",
+   2.33,
+   true
+  ]
+ ]
+}

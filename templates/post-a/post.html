@@ -75,7 +75,7 @@ const C=window.CFG, M=window.MODE;
 const fmt=v=>String(v).replace(".",",");
 const kick=t=>`<div class="kicker">${t}</div>`;
 const teamRow=`<div class="team"><img src="${C.logo}"><span>${C.team}</span></div>`;
-const nameH=`<div class="name"><span id="w1">${C.first}</span><br><span id="w2">${C.last}</span></div>`;
+const nameH=`<div class="name"><span id="w1">${C.first}</span>${C.last?"<br>":""}<span id="w2">${C.last}</span></div>`;
 const statsH=`<div class="stats" id="st">${C.stats.map(s=>`<div>${s[0]}<small>${s[1]}</small></div>`).join("")}</div>`;
 const rowsH=C.top5.map((r,i)=>`<div class="row${i===C.hi?" hi":""}"><div class="pos">${C.posLabels?C.posLabels[i]:i+1}</div><img src="${r[1]}"><div><b>${r[0]}</b><i>${r[2]}</i><div class="bar" id="bar${i}" style="width:${Math.round(100*r[3]/C.top5[0][3])}%;${C.noBars?"display:none":""}"></div></div><div class="val">${r[4]!==undefined?r[4]:fmt(r[3])}</div></div>`).join("");
 if(C.top5.length>5)document.documentElement.classList.add("many");

@@ -1,0 +1,86 @@
+{
+ "league": "SHL",
+ "team": "Björklöven",
+ "logo": "Bjorkloven.png",
+ "name": "Frans Tuohimaa",
+ "first": "Frans",
+ "last": "Tuohimaa",
+ "hook": {
+  "value": 1.99,
+  "signed": true,
+  "label": "räddade mål över<br>förväntat vid 5 mot 5",
+  "note": "Bakom det lag som släpper till mest xG i SHL."
+ },
+ "game": {
+  "kicker": "5/12 MOT LULEÅ HOCKEY",
+  "mega": 38,
+  "megaLabel": "räddningar",
+  "d1": "2–1",
+  "d1Label": "Björklöven vann",
+  "d2": 0.59,
+  "d2signed": true,
+  "d2Label": "Över förväntat 5 mot 5"
+ },
+ "series": [
+  0.507,
+  1.696,
+  0.4,
+  1.282,
+  0.326,
+  -0.626,
+  -0.002,
+  0.327,
+  -1.321,
+  -1.172,
+  -0.02,
+  0.592
+ ],
+ "seriesTitle": "Räddade mål<br>över förväntat",
+ "seriesSub": "5 mot 5 · alla 12 matcher den här säsongen",
+ "seriesCap": "+0,6 mot Luleå",
+ "cumTitle": "Plus i 7 av<br>12 matcher",
+ "cumSub": "Räddade mål över förväntat, ihopräknat",
+ "top5Kicker": "LAGEN I SHL",
+ "top5Title": "Mest xG<br>emot sig",
+ "top5Sub": "Förväntade mål emot vid 5 mot 5",
+ "top5Fmt": "plain",
+ "top5": [
+  [
+   "Björklöven",
+   "Bjorkloven.png",
+   62.34
+  ],
+  [
+   "Örebro Hockey",
+   "Orebro_Hockey.png",
+   57.58
+  ],
+  [
+   "Frölunda HC",
+   "Frolunda_HC.png",
+   53.52
+  ],
+  [
+   "Luleå Hockey",
+   "Lulea_Hockey.png",
+   53.45
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   12,
+   false
+  ],
+  [
+   "Skott emot",
+   359,
+   false
+  ],
+  [
+   "Över förväntat",
+   1.99,
+   true
+  ]
+ ]
+}
