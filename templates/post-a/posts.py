@@ -105,3 +105,33 @@ P["ske"]=dict(league="SHL",team="Skellefteå AIK",logo="Skelleftea_AIK.png",firs
   site=dict(title="Varje målvakt,<br><em>match för match</em>",sub="Räddade mål över förväntat vid 5 mot 5 för SHL och HockeyAllsvenskan."),
   endKicker="SHL · HOCKEYALLSVENSKAN")
 P["roos"]["hook"]=dict(value="19",label="poäng – flest bland backarna i SHL",note="16 av dem är assist, också flest av alla backar. Två poäng före Oliwer Kaski i Malmö.")
+
+# 12–14 december (SHL-uppehåll till 17/12; HA: inga matcher 13–15/12)
+P["pooley"]=dict(league="HOCKEYALLSVENSKAN",team="AIK",logo="AIK.png",first="Scott",last="Pooley",
+  hook=dict(value="106",label="skott på mål – flest i HockeyAllsvenskan",note="Det har blivit 13 mål och 16 assist på 27 matcher den här säsongen."),
+  stats=[["27","Matcher"],["13","Mål"],["16","Assist"],["29","Poäng"]],
+  top5Kicker="AIK · SKOTT PÅ MÅL",top5Title="Flest skott<br><em>i AIK</em>",top5Sub="Skott på mål den här säsongen, t.o.m. 9/12",hi=0,
+  top5=[["Scott Pooley","AIK.png","AIK · 27 matcher",106],["Tim Theocharidis","AIK.png","AIK · 23 matcher",89],
+        ["Ryder Rolston","AIK.png","AIK · 27 matcher",84],["Tyler Vesel","AIK.png","AIK · 27 matcher",72],
+        ["Daniel Ljungman","AIK.png","AIK · 27 matcher",54]],
+  site=dict(title="Varje spelare,<br><em>varje skott</em>",sub="Skott, mål och xG för alla spelare i HockeyAllsvenskan och SHL."),
+  endKicker="HOCKEYALLSVENSKAN · SHL")
+P["horky"]=dict(league="SHL",team="Rögle BK",logo="Rogle_BK.png",first="Lubos",last="Horky",
+  hook=dict(value="12",label="mål – dubbelt så många som tvåan i Rögle",note="Delad tvåa i SHL:s skytteliga, två mål bakom Olivier Nadeau i Växjö."),
+  stats=[["22","Matcher"],["12","Mål"],["4","Assist"],["16","Poäng"]],
+  top5Kicker="SHL · SKYTTELIGAN",top5Title="Tvåa i<br><em>skytteligan</em>",top5Sub="Mål den här säsongen, t.o.m. 5/12",hi=1,
+  posLabels=["1","2","2","2","5","5"],
+  top5=[["Olivier Nadeau","Vaxjo_Lakers.png","Växjö Lakers · 22 matcher",14],["Lubos Horky","Rogle_BK.png","Rögle BK · 22 matcher",12],
+        ["Kieffer Bellows","Brynas_IF.png","Brynäs IF · 22 matcher",12],["Viktor Lodin","Farjestad_BK.png","Färjestad BK · 22 matcher",12],
+        ["Samuel Fagemo","Frolunda_HC.png","Frölunda HC · 21 matcher",11],["Carl Persson","Malmo_Redhawks.png","Malmö Redhawks · 22 matcher",11]],
+  site=dict(title="Alla målskyttar,<br><em>båda ligorna</em>",sub="Mål, skott och xG för varje spelare i SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")
+P["vaxjo"]=dict(league="SHL",team="Växjö Lakers",logo="Vaxjo_Lakers.png",first="Växjö",last="Lakers",
+  hook=dict(value="4",label="raka segrar – längsta sviten i SHL just nu",note="Växjö gick in i uppehållet med 13–6 i målskillnad på de fyra matcherna."),
+  stats=[["12","Segrar totalt"],["5","Av 6 senaste"],["13","Mål på 4"],["6","Insläppta på 4"]],
+  top5Kicker="VÄXJÖ LAKERS · SEGERSVITEN",top5Title="Fyra matcher,<br><em>fyra segrar</em>",top5Sub="Alla matcher sedan 26/11",hi=-1,noBars=True,
+  posLabels=["5/12","3/12","28/11","26/11"],
+  top5=[["Linköping HC","Linkoping_HC.png","Hemma",4,"4–3"],["Rögle BK","Rogle_BK.png","Borta",3,"3–1"],
+        ["Frölunda HC","Frolunda_HC.png","Hemma",2,"2–1"],["Djurgårdens IF","Djurgardens_IF.png","Hemma",4,"4–1"]],
+  site=dict(title="Formen,<br><em>lag för lag</em>",sub="Resultat, xG och spelarkort för SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")

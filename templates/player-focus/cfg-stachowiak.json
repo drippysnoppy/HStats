@@ -1,0 +1,99 @@
+{
+ "league": "SHL",
+ "team": "Örebro Hockey",
+ "logo": "Orebro_Hockey.png",
+ "name": "Wojciech Stachowiak",
+ "first": "Wojciech",
+ "last": "Stachowiak",
+ "int": true,
+ "hook": {
+  "value": 3,
+  "signed": false,
+  "label": "mål mot Luleå 3/12,<br>alla vid 5 mot 5",
+  "note": "Fem av hans sju mål den här säsongen har kommit sedan 14/11."
+ },
+ "game": {
+  "kicker": "3/12 MOT LULEÅ HOCKEY",
+  "mega": 3,
+  "megaLabel": "mål",
+  "d1": "6–3",
+  "d1Label": "Örebro vann",
+  "d2": 16,
+  "d2signed": false,
+  "d2Label": "Poäng den här säsongen"
+ },
+ "series": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  3,
+  0
+ ],
+ "seriesTitle": "Mål<br>match för match",
+ "seriesSub": "Alla 23 matcher den här säsongen",
+ "seriesCap": "Hattrick mot Luleå",
+ "cumTitle": "Fem av sju<br>sedan 14/11",
+ "cumSub": "Mål ihopräknat den här säsongen",
+ "top5Kicker": "ÖREBRO HOCKEY · POÄNG",
+ "top5Title": "Trea i lagets<br>poängliga",
+ "top5Sub": "Den här säsongen, t.o.m. 5/12",
+ "top5Fmt": "int",
+ "hi": 2,
+ "top5": [
+  [
+   "Patrik Karlkvist",
+   "Orebro_Hockey.png",
+   20
+  ],
+  [
+   "Kalle Kossila",
+   "Orebro_Hockey.png",
+   19
+  ],
+  [
+   "Wojciech Stachowiak",
+   "Orebro_Hockey.png",
+   16
+  ],
+  [
+   "David Quenneville",
+   "Orebro_Hockey.png",
+   14
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   23,
+   false
+  ],
+  [
+   "Mål",
+   7,
+   false
+  ],
+  [
+   "Poäng",
+   16,
+   false
+  ]
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "league": "SHL",
+ "team": "Frölunda HC",
+ "logo": "Frolunda_HC.png",
+ "name": "Samuel Fagemo",
+ "first": "Samuel",
+ "last": "Fagemo",
+ "int": true,
+ "hook": {
+  "value": 7,
+  "signed": false,
+  "label": "mål på de 8<br>senaste matcherna",
+  "note": "Innan dess blev det 4 mål på 13 matcher den här säsongen."
+ },
+ "game": {
+  "kicker": "SENASTE MÅLEN: 3/12 MOT TIMRÅ IK",
+  "mega": 2,
+  "megaLabel": "mål",
+  "d1": "4–1",
+  "d1Label": "Frölunda vann",
+  "d2": 11,
+  "d2signed": false,
+  "d2Label": "Mål den här säsongen"
+ },
+ "series": [
+  1,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  3,
+  1,
+  2,
+  0
+ ],
+ "seriesTitle": "Mål<br>match för match",
+ "seriesSub": "Alla 21 matcher han spelat den här säsongen",
+ "seriesCap": "7 på de 8 senaste",
+ "cumTitle": "Hattrick mot<br>Björklöven 26/11",
+ "cumSub": "Mål ihopräknat den här säsongen",
+ "top5Kicker": "SHL · MÅL SEDAN 12/11",
+ "top5Title": "Ingen har gjort<br>fler mål",
+ "top5Sub": "Mål i SHL från 12/11 t.o.m. 5/12",
+ "top5Fmt": "int",
+ "top5": [
+  [
+   "Samuel Fagemo",
+   "Frolunda_HC.png",
+   7
+  ],
+  [
+   "Olivier Nadeau",
+   "Vaxjo_Lakers.png",
+   7
+  ],
+  [
+   "Wojciech Stachowiak",
+   "Orebro_Hockey.png",
+   5
+  ],
+  [
+   "Remi Elie",
+   "Linkoping_HC.png",
+   5
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   21,
+   false
+  ],
+  [
+   "Mål",
+   11,
+   false
+  ],
+  [
+   "Poäng",
+   17,
+   false
+  ]
+ ]
+}
