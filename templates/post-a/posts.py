@@ -135,3 +135,21 @@ P["vaxjo"]=dict(league="SHL",team="Växjö Lakers",logo="Vaxjo_Lakers.png",first
         ["Frölunda HC","Frolunda_HC.png","Hemma",2,"2–1"],["Djurgårdens IF","Djurgardens_IF.png","Hemma",4,"4–1"]],
   site=dict(title="Formen,<br><em>lag för lag</em>",sub="Resultat, xG och spelarkort för SHL och HockeyAllsvenskan."),
   endKicker="SHL · HOCKEYALLSVENSKAN")
+
+# v2 efter Antons feedback 11/12: bara Fagemo, Horky, Stachowiak (bild 2 = skottkarta från templates/player-shots)
+P["fagemo"]=dict(league="SHL",team="Frölunda HC",logo="Frolunda_HC.png",first="Samuel",last="Fagemo",
+  hook=dict(value="7",label="mål på de 8 senaste matcherna",note="Ingen i SHL har gjort fler mål sedan 12/11. Innan dess blev det 4 mål på 13 matcher."),
+  stats=[["21","Matcher"],["11","Mål"],["6","Assist"],["17","Poäng"]],
+  top5Kicker="SHL · MÅL SEDAN 12/11",top5Title="Ingen har gjort<br><em>fler mål</em>",top5Sub="Mål i SHL från 12/11 t.o.m. 5/12",hi=0,
+  top5=[["Samuel Fagemo","Frolunda_HC.png","Frölunda HC",7],["Olivier Nadeau","Vaxjo_Lakers.png","Växjö Lakers",7],
+        ["Wojciech Stachowiak","Orebro_Hockey.png","Örebro Hockey",5],["Remi Elie","Linkoping_HC.png","Linköping HC",5]],
+  site=dict(title="Alla målskyttar,<br><em>båda ligorna</em>",sub="Mål, skott och xG för varje spelare i SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")
+P["stachowiak"]=dict(league="SHL",team="Örebro Hockey",logo="Orebro_Hockey.png",first="Wojciech",last="Stachowiak",
+  hook=dict(value="3",label="mål mot Luleå 3/12",note="Hattrick i 6–3-segern. Fem av hans sju mål den här säsongen har kommit sedan 14/11."),
+  stats=[["23","Matcher"],["7","Mål"],["9","Assist"],["16","Poäng"]],
+  top5Kicker="ÖREBRO HOCKEY · POÄNG",top5Title="Trea i lagets<br><em>poängliga</em>",top5Sub="Poäng den här säsongen, t.o.m. 5/12",hi=2,
+  top5=[["Patrik Karlkvist","Orebro_Hockey.png","23 matcher",20],["Kalle Kossila","Orebro_Hockey.png","23 matcher",19],
+        ["Wojciech Stachowiak","Orebro_Hockey.png","23 matcher",16],["David Quenneville","Orebro_Hockey.png","21 matcher",14]],
+  site=dict(title="Varje spelare,<br><em>varje skott</em>",sub="Mål, skott och xG för varje spelare i SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")

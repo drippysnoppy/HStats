@@ -1,0 +1,190 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="cfg.js"></script><style>
+body{width:1080px;height:1920px}
+#rink{position:absolute;inset:0;opacity:.0}
+.logo-bg{position:absolute;right:-300px;top:380px;width:1100px;opacity:0;filter:grayscale(1)}
+.sweep{position:absolute;top:-200px;bottom:-200px;width:260px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);transform:skewX(-18deg)}
+.wipe{position:absolute;top:0;bottom:0;width:1300px;left:-2000px;background:#e0423a;transform:skewX(-12deg)}
+/* TikTok/Shorts säker zon: topp 260 (sökfält), botten 540 (namn+text), höger 160 (knappar) */
+.sc{position:absolute;top:260px;left:70px;right:160px;bottom:540px;opacity:0}
+.team{display:flex;align-items:center;gap:22px;margin-top:40px}
+.team img{width:100px;height:100px;object-fit:contain}
+.team span{font-size:42px;color:#aab3c2;font-weight:500}
+h1{font-family:Oswald;font-weight:700;font-size:128px;line-height:1.12;margin-top:18px;text-transform:uppercase}
+h1 span{display:inline-block}
+.num{font-family:Oswald;font-weight:700;font-size:270px;line-height:.85;color:#e0423a;margin-top:40px;transform-origin:0 70%}
+.lbl{font-family:Oswald;font-weight:500;font-size:54px;line-height:1.08;text-transform:uppercase;margin-top:44px}
+.note{margin-top:24px;font-size:40px;color:#cfd5df;line-height:1.35}
+h2{font-family:Oswald;font-weight:700;font-size:92px;line-height:1.05;text-transform:uppercase;margin-top:40px}
+.sub{font-size:38px;color:#8a93a3;margin-top:18px;line-height:1.3}
+.chart{position:relative;margin-top:50px;height:560px}
+.zero{position:absolute;left:0;right:0;height:3px;background:#3a4252}
+.bar{position:absolute;width:34px;border-radius:5px}
+.cap{position:absolute;font-family:Oswald;font-weight:700;font-size:44px;white-space:nowrap}
+.mega{font-family:Oswald;font-weight:700;font-size:360px;line-height:.85;margin-top:60px;transform-origin:0 70%}
+.megal{font-family:Oswald;font-weight:500;font-size:66px;text-transform:uppercase;margin-top:30px}
+.duo{display:grid;grid-template-columns:1fr 1fr;margin-top:60px;border-top:2px solid #262c38;padding-top:40px}
+.duo div{font-family:Oswald;font-weight:700;font-size:130px;line-height:1}
+.duo small{display:block;font-family:Inter;font-weight:500;font-size:26px;color:#8a93a3;letter-spacing:.06em;text-transform:uppercase;margin-top:14px}
+.rows{margin-top:44px}
+.r{display:grid;grid-template-columns:80px 1fr;gap:22px;align-items:center;margin-bottom:16px}
+.r img{width:80px;height:80px;object-fit:contain}
+.r b{font-family:Oswald;font-weight:700;font-size:46px;text-transform:uppercase;display:block}
+.r .track{height:44px;margin-top:10px;position:relative}
+.r .fill{height:44px;border-radius:6px;background:#4b5566}
+.r.hi .fill{background:#e0423a}
+.r .v{position:absolute;top:-2px;font-family:Oswald;font-weight:700;font-size:44px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:2px solid #262c38;padding-top:44px}
+.stats div{font-family:Oswald;font-weight:700;font-size:120px}
+.stats small{display:block;font-family:Inter;font-weight:500;font-size:28px;color:#8a93a3;letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.url{font-family:Oswald;font-weight:700;font-size:118px;margin-top:100px;white-space:nowrap;display:inline-block;transform-origin:0 50%}
+.url span{color:#e0423a}
+.urlsub{font-size:46px;color:#cfd5df;margin-top:30px;line-height:1.35}
+.mark{position:absolute;left:70px;top:1335px;font-size:32px}
+
+.rk{margin-top:26px;position:relative}
+.rk svg{display:block;border-radius:18px}
+.cnt{display:flex;gap:40px;align-items:flex-end;text-align:right}
+.cnt div{font-family:Oswald;font-weight:700;font-size:110px;line-height:.95}
+.cnt small{display:block;font-family:Inter;font-weight:600;font-size:22px;color:#8a93a3;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+.ins{font-family:Oswald;font-weight:500;font-size:46px;text-transform:uppercase;line-height:1.12;margin-top:20px}
+.ins em{font-style:normal;color:#e0423a}
+h2 em{font-style:normal;color:#e0423a}
+body.img{height:1350px}
+body.img .sc{top:80px;left:80px;right:80px;bottom:70px;opacity:1}
+body.img .mark{left:80px;top:auto;bottom:70px;font-size:30px}
+body.img h2{font-size:92px;margin-top:30px}
+body.img .cnt div{font-size:104px}
+body.img .ins{font-size:44px;margin-top:22px}
+body.img .rk{margin-top:30px}
+</style></head><body>
+<svg id="rink" width="1080" height="1920" viewBox="0 0 1080 1920"><g fill="none" stroke-width="10">
+<line x1="0" x2="1080" y1="960" y2="960" stroke="#e0423a"/><line x1="0" x2="1080" y1="560" y2="560" stroke="#3d6fd1"/><line x1="0" x2="1080" y1="1360" y2="1360" stroke="#3d6fd1"/>
+<circle cx="540" cy="960" r="230" stroke="#3d6fd1"/><circle cx="260" cy="300" r="190" stroke="#e0423a"/><circle cx="820" cy="300" r="190" stroke="#e0423a"/><circle cx="260" cy="1620" r="190" stroke="#e0423a"/><circle cx="820" cy="1620" r="190" stroke="#e0423a"/></g></svg>
+<img class="logo-bg" id="bg" src="">
+<div class="sweep" id="sw"></div>
+
+<div class="sc" id="s1">
+ <div class="kicker" id="k1"></div>
+ <div class="team"><img id="tl"><span id="tn"></span></div>
+ <h1><span id="w1"></span><br><span id="w2"></span></h1>
+ <div class="num" id="n1">+0,0</div>
+ <div class="lbl" id="l1"></div>
+ <p class="note" id="no1"></p>
+</div>
+
+<div class="sc" id="s2">
+ <div class="kicker" id="k2"></div>
+ <div style="display:flex;justify-content:space-between;align-items:flex-end">
+  <h2 id="h2s" style="font-size:80px;margin-top:22px"></h2>
+  <div class="cnt"><div><span id="cs">0</span><small>Skott</small></div><div style="color:#e0423a"><span id="cg">0</span><small style="color:#e0423a">Mål</small></div></div>
+ </div>
+ <div class="rk" id="rk"></div>
+ <div class="ins" id="ins"></div>
+</div>
+
+<div class="sc" id="s3">
+ <div class="kicker">MATCH FÖR MATCH</div>
+ <h2 id="h3"></h2>
+ <div class="sub" id="sb3"></div>
+ <div class="chart" id="c2"></div>
+</div>
+
+<div class="sc" id="s5">
+ <div class="kicker" id="k5"></div>
+ <h2 id="h5" style="font-size:78px"></h2>
+ <div class="sub" id="sb5"></div>
+ <div class="rows" id="r4"></div>
+</div>
+
+<div class="sc" id="s6">
+ <div class="kicker" id="k6"></div>
+ <div class="stats"><div id="v1">0</div><div id="v2">0</div><div id="v3">+0,0</div></div>
+ <div class="stats" style="margin-top:0;border:0;padding-top:0"><small id="e1"></small><small id="e2"></small><small id="e3"></small></div>
+ <div class="url">expectedhockey<span>.se</span></div>
+ <div class="urlsub">Statistik, xG och spelarprofiler för SHL och HockeyAllsvenskan.</div>
+</div>
+<div class="wipe" id="wp"></div>
+<div id="fl" style="position:absolute;inset:0;background:#e0423a;opacity:0;pointer-events:none"></div>
+<div class="mark" id="m">EXPECTEDHOCKEY.SE</div>
+
+<script>
+const C=window.CFG,G=C.series,TOP=C.top5,IMG=window.MODE==="img";
+const set=(id,v,html)=>{const e=document.getElementById(id);if(html)e.innerHTML=v;else e.textContent=v};
+const $=id=>document.getElementById(id);
+$("bg").src=C.logo;$("tl").src=C.logo;
+set("k1",C.league);set("tn",C.team);set("w1",C.first);set("w2",C.last);set("l1",C.hook.label,1);set("no1",C.hook.note);
+set("k2",C.map.kicker);set("h2s",C.map.title,1);set("ins",C.map.insight,1);
+set("h3",C.seriesTitle,1);set("sb3",C.seriesSub);
+set("k5",C.top5Kicker);set("h5",C.top5Title,1);set("sb5",C.top5Sub);set("k6",C.name.toUpperCase()+" · "+C.team.toUpperCase());
+C.end.forEach((e,i)=>set("e"+(i+1),e[0]));
+const sv=x=>(x>=0?"+":"")+x.toFixed(1).replace(".",",");
+const fv=x=>C.int?String(Math.round(x)):sv(x);
+const tf=x=>C.top5Fmt==='int'?String(Math.round(x)):C.top5Fmt==='plain'?x.toFixed(1).replace('.',','):fv(x);
+const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// ---- skottkarta: mörk halv zon, mål uppåt. dm: x ut från mållinjen, y i sidled.
+const RW=IMG?900:820, s=RW/310, RH=255*s, X=y=>RW/2+y*s, Y=x=>(x+40)*s;
+const ALL=C.shots.split(";").map(t=>{const a=t.split(",");return {x:+a[0],y:+a[1],g:+a[2],en:+a[5]}});
+const PTS=ALL.filter(p=>p.x<=212&&p.x>=-38), SH=PTS.filter(p=>!p.g), GO=PTS.filter(p=>p.g);
+{const ln=(x,c,w,o)=>`<line x1="0" x2="${RW}" y1="${Y(x)}" y2="${Y(x)}" stroke="${c}" stroke-width="${w*s}" opacity="${o}"/>`;
+ const out=`M0 ${Y(215)} L0 ${Y(45)} Q0 ${Y(-40)} ${X(-65)} ${Y(-40)} L${X(65)} ${Y(-40)} Q${RW} ${Y(-40)} ${RW} ${Y(45)} L${RW} ${Y(215)}`;
+ let g=`<defs><clipPath id="rc"><path d="${out} Z"/></clipPath><radialGradient id="ice" cx="50%" cy="18%" r="85%"><stop offset="0" stop-color="#1d2636"/><stop offset="1" stop-color="#0e1219"/></radialGradient>
+ <filter id="hb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${10*s}"/></filter><filter id="gl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${2.6*s}"/></filter></defs>`;
+ g+=`<g clip-path="url(#rc)"><rect width="${RW}" height="${RH}" fill="url(#ice)"/>`+ln(0,"#e0423a",1.2,.8)+ln(189,"#3d6fd1",3.2,.8);
+ g+=`<path d="M${X(-18)} ${Y(0)} A${18*s} ${18*s} 0 0 0 ${X(18)} ${Y(0)} Z" fill="#24406b" fill-opacity=".55" stroke="#e0423a" stroke-width="${0.6*s}"/>`;
+ g+=`<rect x="${X(-9)}" y="${Y(-11)}" width="${18*s}" height="${11*s}" fill="none" stroke="#e0423a" stroke-width="${1*s}"/>`;
+ [-70,70].forEach(y=>{g+=`<circle cx="${X(y)}" cy="${Y(60)}" r="${45*s}" fill="none" stroke="#e0423a" stroke-width="${0.7*s}" opacity=".5"/><circle cx="${X(y)}" cy="${Y(60)}" r="${3*s}" fill="#e0423a" opacity=".7"/>`});
+ g+=`<g filter="url(#hb)" id="heat" opacity="${IMG?1:0}">`+PTS.map(p=>`<circle cx="${X(p.y)}" cy="${Y(p.x)}" r="${p.g?17*s:11*s}" fill="#e0423a" fill-opacity="${p.g?.5:.2}"/>`).join("")+`</g>`;
+ SH.forEach((p,i)=>{g+=`<circle id="sd${i}" cx="${X(p.y)}" cy="${Y(p.x)}" r="${2.7*s}" fill="#aeb8c9" fill-opacity=".8"/>`});
+ GO.forEach((p,i)=>{g+=`<circle id="gg${i}" cx="${X(p.y)}" cy="${Y(p.x)}" r="${7*s}" fill="#ff5148" filter="url(#gl)" opacity=".9"/><circle id="gr${i}" cx="${X(p.y)}" cy="${Y(p.x)}" r="0" fill="none" stroke="#fff" stroke-width="${0.9*s}" opacity="0"/><circle id="gd${i}" cx="${X(p.y)}" cy="${Y(p.x)}" r="${5*s}" fill="#e0423a" stroke="#fff" stroke-width="${1*s}"/>`});
+ g+=`</g><path d="${out}" fill="none" stroke="#3a4252" stroke-width="${1.4*s}"/>`;
+ $("rk").innerHTML=`<svg width="${RW}" height="${RH}" viewBox="0 0 ${RW} ${RH}">${g}</svg>`;}
+const NS=ALL.length, NG=ALL.filter(p=>p.g).length;
+if(IMG){
+ document.body.className="img";["s1","s3","s5","s6","wp","sw"].forEach(i=>$(i).style.display="none");$("bg").style.display="none";$("rink").style.display="none";
+ $("cs").textContent=NS;$("cg").textContent=NG;
+}else{
+const W=830,zero=280,mx=Math.max(...G.map(Math.abs))*1.1;
+$("c2").innerHTML=`<div class="zero" style="top:${zero}px"></div>`+G.map((g,i)=>`<div class="bar" id="b${i}" style="left:${i*(W/G.length)+6}px;width:${Math.max(10,W/G.length-12)}px;background:${C.seriesHi&&C.seriesHi.includes(i)?'#e0423a':'#4f9dff'}"></div>`).join("")+`<div class="cap" id="cap2"></div>`;
+$("r4").innerHTML=TOP.map((t,i)=>`<div class="r${i===(C.hi||0)?" hi":""}"><img src="${t[1]}"><div><b>${t[0]}</b><div class="track"><div class="fill" id="f${i}" style="width:0"></div><span class="v" id="tv${i}"></span></div></div></div>`).join("");
+// snabbare klipp: 17 s, fem scener
+const T2=3.0,T3=8.4,T4=11.2,T5=14.0;
+const S=[["s1",-1,T2],["s2",T2,T3],["s3",T3,T4],["s5",T4,T5],["s6",T5,99]];
+const scene=(id,a,b,t)=>{const fi=ease((t-a)/0.24),fo=ease((t-(b-0.16))/0.16),e=$(id);
+ e.style.opacity=Math.min(fi,1-fo);e.style.transform=`translateX(${(1-fi)*140-fo*160}px) skewX(${(1-fi)*-4}deg)`};
+const shake=(t,t0)=>{const k=Math.max(0,1-(t-t0)/0.35);return t>=t0&&k>0?`translate(${Math.sin(t*90)*14*k}px,${Math.cos(t*70)*10*k}px)`:""};
+{const u=document.querySelector('.url');u.style.fontSize=Math.floor(118*850/u.offsetWidth)+'px';}
+const tS=T2+0.35, dS=1.3/SH.length, tG=tS+1.45, dG=Math.min(0.16,1.7/GO.length), tH=tG+GO.length*dG+0.15;
+window.draw=t=>{
+ $("rink").style.opacity=0.06;$("rink").style.transform=`translateY(${-t*10}px) scale(1.06)`;
+ $("bg").style.opacity=t<0.5?0.3:0.07+0.23*(1-ease((t-0.5)/0.6));$("bg").style.transform=`translate(${-t*6}px,${Math.sin(t*.7)*12}px) rotate(${-2+t*.15}deg) scale(${1+0.12*(1-ease(t/0.5))})`;
+ $("sw").style.left=(((t*420)%2400)-500)+"px";
+ S.forEach(s=>scene(s[0],s[1],s[2],t));
+ const near=S.slice(1).map(s=>s[1]).find(x=>t>=x-0.22&&t<x+0.2);$("wp").style.left=near===undefined?"-2000px":(-1700+(t-(near-0.22))/0.42*3100)+"px";
+ // 1 KROK: allt syns i bildruta 0
+ const w=[$("w1"),$("w2")];w.forEach((e,i)=>{const p=back(t/0.22);e.style.transform=`translateX(${(1-p)*(i?-60:60)}px)`;e.style.opacity=1});
+ $("n1").textContent=C.hook.signed?sv(C.hook.value):Math.round(C.hook.value);
+ $("n1").style.transformOrigin="0 15%";$("n1").style.transform=`scale(${1+0.3*(1-back(t/0.26))}) ${shake(t,0.2)}`;$("n1").style.opacity=1;
+ $("l1").style.opacity=cl((t-0.12)/0.15);$("no1").style.opacity=cl((t-0.2)/0.2);
+ $("fl").style.opacity=t<0.2?0.5*(1-t/0.2):(t>=tG&&t<tG+0.12?0.25*(1-(t-tG)/0.12):0);
+ // 2 SKOTTKARTA: skotten regnar in, sedan smäller målen in ett och ett, sist värmen
+ let ns=0;SH.forEach((p,i)=>{const k=back((t-tS-i*dS)/0.18);$("sd"+i).setAttribute("r",Math.max(0,k)*2.7*s);if(t>=tS+i*dS)ns++});
+ let ng=0;GO.forEach((p,i)=>{const t0=tG+i*dG,k=back((t-t0)/0.22),r=cl((t-t0)/0.55);
+  $("gd"+i).setAttribute("r",Math.max(0,k)*5*s*(1+0.08*Math.sin(t*7+i)));$("gg"+i).setAttribute("opacity",t>=t0?0.9:0);
+  $("gr"+i).setAttribute("r",4*s+r*16*s);$("gr"+i).setAttribute("opacity",t>=t0?0.9*(1-r):0);if(t>=t0)ng++});
+ const outS=NS-PTS.length, outG=NG-GO.length;
+ $("cs").textContent=Math.min(NS,ns+ng+(t>=tH?outS:0)+0);$("cg").textContent=Math.min(NG,ng+(t>=tH?outG:0));
+ if(t>=tH){$("cs").textContent=NS;$("cg").textContent=NG}
+ $("cg").parentNode.style.transform=`scale(${1+0.12*Math.max(0,1-Math.abs(((t-tG)%dG)/dG-0.2)*3)*(t>=tG&&t<tH?1:0)})`;$("cg").parentNode.style.transformOrigin="100% 80%";
+ $("heat").setAttribute("opacity",cl((t-tH)/0.6));
+ const ins=$("ins");ins.style.opacity=cl((t-tH-0.1)/0.25);ins.style.transform=`translateY(${(1-ease((t-tH-0.1)/0.3))*30}px)`;
+ $("rk").style.transform=`scale(${1+0.015*Math.sin(t*2)})`;
+ // 3 MATCH FÖR MATCH
+ G.forEach((g,i)=>{const p=back((t-T3-0.25-i*0.045)/0.3),h=Math.abs(g)/mx*zero*Math.max(0,p),e=$("b"+i);e.style.height=h+"px";e.style.top=(zero-h)+"px"});
+ const c=$("cap2");c.style.opacity=cl((t-T3-1.4)/0.25);c.textContent=C.seriesCap;c.style.top=(zero+24)+"px";c.style.right="0px";c.style.color="#e0423a";c.style.transform=`scale(${1+0.25*(1-back((t-T3-1.4)/0.3))})`;c.style.transformOrigin="100% 50%";
+ // 4 TOPP 5
+ TOP.forEach((x,i)=>{const p=back((t-T4-0.25-i*0.1)/0.5),wv=640*x[2]/TOP[0][2]*Math.max(0,p);$("f"+i).style.width=wv+"px";const v=$("tv"+i);v.textContent=tf(x[2]*cl(p));v.style.left=(wv+16)+"px";});
+ // 5 SLUT
+ C.end.forEach((e,i)=>{const v=e[1]*ease((t-T5-0.15)/0.7);$("v"+(i+1)).textContent=e[2]?sv(v):Math.round(v)});
+ $("m").style.opacity=t<T5?1:1-ease((t-T5)/0.3);
+};}
+</script></body></html>

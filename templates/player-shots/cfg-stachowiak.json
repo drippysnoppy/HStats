@@ -1,0 +1,96 @@
+{
+ "league": "SHL",
+ "team": "Örebro Hockey",
+ "logo": "Orebro_Hockey.png",
+ "name": "Wojciech Stachowiak",
+ "first": "Wojciech",
+ "last": "Stachowiak",
+ "int": true,
+ "hook": {
+  "value": 3,
+  "signed": false,
+  "label": "mål mot Luleå 3/12 –<br>hattrick i 6–3-segern",
+  "note": "Fem av hans sju mål den här säsongen har kommit sedan 14/11."
+ },
+ "series": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  3,
+  0
+ ],
+ "seriesTitle": "Mål<br>match för match",
+ "seriesSub": "Alla 23 matcher den här säsongen",
+ "seriesCap": "Hattrick mot Luleå",
+ "top5Kicker": "ÖREBRO HOCKEY · POÄNG",
+ "top5Title": "Trea i lagets<br>poängliga",
+ "top5Sub": "Den här säsongen, t.o.m. 5/12",
+ "top5Fmt": "int",
+ "hi": 2,
+ "top5": [
+  [
+   "Patrik Karlkvist",
+   "Orebro_Hockey.png",
+   20
+  ],
+  [
+   "Kalle Kossila",
+   "Orebro_Hockey.png",
+   19
+  ],
+  [
+   "Wojciech Stachowiak",
+   "Orebro_Hockey.png",
+   16
+  ],
+  [
+   "David Quenneville",
+   "Orebro_Hockey.png",
+   14
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   23,
+   false
+  ],
+  [
+   "Mål",
+   7,
+   false
+  ],
+  [
+   "Poäng",
+   16,
+   false
+  ]
+ ],
+ "map": {
+  "kicker": "SKOTTKARTA · SHL 2026/27",
+  "title": "Farligast<br><em>nära kassen</em>",
+  "insight": "<em>4 mål</em> inom 5 meter · 2 i tom bur"
+ },
+ "seriesHi": [
+  21
+ ],
+ "shots": "15,-137,0,5v5,1909,0;137,-1,0,5v5,1909,0;25,-68,0,5v5,2209,0;91,72,0,pp,2209,0;383,-106,0,5v5,2609,0;11,-21,0,5v5,2609,0;81,-85,0,5v5,0110,0;29,-69,0,5v5,0310,0;8,-21,0,5v5,0810,0;101,69,0,5v5,1010,0;12,-42,1,5v5,1010,0;53,86,0,pp,1010,0;59,-110,0,5v5,1510,0;20,22,1,pp,1710,0;-3,19,0,5v5,2210,0;381,-103,0,5v5,2410,0;23,-84,0,5v5,2410,0;101,-48,0,pp,2410,0;16,30,0,5v5,2410,0;25,-21,0,5v5,2910,0;96,47,0,5v5,3110,0;67,-85,0,5v5,3110,0;41,-61,0,5v5,1211,0;107,-124,0,5v5,1211,0;157,-74,0,5v5,1211,0;19,11,0,5v5,1411,0;112,62,1,pp,1411,0;2,-36,0,5v5,1411,0;6,14,0,5v5,1411,0;65,71,0,5v5,1911,0;84,-50,0,pp,2111,0;34,-11,0,5v5,2111,0;13,1,0,5v5,2111,0;91,-62,0,5v5,2111,0;438,-81,1,pp,2411,1;224,-135,0,5v5,2611,0;26,44,0,pp,2611,0;10,-13,0,5v5,2811,0;10,-52,0,5v5,2811,0;61,-132,0,5v5,2811,0;9,27,1,5v5,0312,0;79,-69,0,pp,0312,0;30,10,1,5v5,0312,0;41,72,0,pp,0312,0;15,-23,0,5v5,0312,0;434,-40,1,5v5,0312,1;119,-64,0,5v5,0512,0"
+}
