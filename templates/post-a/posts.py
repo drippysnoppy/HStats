@@ -153,3 +153,22 @@ P["stachowiak"]=dict(league="SHL",team="Örebro Hockey",logo="Orebro_Hockey.png"
         ["Wojciech Stachowiak","Orebro_Hockey.png","23 matcher",16],["David Quenneville","Orebro_Hockey.png","21 matcher",14]],
   site=dict(title="Varje spelare,<br><em>varje skott</em>",sub="Mål, skott och xG för varje spelare i SHL och HockeyAllsvenskan."),
   endKicker="SHL · HOCKEYALLSVENSKAN")
+
+# 15–16 december (SHL-uppehåll till 17/12, siffror t.o.m. 5/12; HA spelar 16/12)
+P["bellows"]=dict(league="SHL",team="Brynäs IF",logo="Brynas_IF.png",first="Kieffer",last="Bellows",
+  hook=dict(value="12",label="mål – flest i Brynäs",note="Fem fler än Johan Larsson. Bara Olivier Nadeau i Växjö har gjort fler mål i SHL den här säsongen."),
+  stats=[["22","Matcher"],["12","Mål"],["6","Assist"],["18","Poäng"]],
+  top5Kicker="BRYNÄS IF · MÅL",top5Title="Flest mål<br><em>i Brynäs</em>",top5Sub="Mål den här säsongen, t.o.m. 5/12",hi=0,
+  top5=[["Kieffer Bellows","Brynas_IF.png","22 matcher",12],["Johan Larsson","Brynas_IF.png","18 matcher",7],
+        ["Oskar Lindblom","Brynas_IF.png","22 matcher",6],["Axel Rindell","Brynas_IF.png","22 matcher",5],
+        ["Calle Järnkrok","Brynas_IF.png","19 matcher",5]],
+  site=dict(title="Alla målskyttar,<br><em>båda ligorna</em>",sub="Mål, skott och xG för varje spelare i SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")
+P["dzhaniyev"]=dict(league="HOCKEYALLSVENSKAN",team="IK Oskarshamn",logo="IK_Oskarshamn.png",first="Danny",last="Dzhaniyev",
+  hook=dict(value="5",label="mål på de 4 senaste matcherna",note="Innan dess blev det 6 mål på 25 matcher. Ikväll spelar IKO borta mot BIK Karlskoga."),
+  stats=[["29","Matcher"],["11","Mål"],["12","Assist"],["23","Poäng"]],
+  top5Kicker="IK OSKARSHAMN · MÅL SEDAN 4/12",top5Title="Flest mål<br><em>i IKO just nu</em>",top5Sub="De fyra matcherna 4/12–11/12",hi=0,
+  top5=[["Danny Dzhaniyev","IK_Oskarshamn.png","4 matcher",5],["Joel Svensson","IK_Oskarshamn.png","4 matcher",4],
+        ["Matt Brown","IK_Oskarshamn.png","4 matcher",2]],
+  site=dict(title="Varje spelare,<br><em>varje skott</em>",sub="Skott, mål och xG för alla spelare i HockeyAllsvenskan och SHL."),
+  endKicker="HOCKEYALLSVENSKAN · SHL")
