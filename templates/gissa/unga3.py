@@ -40,9 +40,9 @@ def pills(cr, items, y, tt, t0):
 def content(cr, t):
     background(cr, t)
     if t < S0:
-        for s, t0, y, col, sz in (('17 ÅR GAMLA', .15, 700, GOLD, 140), ('MOT VUXNA MÄN', .95, 880, WHITE, 110), ('OCH DE LEVERERAR', 1.55, 1030, WHITE, 110)):
+        for s, t0, y, col, sz in (('INFÖR JVM', .15, 700, WHITE, 130), ('OCH NHL-DRAFTEN', .95, 880, WHITE, 110), ('2027', 1.55, 1080, GOLD, 220)):
             slam(cr, s, W / 2, y, fit(cr, s, sz, W - 60), col, (t - t0) / .18)
-        text(cr, 'JVM 2027', W / 2, 300, 44, LIGHT, anchor='c', spacing=10, alpha=ease(t / .3))
+        text(cr, 'TVÅ SVENSKA TALANGER', W / 2, 300, 44, LIGHT, anchor='c', spacing=8, alpha=ease(t / .3))
     elif t < SEG['sun'][0]:
         tt = t - S0
         slam(cr, 'HÅLL KOLL PÅ', W / 2, 420, 140, WHITE, tt / .18)
@@ -57,9 +57,10 @@ def content(cr, t):
             text(cr, n, 300, y + 95, fit(cr, n, 70, W - 400), WHITE, alpha=min(1, k))
             text(cr, club, 300, y + 148, 34, GOLD, spacing=3, alpha=min(1, k))
             cr.restore()
+        text(cr, 'BÅDA KAN DRAFTAS TILL NHL 2027', W / 2, 1210, fit(cr, 'BÅDA KAN DRAFTAS TILL NHL 2027', 44, W - 80), GOLD, anchor='c', spacing=3, alpha=ease((tt - 3.2 * B) / .2))
     elif t < SEG['mei'][0]:
         i, tt = seg('sun', t)
-        if i == 0: name_scene(cr, tt, '14', 'MILAN', 'SUNDSTRÖM', '17 ÅR · MODO HOCKEY · HOCKEYALLSVENSKAN')
+        if i == 0: name_scene(cr, tt, '14', 'MILAN', 'SUNDSTRÖM', '17 ÅR · MODO HOCKEY · NHL-DRAFTEN 2027')
         elif i == 1:
             slam(cr, 'REKORD', W / 2, 300, 150, RED, tt / .18)
             slam(cr, count(SUN_S['a'], tt / (3 * B)), W / 2, 740, 420, BLUE, (tt - .5 * B) / .15)
@@ -80,7 +81,7 @@ def content(cr, t):
             text(cr, s, W / 2, 1440, fit(cr, s, 26, W - 80), WHITE, font='Inter', bold=False, anchor='c', alpha=ease((tt - 5 * B) / .3))
     elif t < Q:
         i, tt = seg('mei', t)
-        if i == 0: name_scene(cr, tt, '23', 'BOSSE', 'MEIJER', '18 ÅR · FRÖLUNDA HC · SHL')
+        if i == 0: name_scene(cr, tt, '23', 'BOSSE', 'MEIJER', '18 ÅR · FRÖLUNDA HC · NHL-DRAFTEN 2027')
         elif i == 1:
             slam(cr, 'I SHL SOM 17-ÅRING', W / 2, 300, fit(cr, 'I SHL SOM 17-ÅRING', 110, W - 60), WHITE, tt / .18)
             slam(cr, count(MEI_S['pts'], tt / (2.5 * B)), W / 2, 740, 420, BLUE, (tt - .5 * B) / .15)
@@ -100,8 +101,8 @@ def content(cr, t):
             text(cr, s, W / 2, 1440, fit(cr, s, 26, W - 80), WHITE, font='Inter', bold=False, anchor='c', alpha=ease((tt - 5 * B) / .3))
     elif t < O:
         tt = t - Q
-        slam(cr, 'VEM BLIR', W / 2, 800, 150, WHITE, tt / .2)
-        slam(cr, 'JVM-STJÄRNAN?', W / 2, 980, fit(cr, 'JVM-STJÄRNAN?', 160, W - 60), GOLD, (tt - 2 * B) / .2)
+        slam(cr, 'VEM IMPONERAR', W / 2, 800, fit(cr, 'VEM IMPONERAR', 150, W - 60), WHITE, tt / .2)
+        slam(cr, 'MEST I JVM?', W / 2, 980, fit(cr, 'MEST I JVM?', 160, W - 60), GOLD, (tt - 2 * B) / .2)
         a = ease((tt - 4 * B) / .2)
         rrect(cr, 60, 1080, W - 120, 110, 14); cr.set_source_rgba(*RED, a); cr.fill()
         text(cr, 'SVERIGE–FINLAND · 26 DEC · 21.30', W / 2, 1156, fit(cr, 'SVERIGE–FINLAND · 26 DEC · 21.30', 56, W - 180), WHITE, anchor='c', alpha=a, spacing=2)
