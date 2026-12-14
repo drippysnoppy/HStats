@@ -93,11 +93,11 @@ def _card(cr, revealed, dim=0):
         text(cr, f"SPELARKORT · JVM {CFG['year']}", px + ps + 26, y0 + 118, 40, WHITE, spacing=3)
     L = LABELS; colw = (CW - 100) / 2
     for gi, (g, keys) in enumerate(GROUPS):
-        cx = x0 + 30 + (gi % 2) * (colw + 40); cy = y0 + 258 + (gi // 2) * 316
+        cx = x0 + 30 + (gi % 2) * (colw + 40); cy = y0 + 256 + (gi // 2) * 330
         text(cr, GN[g], cx, cy, 32, WHITE, spacing=3)
         cr.set_source_rgb(0.2, 0.24, 0.31); cr.rectangle(cx, cy + 12, colw, 3); cr.fill()
         for j, kk in enumerate(keys):
-            v = R.get(kk); ry = cy + 56 + j * 53
+            v = R.get(kk); ry = cy + 54 + j * 52
             text(cr, L[kk], cx, ry, 25, WHITE, font='Oswald', bold=False)
             sw = colw - 56
             for s in range(10):
