@@ -123,7 +123,8 @@ def frame(t):
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); cr = cairo.Context(surf)
     background(cr, t)
     if t < T1:
-        text(cr, 'SVENSKA TOPPVALEN', W / 2, 520, 46, WHITE, anchor='c', spacing=8, alpha=ease(t / .3))
+        text(cr, 'TVÅ TOPPSPELARE', W / 2, 420, 50, WHITE, anchor='c', spacing=8, alpha=ease(t / .3))
+        text(cr, 'SOM MISSAR JVM 2027', W / 2, 495, 50, GOLD, anchor='c', spacing=8, alpha=ease((t - .1) / .3))
         for i, (s, y) in enumerate((('STENBERG', 760), ('FRONDELL', 1180))):
             k = back((t - .1 - i * .25) / .35)
             if k > 0:
