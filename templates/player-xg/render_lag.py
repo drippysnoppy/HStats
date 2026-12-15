@@ -9,14 +9,14 @@ shutil.copy(os.path.join(here, "template-lag.html"), work); shutil.copy(os.path.
 os.symlink(os.path.realpath(os.path.join(pf, "node_modules")), os.path.join(work, "node_modules"))
 [shutil.copy(os.path.join(logos, f), work) for f in os.listdir(logos) if f.endswith(".png")]
 open(os.path.join(work, "cfg.js"), "w").write("window.CFG=" + json.dumps(cfg, ensure_ascii=False) + ";")
-DUR = 28.5; N = int(DUR * 30)
+DUR = 38.0; N = int(DUR * 30)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     pg = b.new_page(viewport={"width": 1080, "height": 1920})
     pg.goto("file://" + os.path.join(work, "template-lag.html")); pg.wait_for_timeout(900)
     if what == "frames":
         from PIL import Image
-        ts = [0, 2.5, 5.5, 9.4, 11.0, 15.2, 17.5, 21.2, 23.0, 25.4, 27.0, 28.0]; ims = []
+        ts = [0, 2.5, 9.4, 15.2, 17.5, 20.0, 23.0, 26.0, 28.5, 30.8, 35.0, 37.0]; ims = []
         for t in ts:
             pg.evaluate(f"draw({t})"); pg.screenshot(path=work + "/x.png"); ims.append(Image.open(work + "/x.png").convert("RGB").resize((360, 640)))
         c = Image.new("RGB", (360 * 6, 640 * 2))

@@ -71,6 +71,18 @@ svg text{font-family:Oswald}
  <div class="cap b" id="c3a"></div><div class="cap" id="c3b" style="margin-top:4px"></div>
 </div>
 
+<div class="sc" id="sA">
+ <div class="kicker" id="kA"></div>
+ <h2 id="hA"></h2>
+ <svg id="svA" width="850" height="610" style="margin-top:18px;overflow:visible"></svg>
+ <div class="cap" id="cAa"></div><div class="cap" id="cAb" style="margin-top:4px"></div>
+</div>
+<div class="sc" id="sB">
+ <div class="kicker" id="kB"></div>
+ <h2 id="hB"></h2>
+ <svg id="svB" width="850" height="610" style="margin-top:18px;overflow:visible"></svg>
+ <div class="cap" id="cBa"></div><div class="cap" id="cBb" style="margin-top:4px"></div>
+</div>
 <div class="sc" id="s4">
  <div class="kicker" id="k4"></div>
  <div style="display:flex;justify-content:space-between;align-items:flex-end">
@@ -129,6 +141,32 @@ const lg=TM.filter(t=>t[0]!=S.me).map(t=>{const g=el('g',{opacity:0},sv);el('ima
 const meT=TM.find(t=>t[0]==S.me),mx_=X(meT[3]),my_=Y(meT[2]);
 const ring=el('circle',{cx:mx_,cy:my_,r:0,fill:'none',stroke:'#fff','stroke-width':3},sv);
 const meg=el('g',{},sv);el('circle',{cx:mx_,cy:my_,r:58,fill:'#0b0d12',stroke:'#e0423a','stroke-width':5},meg);el('image',{href:meT[1],x:mx_-44,y:my_-44,width:88,height:88},meg);
+// ---- generiska lagdiagram (färgade loggor, som graferna på sajten)
+function mk(id,D){H_("k"+id,D.kicker);H_("h"+id,D.title);H_("c"+id+"a",D.cap1);H_("c"+id+"b",D.cap2);
+ const v=$("sv"+id),W=850,H=610,pl=64,pb=60,xs=D.pts.map(p=>p[2]),ys=D.pts.map(p=>p[3]);
+ const xa=Math.min(...xs),xb=Math.max(...xs),ya=Math.min(...ys),yb=Math.max(...ys),mxp=(xb-xa)*.1,myp=(yb-ya)*.1;
+ const X=x=>pl+(x-(xa-mxp))/((xb-xa)+2*mxp)*(W-pl-10);
+ const Yr=y=>(y-(ya-myp))/((yb-ya)+2*myp),Y=y=>D.yInv?Yr(y)*(H-pb-10)+5:(H-pb)-Yr(y)*(H-pb-10)-5+5;
+ const md=a=>{const b=[...a].sort((p,q)=>p-q);return (b[6]+b[7])/2},mxv=X(md(xs)),myv=Y(md(ys));
+ el('rect',{x:pl,y:0,width:W-pl,height:H-pb,rx:18,fill:'rgba(255,255,255,.03)',stroke:'#262c38','stroke-width':2},v);
+ const q=el('g',{},v);
+ el('rect',{x:mxv,y:0,width:W-mxv,height:myv,fill:'#4f9dff','fill-opacity':.10},q);
+ el('rect',{x:pl,y:myv,width:mxv-pl,height:H-pb-myv,fill:'#e0423a','fill-opacity':.10},q);
+ el('line',{x1:mxv,x2:mxv,y1:0,y2:H-pb,stroke:'#d8b66b','stroke-width':2,'stroke-dasharray':'10 8'},q);
+ el('line',{x1:pl,x2:W,y1:myv,y2:myv,stroke:'#d8b66b','stroke-width':2,'stroke-dasharray':'10 8'},q);
+ el('text',{x:(pl+W)/2,y:H-14,'text-anchor':'middle',fill:'#cfd5df','font-size':28},v,D.xl);
+ el('text',{x:0,y:0,'text-anchor':'middle',fill:'#cfd5df','font-size':28,transform:`translate(${pl-22},${(H-pb)/2}) rotate(-90)`},v,D.yl);
+ const fmt=x=>x.toFixed(D.dec).replace('.',',');
+ [[xa,xb,1],[ya,yb,0]].forEach(([a,b,isx])=>[a,b].forEach(val=>{if(isx)el('text',{x:X(val),y:H-pb+26,'text-anchor':'middle',fill:'#8a93a3','font-size':22},q,fmt(val));}));
+ const lg=D.pts.filter(p=>p[0]!=D.me).map(p=>{const g=el('g',{opacity:0},v);el('image',{href:p[1],x:X(p[2])-31,y:Y(p[3])-31,width:62,height:62},g);return g});
+ const m=D.pts.find(p=>p[0]==D.me),cx=X(m[2]),cy=Y(m[3]);
+ const ring=el('circle',{cx,cy,r:0,fill:'none',stroke:'#fff','stroke-width':3},v);
+ const mg=el('g',{},v);el('circle',{cx,cy,r:58,fill:'#0b0d12',stroke:'#e0423a','stroke-width':5},mg);el('image',{href:m[1],x:cx-44,y:cy-44,width:88,height:88},mg);
+ return t=>{q.setAttribute('opacity',cl((t-.1)/.3));lg.forEach((g,i)=>g.setAttribute('opacity',cl((t-.35-i*.07)/.25)));
+  const km=back((t-1.6)/.35);mg.setAttribute('transform',`translate(${cx} ${cy}) scale(${Math.max(0,km)}) translate(${-cx} ${-cy})`);
+  const rr=((t-1.6)%0.9)/0.9;ring.setAttribute('r',t>1.6?58+rr*50:0);ring.setAttribute('opacity',t>1.6?1-rr:0);
+  $("c"+id+"a").style.opacity=cl((t-2.2)/.25);$("c"+id+"b").style.opacity=cl((t-3.0)/.25)}}
+const drawA=mk("A",C.gA),drawB=mk("B",C.gB);
 // ---- skottkarta
 const RW=820,s_=RW/310,RH=235*s_,MX=y=>RW/2+y*s_,MY=x=>(x+40)*s_;
 const ALL=C.shots.split(";").map(t=>{const a=t.split(",");return {x:+a[0],y:+a[1],g:+a[2]}});
@@ -153,11 +191,11 @@ $("ch").innerHTML=`<div class="zero" style="top:${zero}px"></div>`+G.map((g,i)=>
 const bc=$("bgc").getContext('2d');
 function bgd(t){const g=bc.createRadialGradient(300,380,50,540,700,1400);g.addColorStop(0,'#1c2230');g.addColorStop(1,'#0b0d12');bc.fillStyle=g;bc.fillRect(0,0,1080,1920);
  bc.strokeStyle='rgba(255,255,255,.035)';bc.lineWidth=2;for(let i=-20;i<40;i++){const o=(i*90+t*60)%3600-600;bc.beginPath();bc.moveTo(o,0);bc.lineTo(o-700,1920);bc.stroke()}}
-const T=[0,3.8,9.8,15.6,21.6,25.8];
-const SC=["s1","s2","s3","s4","s5","s6"].map((id,i)=>[id,i?T[i]:-1,T[i+1]||99]);
+const T=[0,3.8,9.8,15.6,20.4,26.4,31.2,35.4];
+const SC=["s1","s2","s3","sA","s4","sB","s5","s6"].map((id,i)=>[id,i?T[i]:-1,T[i+1]||99]);
 const scene=(id,a,b,t)=>{const fi=a<0?1:ease((t-a)/0.22),fo=ease((t-(b-0.15))/0.15),e=$(id);e.style.opacity=Math.min(fi,1-fo);e.style.transform=`translateY(${(1-fi)*80}px) scale(${1+(1-fi)*.04})`};
 const shake=(t,t0,a=14)=>{const k=Math.max(0,1-(t-t0)/0.35);return t>=t0&&k>0?`translate(${Math.sin(t*90)*a*k}px,${Math.cos(t*70)*a*.7*k}px)`:""};
-const tS=T[3]+0.4,dS=1.6/SH.length,tG=tS+1.8,dG=2/GO.length,tH=tG+2.2;
+const tS=T[4]+0.4,dS=1.6/SH.length,tG=tS+1.8,dG=2/GO.length,tH=tG+2.2;
 window.draw=t=>{
  bgd(t);SC.forEach(s=>scene(s[0],s[1],s[2],t));
  const near=T.slice(1).find(x=>t>=x-0.2&&t<x+0.2);$("wp").style.left=near===undefined?"-2000px":(-1800+(t-(near-0.2))/0.4*3300)+"px";
@@ -182,10 +220,11 @@ window.draw=t=>{
  $("cs").textContent=t>=tH?NS_:Math.min(NS_,Math.round((ns+ng)*NS_/PTS.length));$("cg").textContent=t>=tH?NG:Math.min(NG,ng);
  $("heat").setAttribute("opacity",cl((t-tS)/1.5));$("ins").style.opacity=cl((t-tH)/0.25);$("sb4").style.opacity=cl((t-tH-.5)/0.25);
  // 5 match för match
- const t5=t-T[4];G.forEach((g,i)=>{const p=back((t5-.3-i*.05)/.3),h=Math.abs(g)/mx*240*Math.max(0,p),e=$("b"+i);e.style.height=h+"px";e.style.top=(g>0?zero-h:zero+3)+"px"});
+ drawA(t-T[3]);drawB(t-T[5]);
+ const t5=t-T[6];G.forEach((g,i)=>{const p=back((t5-.3-i*.05)/.3),h=Math.abs(g)/mx*240*Math.max(0,p),e=$("b"+i);e.style.height=h+"px";e.style.top=(g>0?zero-h:zero+3)+"px"});
  $("cc").style.opacity=cl((t5-2.1)/.25);$("cc").style.transform=`scale(${1+.25*(1-back((t5-2.1)/.3))})`;
  // 6 slut
- $("m").style.opacity=t<T[5]?1:1-ease((t-T[5])/.3);
+ $("m").style.opacity=t<T[7]?1:1-ease((t-T[7])/.3);
 };
 draw(0);
 </script></body></html>
