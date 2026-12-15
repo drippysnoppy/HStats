@@ -1,0 +1,222 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="cfg.js"></script><style>
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+body{width:1080px;height:1920px;background:#0b0d12}
+#bgc{position:absolute;inset:0}
+.logo-bg{position:absolute;right:-260px;top:420px;width:1000px;filter:grayscale(1);opacity:.08}
+/* TikTok säker zon: topp 260, botten 540, höger 160 */
+.sc{position:absolute;top:260px;left:70px;right:160px;height:1120px;opacity:0}
+.team{display:flex;align-items:center;gap:20px;margin-top:26px}
+.team img{width:84px;height:84px;object-fit:contain}
+.team span{font-size:38px;color:#aab3c2}
+h1{font-family:Oswald;font-weight:700;font-size:100px;line-height:1.05;text-transform:uppercase;margin-top:10px}
+.tag{display:inline-block;font-family:Oswald;font-weight:700;font-size:60px;line-height:1.08;text-transform:uppercase;background:#e0423a;padding:10px 24px 14px;margin-top:22px;transform:skewX(-8deg)}
+.mt{margin-top:34px}
+.mt .l{display:flex;justify-content:space-between;align-items:baseline;font-family:Oswald;font-weight:500;font-size:40px;text-transform:uppercase;letter-spacing:.04em}
+.mt .l b{font-weight:700;font-size:64px}
+.mt .tr{height:40px;border-radius:20px;background:#232936;margin-top:8px;overflow:hidden}
+.mt .fi{height:40px;border-radius:20px}
+.blue b{color:#4f9dff}.blue .fi{background:#4f9dff}.red b{color:#e0423a}.red .fi{background:#e0423a}
+.note{margin-top:26px;font-size:32px;color:#aab3c2;line-height:1.35}
+h2{font-family:Oswald;font-weight:700;font-size:84px;line-height:1.04;text-transform:uppercase;margin-top:20px}
+h2 em,.cap em,.ins em{font-style:normal;color:#e0423a}
+.cap{font-family:Oswald;font-weight:500;font-size:46px;text-transform:uppercase;line-height:1.12;margin-top:14px}
+.cap.b em{color:#4f9dff}
+.sub{font-size:30px;color:#8a93a3;line-height:1.35;margin-top:12px}
+svg text{font-family:Oswald}
+.cnt{display:flex;gap:36px;align-items:flex-end;text-align:right}
+.cnt div{font-family:Oswald;font-weight:700;font-size:104px;line-height:.95}
+.cnt small{display:block;font-family:Inter;font-weight:600;font-size:22px;color:#8a93a3;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+.rk{margin-top:22px}.rk svg{display:block;border-radius:18px}
+.ins{font-family:Oswald;font-weight:500;font-size:46px;text-transform:uppercase;line-height:1.12;margin-top:18px}
+.chart{position:relative;margin-top:50px;height:520px}
+.zero{position:absolute;left:0;right:0;height:3px;background:#3a4252}
+.bar{position:absolute;border-radius:5px}
+.ccap{position:absolute;right:0;font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:54px;color:#e0423a;white-space:nowrap;transform-origin:100% 50%}
+.big{font-family:Oswald;font-weight:700;font-size:300px;line-height:.9;color:#4f9dff;margin-top:40px;transform-origin:0 70%}
+.bl{font-family:Oswald;font-weight:500;font-size:62px;line-height:1.08;text-transform:uppercase;margin-top:16px}
+.split{display:flex;height:70px;border-radius:16px;overflow:hidden;margin-top:44px;background:#3a4252}
+.split div{height:70px;background:#4f9dff}
+.sl{display:flex;justify-content:space-between;font-family:Oswald;font-weight:500;font-size:36px;text-transform:uppercase;margin-top:12px;color:#aab3c2}
+.sl span:first-child{color:#4f9dff}
+.nx{display:inline-flex;align-items:center;gap:18px;margin-top:150px;font-family:Oswald;font-weight:500;font-size:42px;border:3px solid #e0423a;border-radius:16px;padding:16px 26px}
+.nx b{width:18px;height:18px;border-radius:50%;background:#e0423a}
+.url{font-family:Oswald;font-weight:700;font-size:118px;margin-top:70px;white-space:nowrap;display:inline-block}
+.url span{color:#e0423a}
+.urlsub{font-size:42px;color:#cfd5df;margin-top:26px;line-height:1.35}
+.mark{position:absolute;left:70px;top:1335px;font-size:32px}
+#fl{position:absolute;inset:0;background:#e0423a;opacity:0}
+.wipe{position:absolute;top:-100px;bottom:-100px;width:1400px;left:-2000px;background:#e0423a;transform:skewX(-14deg)}
+</style></head><body>
+<canvas id="bgc" width="1080" height="1920"></canvas>
+<img class="logo-bg" id="bg">
+
+<div class="sc" id="s1">
+ <div class="kicker" id="k1"></div>
+ <div class="team"><img id="tl"><span id="tn"></span></div>
+ <h1 id="nm"></h1>
+ <div class="tag" id="tg"></div>
+ <div class="mt blue"><div class="l"><span>Chanser framåt</span><span>bättre än <b id="p1"></b></span></div><div class="tr"><div class="fi" id="f1"></div></div></div>
+ <div class="mt red"><div class="l"><span>Chanser bakåt</span><span>bättre än <b id="p2"></b></span></div><div class="tr"><div class="fi" id="f2"></div></div></div>
+ <p class="note" id="no"></p>
+</div>
+
+<div class="sc" id="s2">
+ <div class="kicker" id="k2"></div>
+ <h2 id="h2"></h2>
+ <svg id="sv" width="850" height="590" style="margin-top:18px;overflow:visible"></svg>
+ <div class="cap b" id="c2a"></div><div class="cap" id="c2b" style="margin-top:4px"></div>
+</div>
+
+<div class="sc" id="s3">
+ <div class="kicker" id="k3"></div>
+ <h2 id="h3"></h2>
+ <svg id="sp" width="850" height="640" style="margin-top:10px;overflow:visible"></svg>
+ <div class="sub" id="sb3" style="margin-top:50px"></div>
+</div>
+
+<div class="sc" id="s4">
+ <div class="kicker" id="k4"></div>
+ <div style="display:flex;justify-content:space-between;align-items:flex-end">
+  <h2 id="h4" style="font-size:78px"></h2>
+  <div class="cnt"><div><span id="cs">0</span><small>Skott</small></div><div style="color:#e0423a"><span id="cg">0</span><small style="color:#e0423a">Mål</small></div></div>
+ </div>
+ <div class="rk" id="rk"></div>
+ <div class="ins" id="ins"></div>
+</div>
+
+<div class="sc" id="s5">
+ <div class="kicker">MATCH FÖR MATCH</div>
+ <h2 id="h5"></h2>
+ <div class="sub" id="sb5"></div>
+ <div class="chart" id="ch"></div>
+</div>
+
+<div class="sc" id="s6">
+ <div class="kicker" id="k6"></div>
+ <h2 id="h6"></h2>
+ <div class="big" id="bg6"></div>
+ <div class="bl" id="bl6"></div>
+ <div class="split"><div id="spl"></div></div>
+ <div class="sl"><span id="sl1"></span><span id="sl2"></span></div>
+</div>
+
+<div class="sc" id="s7">
+ <div class="kicker" id="k7"></div>
+ <div class="nx"><b></b><span id="nx"></span></div><br>
+ <div class="url">expectedhockey<span>.se</span></div>
+ <div class="urlsub" id="us"></div>
+</div>
+<div class="wipe" id="wp"></div><div id="fl"></div>
+<div class="mark" id="m">EXPECTEDHOCKEY.SE</div>
+<script>
+const C=window.CFG,$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const H_=(id,v)=>$(id).innerHTML=v;
+$("bg").src=C.logo;$("tl").src=C.logo;H_("k1",C.league);H_("tn",C.team);H_("nm",C.first+"<br>"+C.last);H_("tg",C.hook.title);H_("no",C.hook.note);
+H_("k2",C.scatter.kicker);H_("h2",C.scatter.title);H_("c2a",C.scatter.cap1);H_("c2b",C.scatter.cap2);
+H_("k3",C.spider.kicker);H_("h3",C.spider.title);H_("sb3",C.spider.sub);
+H_("k4",C.map.kicker);H_("h4",C.map.title);H_("ins",C.map.insight);
+H_("h5",C.seriesTitle);H_("sb5",C.seriesSub);
+H_("k6",C.share.kicker);H_("h6",C.share.title);H_("bl6",C.share.label);H_("sl1",C.share.left+" "+C.share.pct+" %");H_("sl2",(100-C.share.pct)+" % "+C.share.right);
+H_("k7",(C.first+" "+C.last+" · "+C.team).toUpperCase());H_("nx",C.end.next);H_("us",C.end.sub);
+function el(tag,a,p,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;p.appendChild(e);return e}
+// ---- spridning: x = chanser framåt, y = chanser bakåt (uppåt = släpper till mer)
+const S=C.scatter,W=850,H=590,pad=56,x0=1.2,x1=4.0,y0=1.4,y1=4.2,sv=$("sv");
+const X=v=>pad+(v-x0)/(x1-x0)*(W-pad-10),Y=v=>H-pad-(Math.min(v,y1)-y0)/(y1-y0)*(H-pad-10);
+el('rect',{x:pad,y:0,width:W-pad,height:H-pad,rx:18,fill:'rgba(255,255,255,.03)',stroke:'#262c38','stroke-width':2},sv);
+const q=el('g',{},sv);
+el('line',{x1:X(S.med[0]),x2:X(S.med[0]),y1:0,y2:H-pad,stroke:'#556070','stroke-width':2,'stroke-dasharray':'10 8'},q);
+el('line',{x1:pad,x2:W,y1:Y(S.med[1]),y2:Y(S.med[1]),stroke:'#556070','stroke-width':2,'stroke-dasharray':'10 8'},q);
+el('text',{x:pad+14,y:Y(S.med[1])-10,fill:'#6b7484','font-size':24},q,'SNITTET');
+el('text',{x:W,y:H-12,'text-anchor':'end',fill:'#4f9dff','font-size':30,'font-weight':700},sv,'SKAPAR MER FRAMÅT →');
+el('text',{x:0,y:0,'text-anchor':'end',fill:'#e0423a','font-size':30,'font-weight':700,transform:`translate(${pad-16},4) rotate(-90)`},sv,'SLÄPPER TILL MER →');
+const dots=S.pts.filter(p=>!(p[0]==S.me[0]&&p[1]==S.me[1])).map(p=>el('circle',{cx:X(p[0]),cy:Y(p[1]),r:0,fill:'#aeb8c9','fill-opacity':.55},sv));
+const oth=S.other.map(o=>{const g=el('g',{opacity:0},sv);el('circle',{cx:X(o[0]),cy:Y(o[1]),r:9,fill:'#4f9dff'},g);el('text',{x:X(o[0])-16,y:Y(o[1])+44,'text-anchor':'end',fill:'#4f9dff','font-size':30,'font-weight':700},g,o[2]);return g});
+const ring=el('circle',{cx:X(S.me[0]),cy:Y(S.me[1]),r:0,fill:'none',stroke:'#fff','stroke-width':3},sv);
+const me=el('circle',{cx:X(S.me[0]),cy:Y(S.me[1]),r:0,fill:'#e0423a',stroke:'#fff','stroke-width':3},sv);
+const ml=el('text',{x:X(S.me[0])-24,y:Y(S.me[1])-26,'text-anchor':'end',fill:'#fff','font-size':42,'font-weight':700,opacity:0},sv,C.last.toUpperCase());
+// ---- spindel
+const SP=C.spider,sp=$("sp"),cx=425,cy=320,R=230,n=SP.m.length;
+const pt=(i,s)=>[cx+Math.cos(2*Math.PI*i/n-Math.PI/2)*R*s,cy+Math.sin(2*Math.PI*i/n-Math.PI/2)*R*s];
+[.25,.5,.75,1].forEach(s=>el('circle',{cx,cy,r:R*s,fill:s==1?'rgba(255,255,255,.03)':'none',stroke:'#2c3340','stroke-width':s==1?3:1.5},sp));
+for(let i=0;i<n;i++){const p=pt(i,1);el('line',{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:'#2c3340','stroke-width':1.5},sp)}
+el('polygon',{points:SP.m.map((d,i)=>pt(i,.5).join(',')).join(' '),fill:'none',stroke:'#8a93a3','stroke-width':2.5,'stroke-dasharray':'9 7'},sp);
+const poly=el('polygon',{points:'',fill:'#e0423a','fill-opacity':.28,stroke:'#e0423a','stroke-width':5,'stroke-linejoin':'round'},sp);
+const vd=SP.m.map(()=>el('circle',{cx,cy,r:9,fill:'#0b0d12',stroke:'#e0423a','stroke-width':4},sp));
+const labs=SP.m.map((d,i)=>{const a=2*Math.PI*i/n-Math.PI/2,c=Math.cos(a),s=Math.sin(a),x=cx+c*(R+26),hi=SP.hi.includes(i),g=el('g',{},sp),anc=Math.abs(c)<.2?'middle':c>0?'start':'end';
+ const parts=d[0].split('<br>'),fs=hi?32:28,vs=hi?52:40,down=s>0.3;
+ let y=cy+s*(R+26)+(down?vs*.8:s<-0.3?-(parts.length*fs)+fs*.2-4:-(parts.length*fs+vs)/2+vs*.8);
+ const vv=el('text',{x,y,'text-anchor':anc,fill:hi?(d[1]<50?'#e0423a':'#4f9dff'):'#fff','font-size':vs,'font-weight':700},g,'0');
+ if(s<-0.3){vv.setAttribute('y',cy+s*(R+26)-parts.length*fs-6)}
+ const ly=(+vv.getAttribute('y'))+fs+2;
+ parts.forEach((t,k)=>el('text',{x,y:ly+k*fs,'text-anchor':anc,fill:hi?'#fff':'#aab3c2','font-size':fs,'font-weight':hi?700:500},g,t.toUpperCase()));
+ return {g,vv,v:d[1]}});
+// ---- skottkarta (samma som player-shots)
+const RW=820,s_=RW/310,RH=255*s_,MX=y=>RW/2+y*s_,MY=x=>(x+40)*s_;
+const ALL=C.shots.split(";").map(t=>{const a=t.split(",");return {x:+a[0],y:+a[1],g:+a[2]}});
+const PTS=ALL.filter(p=>p.x<=212&&p.x>=-38),SH=PTS.filter(p=>!p.g),GO=PTS.filter(p=>p.g),NS_=ALL.length,NG=ALL.filter(p=>p.g).length;
+{const ln=(x,c,w,o)=>`<line x1="0" x2="${RW}" y1="${MY(x)}" y2="${MY(x)}" stroke="${c}" stroke-width="${w*s_}" opacity="${o}"/>`;
+ const out=`M0 ${MY(215)} L0 ${MY(45)} Q0 ${MY(-40)} ${MX(-65)} ${MY(-40)} L${MX(65)} ${MY(-40)} Q${RW} ${MY(-40)} ${RW} ${MY(45)} L${RW} ${MY(215)}`;
+ let g=`<defs><clipPath id="rc"><path d="${out} Z"/></clipPath><radialGradient id="ice" cx="50%" cy="18%" r="85%"><stop offset="0" stop-color="#1d2636"/><stop offset="1" stop-color="#0e1219"/></radialGradient>
+ <filter id="hb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${10*s_}"/></filter><filter id="gl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${2.6*s_}"/></filter></defs>`;
+ g+=`<g clip-path="url(#rc)"><rect width="${RW}" height="${RH}" fill="url(#ice)"/>`+ln(0,"#e0423a",1.2,.8)+ln(189,"#3d6fd1",3.2,.8);
+ g+=`<path d="M${MX(-18)} ${MY(0)} A${18*s_} ${18*s_} 0 0 0 ${MX(18)} ${MY(0)} Z" fill="#24406b" fill-opacity=".55" stroke="#e0423a" stroke-width="${0.6*s_}"/>`;
+ g+=`<rect x="${MX(-9)}" y="${MY(-11)}" width="${18*s_}" height="${11*s_}" fill="none" stroke="#e0423a" stroke-width="${1*s_}"/>`;
+ [-70,70].forEach(y=>{g+=`<circle cx="${MX(y)}" cy="${MY(60)}" r="${45*s_}" fill="none" stroke="#e0423a" stroke-width="${0.7*s_}" opacity=".5"/><circle cx="${MX(y)}" cy="${MY(60)}" r="${3*s_}" fill="#e0423a" opacity=".7"/>`});
+ g+=`<g filter="url(#hb)" id="heat" opacity="0">`+PTS.map(p=>`<circle cx="${MX(p.y)}" cy="${MY(p.x)}" r="${p.g?17*s_:11*s_}" fill="#e0423a" fill-opacity="${p.g?.5:.2}"/>`).join("")+`</g>`;
+ SH.forEach((p,i)=>{g+=`<circle id="sd${i}" cx="${MX(p.y)}" cy="${MY(p.x)}" r="0" fill="#aeb8c9" fill-opacity=".8"/>`});
+ GO.forEach((p,i)=>{g+=`<circle id="gg${i}" cx="${MX(p.y)}" cy="${MY(p.x)}" r="${7*s_}" fill="#ff5148" filter="url(#gl)" opacity="0"/><circle id="gr${i}" cx="${MX(p.y)}" cy="${MY(p.x)}" r="0" fill="none" stroke="#fff" stroke-width="${0.9*s_}" opacity="0"/><circle id="gd${i}" cx="${MX(p.y)}" cy="${MY(p.x)}" r="0" fill="#e0423a" stroke="#fff" stroke-width="${1*s_}"/>`});
+ g+=`</g><path d="${out}" fill="none" stroke="#3a4252" stroke-width="${1.4*s_}"/>`;
+ $("rk").innerHTML=`<svg width="${RW}" height="${RH}" viewBox="0 0 ${RW} ${RH}">${g}</svg>`;}
+// ---- staplar
+const G=C.series,CW=830,zero=380,mx=Math.max(...G)*1.1;
+$("ch").innerHTML=`<div class="zero" style="top:${zero}px"></div>`+G.map((g,i)=>`<div class="bar" id="b${i}" style="left:${i*(CW/G.length)+4}px;width:${Math.max(10,CW/G.length-8)}px;background:${C.seriesHi.includes(i)?'#e0423a':'#4f9dff'}"></div>`).join("")+`<div class="ccap" id="cc" style="top:${zero+26}px">${C.seriesCap}</div>`;
+// ---- bakgrund
+const bc=$("bgc").getContext('2d');
+function bgd(t){const g=bc.createRadialGradient(300,380,50,540,700,1400);g.addColorStop(0,'#1c2230');g.addColorStop(1,'#0b0d12');bc.fillStyle=g;bc.fillRect(0,0,1080,1920);
+ bc.strokeStyle='rgba(255,255,255,.035)';bc.lineWidth=2;for(let i=-20;i<40;i++){const o=(i*90+t*60)%3600-600;bc.beginPath();bc.moveTo(o,0);bc.lineTo(o-700,1920);bc.stroke()}}
+const T=[0,3.6,9.4,15.2,21.4,25.2,28.2];
+const SC=["s1","s2","s3","s4","s5","s6","s7"].map((id,i)=>[id,i?T[i]:-1,T[i+1]||99]);
+const scene=(id,a,b,t)=>{const fi=a<0?1:ease((t-a)/0.22),fo=ease((t-(b-0.15))/0.15),e=$(id);e.style.opacity=Math.min(fi,1-fo);e.style.transform=`translateY(${(1-fi)*80}px) scale(${1+(1-fi)*.04})`};
+const shake=(t,t0,a=14)=>{const k=Math.max(0,1-(t-t0)/0.35);return t>=t0&&k>0?`translate(${Math.sin(t*90)*a*k}px,${Math.cos(t*70)*a*.7*k}px)`:""};
+const tS=T[3]+0.4,dS=1.4/SH.length,tG=tS+1.6,dG=Math.min(0.2,2/GO.length),tH=tG+GO.length*dG+0.15;
+window.draw=t=>{
+ bgd(t);SC.forEach(s=>scene(s[0],s[1],s[2],t));
+ const near=T.slice(1).find(x=>t>=x-0.2&&t<x+0.2);$("wp").style.left=near===undefined?"-2000px":(-1800+(t-(near-0.2))/0.4*3300)+"px";
+ $("fl").style.opacity=t<0.15?0.45*(1-t/0.15):0;$("bg").style.opacity=t<T[1]?.14:.06;
+ // 1 krok – färdig i bildruta 0 (staplarna fylls bara på första halvsekunden)
+ $("tg").style.transform=`skewX(-8deg) scale(${1+.12*(1-back(t/.3))})`;$("tg").style.transformOrigin="0 50%";
+ const k1=ease(t/.5),k2=ease((t-.25)/.5);
+ $("f1").style.width=(C.hook.fwd*k1)+"%";$("f2").style.width=(C.hook.back*k2)+"%";
+ $("p1").textContent=Math.round(C.hook.fwd*k1)+" %";$("p2").textContent=Math.round(C.hook.back*k2)+" %";
+ // 2 spridning
+ const t2=t-T[1];q.setAttribute('opacity',cl((t2-.1)/.3));
+ dots.forEach((d,i)=>{const k=back((t2-.3-i*.008)/.25);d.setAttribute('r',Math.max(0,k)*7)});
+ oth.forEach(g=>g.setAttribute('opacity',cl((t2-2.2)/.3)));
+ const km=back((t2-2.5)/.3);me.setAttribute('r',Math.max(0,km)*17);ml.setAttribute('opacity',cl((t2-2.6)/.2));
+ const rr=((t2-2.5)%0.9)/0.9;ring.setAttribute('r',t2>2.5?17+rr*45:0);ring.setAttribute('opacity',t2>2.5?1-rr:0);
+ $("c2a").style.opacity=cl((t2-3.0)/.25);$("c2b").style.opacity=cl((t2-3.9)/.25);sv.style.transform=t2>2.5&&t2<2.9?shake(t2,2.5,8):'';
+ // 3 spindel
+ const t3=t-T[2],ks=SP.m.map((d,i)=>ease((t3-.4-i*.16)/.5));
+ poly.setAttribute('points',SP.m.map((d,i)=>pt(i,Math.max(.02,d[1]/100*ks[i])).join(',')).join(' '));
+ vd.forEach((c,i)=>{const p=pt(i,Math.max(.02,SP.m[i][1]/100*ks[i]));c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1])});
+ labs.forEach((l,i)=>{l.vv.textContent=Math.round(l.v*ks[i]);l.g.setAttribute('opacity',.3+.7*cl((t3-.4-i*.16)/.3))});
+ $("sb3").style.opacity=cl((t3-2.2)/.3);
+ // 4 skottkarta
+ let ns=0;SH.forEach((p,i)=>{const k=back((t-tS-i*dS)/0.18);$("sd"+i).setAttribute("r",Math.max(0,k)*2.7*s_);if(t>=tS+i*dS)ns++});
+ let ng=0;GO.forEach((p,i)=>{const t0=tG+i*dG,k=back((t-t0)/0.22),r=cl((t-t0)/0.55);
+  $("gd"+i).setAttribute("r",Math.max(0,k)*5*s_*(1+0.08*Math.sin(t*7+i)));$("gg"+i).setAttribute("opacity",t>=t0?0.9:0);
+  $("gr"+i).setAttribute("r",4*s_+r*16*s_);$("gr"+i).setAttribute("opacity",t>=t0?0.9*(1-r):0);if(t>=t0)ng++});
+ $("cs").textContent=t>=tH?NS_:Math.min(NS_,ns+ng);$("cg").textContent=t>=tH?NG:Math.min(NG,ng);
+ $("heat").setAttribute("opacity",cl((t-tH)/0.6));$("ins").style.opacity=cl((t-tH-0.1)/0.25);
+ // 5 match för match
+ const t5=t-T[4];G.forEach((g,i)=>{const p=back((t5-.3-i*.05)/.3),h=g/mx*zero*Math.max(0,p),e=$("b"+i);e.style.height=h+"px";e.style.top=(zero-h)+"px"});
+ $("cc").style.opacity=cl((t5-2.0)/.25);$("cc").style.transform=`scale(${1+.25*(1-back((t5-2.0)/.3))})`;
+ // 6 andel
+ const t6=t-T[5],k6=ease((t6-.2)/.7);$("bg6").textContent=Math.round(C.share.pct*k6)+" %";$("spl").style.width=(C.share.pct*k6)+"%";
+ // 7 slut
+ $("m").style.opacity=t<T[6]?1:1-ease((t-T[6])/.3);
+};
+draw(0);
+</script></body></html>
