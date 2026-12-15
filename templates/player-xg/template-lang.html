@@ -136,7 +136,7 @@ const GR='#4ade80',RD='#f0554d';
 el('text',{x:(pad+W)/2,y:H-12,'text-anchor':'middle',fill:'#8a93a3','font-size':28},sv,'SLÄPPER TILL MINDRE BAKÅT →');
 el('text',{x:0,y:0,'text-anchor':'end',fill:'#8a93a3','font-size':28,transform:`translate(${pad-16},4) rotate(-90)`},sv,'SKAPAR MER FRAMÅT →');
 const dots=S.pts.filter(p=>!(p[0]==S.me[0]&&p[1]==S.me[1])).map(p=>el('circle',{cx:X(p[1]),cy:Y(p[0]),r:0,fill:'#aeb8c9','fill-opacity':.55},sv));
-const oth=S.other.map(o=>{const g=el('g',{opacity:0},sv);el('circle',{cx:X(o[1]),cy:Y(o[0]),r:9,fill:'#4f9dff'},g);el('text',{x:X(o[1])+18,y:Y(o[0])+12,fill:'#4f9dff','font-size':30,'font-weight':700},g,o[2]);return g});
+const oth=S.other.map(o=>{const g=el('g',{opacity:0},sv);el('circle',{cx:X(o[1]),cy:Y(o[0]),r:11,fill:'#4f9dff',stroke:'#0b0d12','stroke-width':3},g);el('text',{x:X(o[1])+18,y:Y(o[0])+12,fill:'#4f9dff','font-size':30,'font-weight':700,stroke:'#0b0d12','stroke-width':7,'paint-order':'stroke'},g,o[2]);return g});
 const mx_=X(S.me[1]),my_=Y(S.me[0]);
 const ring=el('circle',{cx:mx_,cy:my_,r:0,fill:'none',stroke:'#fff','stroke-width':3},sv);
 const me=el('circle',{cx:mx_,cy:my_,r:0,fill:'#e0423a',stroke:'#fff','stroke-width':3},sv);
