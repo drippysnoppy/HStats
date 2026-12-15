@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg.goto("file://" + os.path.join(work, "template-lang.html")); pg.wait_for_timeout(900)
     if what == "frames":
         from PIL import Image
-        ts = [0, 1.5, 5.0, 8.9, 11.5, 14.8, 17.5, 21.0, 24.8, 27.8, 29.5, 30.5]; ims = []
+        ts = [0, 1.5, 5.6, 8.9, 11.5, 14.8, 17.5, 21.0, 24.8, 27.8, 29.5, 30.5]; ims = []
         for t in ts:
             pg.evaluate(f"draw({t})"); pg.screenshot(path=work + "/x.png"); ims.append(Image.open(work + "/x.png").convert("RGB").resize((360, 640)))
         c = Image.new("RGB", (360 * 6, 640 * 2))

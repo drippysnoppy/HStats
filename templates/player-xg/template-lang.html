@@ -121,21 +121,26 @@ H_("h5",C.seriesTitle);H_("sb5",C.seriesSub);
 H_("k6",C.share.kicker);H_("h6",C.share.title);H_("bl6",C.share.label);H_("sl1",C.share.left+" "+C.share.pct+" %");H_("sl2",(100-C.share.pct)+" % "+C.share.right);
 H_("k7",(C.first+" "+C.last+" · "+C.team).toUpperCase());H_("nx",C.end.next);H_("us",C.end.sub);
 function el(tag,a,p,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;p.appendChild(e);return e}
-// ---- spridning: x = chanser framåt, y = chanser bakåt (uppåt = släpper till mer)
-const S=C.scatter,W=850,H=590,pad=56,x0=1.2,x1=4.0,y0=1.4,y1=4.2,sv=$("sv");
-const X=v=>pad+(v-x0)/(x1-x0)*(W-pad-10),Y=v=>H-pad-(Math.min(v,y1)-y0)/(y1-y0)*(H-pad-10);
+// ---- spridning som på sajten: y = chanser framåt (uppåt = mer), x = chanser bakåt (höger = släpper till mindre)
+const S=C.scatter,W=850,H=590,pad=56,xl=4.3,xr=1.4,y0=1.1,y1=3.95,sv=$("sv");
+const X=ga=>pad+(xl-Math.min(ga,xl))/(xl-xr)*(W-pad-10),Y=gf=>H-pad-(gf-y0)/(y1-y0)*(H-pad-10);
 el('rect',{x:pad,y:0,width:W-pad,height:H-pad,rx:18,fill:'rgba(255,255,255,.03)',stroke:'#262c38','stroke-width':2},sv);
 const q=el('g',{},sv);
-el('line',{x1:X(S.med[0]),x2:X(S.med[0]),y1:0,y2:H-pad,stroke:'#556070','stroke-width':2,'stroke-dasharray':'10 8'},q);
-el('line',{x1:pad,x2:W,y1:Y(S.med[1]),y2:Y(S.med[1]),stroke:'#556070','stroke-width':2,'stroke-dasharray':'10 8'},q);
-el('text',{x:pad+14,y:Y(S.med[1])-10,fill:'#6b7484','font-size':24},q,'SNITTET');
-el('text',{x:W,y:H-12,'text-anchor':'end',fill:'#4f9dff','font-size':30,'font-weight':700},sv,'SKAPAR MER FRAMÅT →');
-el('text',{x:0,y:0,'text-anchor':'end',fill:'#e0423a','font-size':30,'font-weight':700,transform:`translate(${pad-16},4) rotate(-90)`},sv,'SLÄPPER TILL MER →');
-const dots=S.pts.filter(p=>!(p[0]==S.me[0]&&p[1]==S.me[1])).map(p=>el('circle',{cx:X(p[0]),cy:Y(p[1]),r:0,fill:'#aeb8c9','fill-opacity':.55},sv));
-const oth=S.other.map(o=>{const g=el('g',{opacity:0},sv);el('circle',{cx:X(o[0]),cy:Y(o[1]),r:9,fill:'#4f9dff'},g);el('text',{x:X(o[0])-16,y:Y(o[1])+44,'text-anchor':'end',fill:'#4f9dff','font-size':30,'font-weight':700},g,o[2]);return g});
-const ring=el('circle',{cx:X(S.me[0]),cy:Y(S.me[1]),r:0,fill:'none',stroke:'#fff','stroke-width':3},sv);
-const me=el('circle',{cx:X(S.me[0]),cy:Y(S.me[1]),r:0,fill:'#e0423a',stroke:'#fff','stroke-width':3},sv);
-const ml=el('text',{x:X(S.me[0])-24,y:Y(S.me[1])-26,'text-anchor':'end',fill:'#fff','font-size':42,'font-weight':700,opacity:0},sv,C.last.toUpperCase());
+el('line',{x1:X(S.med[1]),x2:X(S.med[1]),y1:0,y2:H-pad,stroke:'#556070','stroke-width':2,'stroke-dasharray':'10 8'},q);
+el('line',{x1:pad,x2:W,y1:Y(S.med[0]),y2:Y(S.med[0]),stroke:'#556070','stroke-width':2,'stroke-dasharray':'10 8'},q);
+const GR='#4ade80',RD='#f0554d';
+[[pad+16,0,'start','+',GR,'−',RD],[W-16,0,'end','+',GR,'+',GR],[pad+16,1,'start','−',RD,'−',RD],[W-16,1,'end','−',RD,'+',GR]].forEach(c=>{
+ const yb=c[1]?H-pad-52:36;
+ el('text',{x:c[0],y:yb,'text-anchor':c[2],fill:c[4],'font-size':27,'font-weight':700,'letter-spacing':'1'},q,c[3]+' OFFENSIV');
+ el('text',{x:c[0],y:yb+32,'text-anchor':c[2],fill:c[6],'font-size':27,'font-weight':700,'letter-spacing':'1'},q,c[5]+' DEFENSIV')});
+el('text',{x:(pad+W)/2,y:H-12,'text-anchor':'middle',fill:'#8a93a3','font-size':28},sv,'SLÄPPER TILL MINDRE BAKÅT →');
+el('text',{x:0,y:0,'text-anchor':'end',fill:'#8a93a3','font-size':28,transform:`translate(${pad-16},4) rotate(-90)`},sv,'SKAPAR MER FRAMÅT →');
+const dots=S.pts.filter(p=>!(p[0]==S.me[0]&&p[1]==S.me[1])).map(p=>el('circle',{cx:X(p[1]),cy:Y(p[0]),r:0,fill:'#aeb8c9','fill-opacity':.55},sv));
+const oth=S.other.map(o=>{const g=el('g',{opacity:0},sv);el('circle',{cx:X(o[1]),cy:Y(o[0]),r:9,fill:'#4f9dff'},g);el('text',{x:X(o[1])+18,y:Y(o[0])+12,fill:'#4f9dff','font-size':30,'font-weight':700},g,o[2]);return g});
+const mx_=X(S.me[1]),my_=Y(S.me[0]);
+const ring=el('circle',{cx:mx_,cy:my_,r:0,fill:'none',stroke:'#fff','stroke-width':3},sv);
+const me=el('circle',{cx:mx_,cy:my_,r:0,fill:'#e0423a',stroke:'#fff','stroke-width':3},sv);
+const ml=el('text',{x:mx_,y:my_+62,'text-anchor':'middle',fill:'#fff','font-size':42,'font-weight':700,opacity:0,stroke:'#0b0d12','stroke-width':8,'paint-order':'stroke'},sv,C.last.toUpperCase());
 // ---- spindel
 const SP=C.spider,sp=$("sp"),cx=425,cy=320,R=230,n=SP.m.length;
 const pt=(i,s)=>[cx+Math.cos(2*Math.PI*i/n-Math.PI/2)*R*s,cy+Math.sin(2*Math.PI*i/n-Math.PI/2)*R*s];
