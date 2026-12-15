@@ -1,0 +1,191 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="cfg.js"></script><style>
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+body{width:1080px;height:1920px;background:#0b0d12}
+#bgc{position:absolute;inset:0}
+.logo-bg{position:absolute;right:-260px;top:420px;width:1000px;filter:grayscale(1);opacity:.08}
+.sc{position:absolute;top:260px;left:70px;right:160px;height:1120px;opacity:0}
+.team{display:flex;align-items:center;gap:26px;margin-top:26px}
+.team img{width:150px;height:150px;object-fit:contain}
+h1{font-family:Oswald;font-weight:700;font-size:104px;line-height:1.02;text-transform:uppercase}
+.hk{display:flex;align-items:flex-end;gap:30px;margin-top:20px}
+.hk .n{font-family:Oswald;font-weight:700;font-size:330px;line-height:.86;color:#e0423a;transform-origin:0 80%}
+.hk .l{font-family:Oswald;font-weight:500;font-size:74px;line-height:1.02;text-transform:uppercase;padding-bottom:14px}
+.tag{display:inline-block;font-family:Oswald;font-weight:700;font-size:58px;line-height:1.08;text-transform:uppercase;background:#4f9dff;color:#0b0d12;padding:10px 24px 14px;margin-top:34px;transform:skewX(-8deg)}
+.note{margin-top:28px;font-size:36px;color:#cfd5df;line-height:1.35}
+h2{font-family:Oswald;font-weight:700;font-size:84px;line-height:1.04;text-transform:uppercase;margin-top:20px}
+h2 em,.cap em,.ins em{font-style:normal;color:#e0423a}
+.cap{font-family:Oswald;font-weight:500;font-size:46px;text-transform:uppercase;line-height:1.12;margin-top:14px}
+.cap.b em{color:#4f9dff}
+.sub{font-size:30px;color:#8a93a3;line-height:1.35;margin-top:14px}
+svg text{font-family:Oswald}
+.row{display:grid;grid-template-columns:120px 76px 1fr auto;align-items:center;gap:14px 18px;margin-top:20px}
+.row .d{font-family:Oswald;font-weight:500;font-size:40px;color:#8a93a3}
+.row img{width:76px;height:76px;object-fit:contain}
+.row .o{font-family:Oswald;font-weight:700;font-size:46px;text-transform:uppercase}
+.row .r{font-family:Oswald;font-weight:700;font-size:58px;color:#e0423a}
+.sp{grid-column:1/5;display:flex;align-items:center;gap:18px;margin-top:-6px}
+.sp .tr{flex:1;height:34px;border-radius:17px;background:#3a4252;overflow:hidden}
+.sp .fi{height:34px;background:#4f9dff;border-radius:17px 0 0 17px}
+.sp b{font-family:Oswald;font-weight:700;font-size:44px;color:#4f9dff;width:130px;text-align:right}
+.cnt{display:flex;gap:36px;align-items:flex-end;text-align:right}
+.cnt div{font-family:Oswald;font-weight:700;font-size:96px;line-height:.95}
+.cnt small{display:block;font-family:Inter;font-weight:600;font-size:22px;color:#8a93a3;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+.rk{margin-top:20px}.rk svg{display:block;border-radius:18px}
+.ins{font-family:Oswald;font-weight:500;font-size:44px;text-transform:uppercase;line-height:1.12;margin-top:16px}
+.chart{position:relative;margin-top:40px;height:600px}
+.zero{position:absolute;left:0;right:0;height:3px;background:#3a4252}
+.bar{position:absolute;border-radius:5px}
+.ccap{position:absolute;right:0;font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:46px;color:#e0423a;white-space:nowrap;transform-origin:100% 50%}
+.nx{display:inline-flex;align-items:center;gap:18px;margin-top:150px;font-family:Oswald;font-weight:500;font-size:42px;border:3px solid #e0423a;border-radius:16px;padding:16px 26px}
+.nx b{width:18px;height:18px;border-radius:50%;background:#e0423a}
+.url{font-family:Oswald;font-weight:700;font-size:118px;margin-top:70px;white-space:nowrap;display:inline-block}
+.url span{color:#e0423a}
+.urlsub{font-size:42px;color:#cfd5df;margin-top:26px;line-height:1.35}
+.mark{position:absolute;left:70px;top:1335px;font-size:32px}
+#fl{position:absolute;inset:0;background:#e0423a;opacity:0}
+.wipe{position:absolute;top:-100px;bottom:-100px;width:1400px;left:-2000px;background:#e0423a;transform:skewX(-14deg)}
+</style></head><body>
+<canvas id="bgc" width="1080" height="1920"></canvas>
+<img class="logo-bg" id="bg">
+
+<div class="sc" id="s1">
+ <div class="kicker" id="k1"></div>
+ <div class="team"><img id="tl"><h1 id="nm"></h1></div>
+ <div class="hk"><div class="n" id="hn"></div><div class="l" id="hl"></div></div>
+ <div class="tag" id="tg"></div>
+ <p class="note" id="no"></p>
+</div>
+
+<div class="sc" id="s2">
+ <div class="kicker" id="k2"></div>
+ <h2 id="h2"></h2>
+ <div id="rows" style="margin-top:10px"></div>
+ <div class="sub" id="sb2" style="margin-top:20px;font-size:28px"></div>
+</div>
+
+<div class="sc" id="s3">
+ <div class="kicker" id="k3"></div>
+ <h2 id="h3"></h2>
+ <svg id="sv" width="850" height="610" style="margin-top:18px;overflow:visible"></svg>
+ <div class="cap b" id="c3a"></div><div class="cap" id="c3b" style="margin-top:4px"></div>
+</div>
+
+<div class="sc" id="s4">
+ <div class="kicker" id="k4"></div>
+ <div style="display:flex;justify-content:space-between;align-items:flex-end">
+  <h2 id="h4" style="font-size:66px"></h2>
+  <div class="cnt"><div><span id="cs">0</span><small>Skott</small></div><div style="color:#e0423a"><span id="cg">0</span><small style="color:#e0423a">Mål</small></div></div>
+ </div>
+ <div class="rk" id="rk"></div>
+ <div class="ins" id="ins"></div>
+ <div class="sub" id="sb4" style="margin-top:6px"></div>
+</div>
+
+<div class="sc" id="s5">
+ <div class="kicker">MATCH FÖR MATCH</div>
+ <h2 id="h5"></h2>
+ <div class="sub" id="sb5"></div>
+ <div class="chart" id="ch"></div>
+</div>
+
+<div class="sc" id="s6">
+ <div class="kicker" id="k6"></div>
+ <div class="nx"><b></b><span id="nx"></span></div><br>
+ <div class="url">expectedhockey<span>.se</span></div>
+ <div class="urlsub" id="us"></div>
+</div>
+<div class="wipe" id="wp"></div><div id="fl"></div>
+<div class="mark" id="m">EXPECTEDHOCKEY.SE</div>
+<script>
+const C=window.CFG,$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const H_=(id,v)=>$(id).innerHTML=v;
+$("bg").src=C.logo;$("tl").src=C.logo;H_("k1",C.league);H_("nm",C.team.replace(" ","<br>"));H_("hn",C.hook.big);H_("hl",C.hook.label.replace(" ","<br>"));H_("tg",C.hook.tag);H_("no",C.hook.note);
+H_("k2",C.last.kicker);H_("h2",C.last.title);H_("sb2",C.last.sub);
+$("rows").innerHTML=C.last.rows.map((r,i)=>`<div class="row" id="rw${i}"><span class="d">${r[0]}</span><img src="${r[1]}"><span class="o">${r[2]}</span><span class="r">${r[3]}</span><div class="sp"><div class="tr"><div class="fi" id="rf${i}" style="width:0"></div></div><b id="rp${i}">0 %</b></div></div>`).join("");
+H_("k3",C.scatter.kicker);H_("h3",C.scatter.title);H_("c3a",C.scatter.cap1);H_("c3b",C.scatter.cap2);
+H_("k4",C.map.kicker);H_("h4",C.map.title);H_("ins",C.map.insight);H_("sb4",C.map.sub);
+H_("h5",C.seriesTitle);H_("sb5",C.seriesSub);
+H_("k6",C.team.toUpperCase());H_("nx",C.end.next);H_("us",C.end.sub);
+function el(tag,a,p,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;p.appendChild(e);return e}
+// ---- lagens xG-graf som på sajten: y = chanser framåt per match, x = chanser emot (höger = mindre)
+const S=C.scatter,W=850,H=610,pad=56,sv=$("sv"),TM=S.teams;
+const fs=TM.map(t=>t[2]),as=TM.map(t=>t[3]),y0=1.2,y1=3.1,xl=2.5,xr=1.9;
+const med=a=>{const b=[...a].sort((p,q)=>p-q);return (b[6]+b[7])/2};
+const X=ga=>pad+(xl-Math.min(ga,xl-.03))/(xl-xr)*(W-pad-10),Y=gf=>H-pad-(gf-y0)/(y1-y0)*(H-pad-10);
+el('rect',{x:pad,y:0,width:W-pad,height:H-pad,rx:18,fill:'rgba(255,255,255,.03)',stroke:'#262c38','stroke-width':2},sv);
+const q=el('g',{},sv);
+el('line',{x1:X(med(as)),x2:X(med(as)),y1:0,y2:H-pad,stroke:'#556070','stroke-width':2,'stroke-dasharray':'10 8'},q);
+el('line',{x1:pad,x2:W,y1:Y(med(fs)),y2:Y(med(fs)),stroke:'#556070','stroke-width':2,'stroke-dasharray':'10 8'},q);
+const GR='#4ade80',RD='#f0554d';
+[[pad+16,0,'start','+',GR,'−',RD],[W-16,0,'end','+',GR,'+',GR],[pad+16,1,'start','−',RD,'−',RD],[W-16,1,'end','−',RD,'+',GR]].forEach(c=>{
+ const yb=c[1]?H-pad-52:36;
+ el('text',{x:c[0],y:yb,'text-anchor':c[2],fill:c[4],'font-size':27,'font-weight':700,'letter-spacing':'1'},q,c[3]+' OFFENSIV');
+ el('text',{x:c[0],y:yb+32,'text-anchor':c[2],fill:c[6],'font-size':27,'font-weight':700,'letter-spacing':'1'},q,c[5]+' DEFENSIV')});
+el('text',{x:(pad+W)/2,y:H-12,'text-anchor':'middle',fill:'#8a93a3','font-size':28},sv,'SLÄPPER TILL MINDRE BAKÅT →');
+el('text',{x:0,y:0,'text-anchor':'end',fill:'#8a93a3','font-size':28,transform:`translate(${pad-16},4) rotate(-90)`},sv,'SKAPAR MER FRAMÅT →');
+const lg=TM.filter(t=>t[0]!=S.me).map(t=>{const g=el('g',{opacity:0},sv);el('image',{href:t[1],x:X(t[3])-32,y:Y(t[2])-32,width:64,height:64,style:'filter:grayscale(1) brightness(1.2)',opacity:.8},g);return g});
+const meT=TM.find(t=>t[0]==S.me),mx_=X(meT[3]),my_=Y(meT[2]);
+const ring=el('circle',{cx:mx_,cy:my_,r:0,fill:'none',stroke:'#fff','stroke-width':3},sv);
+const meg=el('g',{},sv);el('circle',{cx:mx_,cy:my_,r:58,fill:'#0b0d12',stroke:'#e0423a','stroke-width':5},meg);el('image',{href:meT[1],x:mx_-44,y:my_-44,width:88,height:88},meg);
+// ---- skottkarta
+const RW=820,s_=RW/310,RH=235*s_,MX=y=>RW/2+y*s_,MY=x=>(x+40)*s_;
+const ALL=C.shots.split(";").map(t=>{const a=t.split(",");return {x:+a[0],y:+a[1],g:+a[2]}});
+const PTS=ALL.filter(p=>p.x<=192&&p.x>=-38),SH=PTS.filter(p=>!p.g),GO=PTS.filter(p=>p.g),NS_=ALL.length,NG=ALL.filter(p=>p.g).length;
+{const ln=(x,c,w,o)=>`<line x1="0" x2="${RW}" y1="${MY(x)}" y2="${MY(x)}" stroke="${c}" stroke-width="${w*s_}" opacity="${o}"/>`;
+ const out=`M0 ${MY(195)} L0 ${MY(45)} Q0 ${MY(-40)} ${MX(-65)} ${MY(-40)} L${MX(65)} ${MY(-40)} Q${RW} ${MY(-40)} ${RW} ${MY(45)} L${RW} ${MY(195)}`;
+ let g=`<defs><clipPath id="rc"><path d="${out} Z"/></clipPath><radialGradient id="ice" cx="50%" cy="18%" r="85%"><stop offset="0" stop-color="#1d2636"/><stop offset="1" stop-color="#0e1219"/></radialGradient>
+ <filter id="hb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${9*s_}"/></filter><filter id="gl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${2.2*s_}"/></filter></defs>`;
+ g+=`<g clip-path="url(#rc)"><rect width="${RW}" height="${RH}" fill="url(#ice)"/>`+ln(0,"#e0423a",1.2,.8)+ln(189,"#3d6fd1",3.2,.8);
+ g+=`<path d="M${MX(-18)} ${MY(0)} A${18*s_} ${18*s_} 0 0 0 ${MX(18)} ${MY(0)} Z" fill="#24406b" fill-opacity=".55" stroke="#e0423a" stroke-width="${0.6*s_}"/>`;
+ g+=`<rect x="${MX(-9)}" y="${MY(-11)}" width="${18*s_}" height="${11*s_}" fill="none" stroke="#e0423a" stroke-width="${1*s_}"/>`;
+ [-70,70].forEach(y=>{g+=`<circle cx="${MX(y)}" cy="${MY(60)}" r="${45*s_}" fill="none" stroke="#e0423a" stroke-width="${0.7*s_}" opacity=".5"/>`});
+ g+=`<g filter="url(#hb)" id="heat" opacity="0">`+PTS.map(p=>`<circle cx="${MX(p.y)}" cy="${MY(p.x)}" r="${8*s_}" fill="#4f9dff" fill-opacity=".07"/>`).join("")+`</g>`;
+ SH.forEach((p,i)=>{g+=`<circle id="sd${i}" cx="${MX(p.y)}" cy="${MY(p.x)}" r="0" fill="#aeb8c9" fill-opacity=".6"/>`});
+ GO.forEach((p,i)=>{g+=`<circle id="gg${i}" cx="${MX(p.y)}" cy="${MY(p.x)}" r="${5*s_}" fill="#ff5148" filter="url(#gl)" opacity="0"/><circle id="gd${i}" cx="${MX(p.y)}" cy="${MY(p.x)}" r="0" fill="#e0423a" stroke="#fff" stroke-width="${0.7*s_}"/>`});
+ g+=`</g><path d="${out}" fill="none" stroke="#3a4252" stroke-width="${1.4*s_}"/>`;
+ $("rk").innerHTML=`<svg width="${RW}" height="${RH}" viewBox="0 0 ${RW} ${RH}">${g}</svg>`;}
+// ---- staplar målskillnad
+const G=C.series,CW=830,zero=300,mx=Math.max(...G.map(Math.abs))*1.05;
+$("ch").innerHTML=`<div class="zero" style="top:${zero}px"></div>`+G.map((g,i)=>`<div class="bar" id="b${i}" style="left:${i*(CW/G.length)+4}px;width:${Math.max(10,CW/G.length-8)}px;background:${g>0?'#4f9dff':'#e0423a'};opacity:${C.seriesHi.includes(i)||g>0?1:.45}"></div>`).join("")+`<div class="ccap" id="cc" style="top:${zero+250}px">${C.seriesCap}</div>`;
+// ---- bakgrund
+const bc=$("bgc").getContext('2d');
+function bgd(t){const g=bc.createRadialGradient(300,380,50,540,700,1400);g.addColorStop(0,'#1c2230');g.addColorStop(1,'#0b0d12');bc.fillStyle=g;bc.fillRect(0,0,1080,1920);
+ bc.strokeStyle='rgba(255,255,255,.035)';bc.lineWidth=2;for(let i=-20;i<40;i++){const o=(i*90+t*60)%3600-600;bc.beginPath();bc.moveTo(o,0);bc.lineTo(o-700,1920);bc.stroke()}}
+const T=[0,3.8,9.8,15.6,21.6,25.8];
+const SC=["s1","s2","s3","s4","s5","s6"].map((id,i)=>[id,i?T[i]:-1,T[i+1]||99]);
+const scene=(id,a,b,t)=>{const fi=a<0?1:ease((t-a)/0.22),fo=ease((t-(b-0.15))/0.15),e=$(id);e.style.opacity=Math.min(fi,1-fo);e.style.transform=`translateY(${(1-fi)*80}px) scale(${1+(1-fi)*.04})`};
+const shake=(t,t0,a=14)=>{const k=Math.max(0,1-(t-t0)/0.35);return t>=t0&&k>0?`translate(${Math.sin(t*90)*a*k}px,${Math.cos(t*70)*a*.7*k}px)`:""};
+const tS=T[3]+0.4,dS=1.6/SH.length,tG=tS+1.8,dG=2/GO.length,tH=tG+2.2;
+window.draw=t=>{
+ bgd(t);SC.forEach(s=>scene(s[0],s[1],s[2],t));
+ const near=T.slice(1).find(x=>t>=x-0.2&&t<x+0.2);$("wp").style.left=near===undefined?"-2000px":(-1800+(t-(near-0.2))/0.4*3300)+"px";
+ $("fl").style.opacity=t<0.15?0.45*(1-t/0.15):0;$("bg").style.opacity=t<T[1]?.14:.06;
+ // 1 krok
+ $("hn").style.transform=`scale(${1+.3*(1-back(t/.28))}) ${shake(t,.2)}`;
+ $("tg").style.opacity=cl((t-.9)/.2);$("tg").style.transform=`skewX(-8deg) scale(${1+.15*(1-back((t-.9)/.3))})`;$("tg").style.transformOrigin="0 50%";
+ $("no").style.opacity=cl((t-1.3)/.3);
+ // 2 senaste fyra
+ const t2=t-T[1];C.last.rows.forEach((r,i)=>{const a=t2-.4-i*.7,e=$("rw"+i);e.style.opacity=cl(a/.25);e.style.transform=`translateX(${(1-ease(a/.3))*-60}px)`;
+  const k=ease((a-.2)/.5);$("rf"+i).style.width=(r[4]*k)+"%";$("rp"+i).textContent=Math.round(r[4]*k)+" %"});
+ $("sb2").style.opacity=cl((t2-3.4)/.3);
+ // 3 graf
+ const t3=t-T[2];q.setAttribute('opacity',cl((t3-.1)/.3));
+ lg.forEach((g,i)=>g.setAttribute('opacity',cl((t3-.4-i*.09)/.25)));
+ const km=back((t3-2.0)/.35);meg.setAttribute('transform',`translate(${mx_} ${my_}) scale(${Math.max(0,km)}) translate(${-mx_} ${-my_})`);
+ const rr=((t3-2.0)%0.9)/0.9;ring.setAttribute('r',t3>2.0?58+rr*50:0);ring.setAttribute('opacity',t3>2.0?1-rr:0);
+ $("c3a").style.opacity=cl((t3-2.8)/.25);$("c3b").style.opacity=cl((t3-3.8)/.25);
+ // 4 skottkarta
+ let ns=0;SH.forEach((p,i)=>{const k=cl((t-tS-i*dS)/0.12);$("sd"+i).setAttribute("r",k*1.9*s_);if(t>=tS+i*dS)ns++});
+ let ng=0;GO.forEach((p,i)=>{const t0=tG+i*dG,k=back((t-t0)/0.22);$("gd"+i).setAttribute("r",Math.max(0,k)*3.4*s_);$("gg"+i).setAttribute("opacity",t>=t0?0.8:0);if(t>=t0)ng++});
+ $("cs").textContent=t>=tH?NS_:Math.min(NS_,Math.round((ns+ng)*NS_/PTS.length));$("cg").textContent=t>=tH?NG:Math.min(NG,ng);
+ $("heat").setAttribute("opacity",cl((t-tS)/1.5));$("ins").style.opacity=cl((t-tH)/0.25);$("sb4").style.opacity=cl((t-tH-.5)/0.25);
+ // 5 match för match
+ const t5=t-T[4];G.forEach((g,i)=>{const p=back((t5-.3-i*.05)/.3),h=Math.abs(g)/mx*240*Math.max(0,p),e=$("b"+i);e.style.height=h+"px";e.style.top=(g>0?zero-h:zero+3)+"px"});
+ $("cc").style.opacity=cl((t5-2.1)/.25);$("cc").style.transform=`scale(${1+.25*(1-back((t5-2.1)/.3))})`;
+ // 6 slut
+ $("m").style.opacity=t<T[5]?1:1-ease((t-T[5])/.3);
+};
+draw(0);
+</script></body></html>
