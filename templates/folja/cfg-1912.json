@@ -1,0 +1,31 @@
+{
+ "kicker": "SHL · LÖRDAG 19/12",
+ "foot": "Siffror t.o.m. 5/12",
+ "endText": "Alla matcher inför kvällen på",
+ "players": [
+  {
+   "name": "Marek Langhamer",
+   "team": "Malmö Redhawks",
+   "logo": "Malmo_Redhawks.png",
+   "value": "+11,7",
+   "label": "räddade mål över förväntat vid 5 mot 5",
+   "note": "Tvåa i SHL. Ikväll mot Skellefteå."
+  },
+  {
+   "name": "Dylan McLaughlin",
+   "team": "Timrå IK",
+   "logo": "Timra_IK.png",
+   "value": "20",
+   "label": "poäng – flest i Timrå",
+   "note": "71 skott på mål, tredje flest i SHL. Ikväll mot Björklöven."
+  },
+  {
+   "name": "Jakub Vrana",
+   "team": "Linköping HC",
+   "logo": "Linkoping_HC.png",
+   "value": "15",
+   "label": "poäng – flest i Linköping",
+   "note": "Ikväll mot Örebro."
+  }
+ ]
+}

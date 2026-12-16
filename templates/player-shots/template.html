@@ -76,7 +76,7 @@ body.img .rk{margin-top:30px}
  <div class="kicker" id="k2"></div>
  <div style="display:flex;justify-content:space-between;align-items:flex-end">
   <h2 id="h2s" style="font-size:80px;margin-top:22px"></h2>
-  <div class="cnt"><div><span id="cs">0</span><small>Skott</small></div><div style="color:#e0423a"><span id="cg">0</span><small style="color:#e0423a">Mål</small></div></div>
+  <div class="cnt"><div><span id="cs">0</span><small id="csl">Skott</small></div><div style="color:#e0423a"><span id="cg">0</span><small id="cgl" style="color:#e0423a">Mål</small></div></div>
  </div>
  <div class="rk" id="rk"></div>
  <div class="ins" id="ins"></div>
@@ -113,7 +113,7 @@ const set=(id,v,html)=>{const e=document.getElementById(id);if(html)e.innerHTML=
 const $=id=>document.getElementById(id);
 $("bg").src=C.logo;$("tl").src=C.logo;
 set("k1",C.league);set("tn",C.team);set("w1",C.first);set("w2",C.last);set("l1",C.hook.label,1);set("no1",C.hook.note);
-set("k2",C.map.kicker);set("h2s",C.map.title,1);set("ins",C.map.insight,1);
+set("k2",C.map.kicker);if(C.map.labels){set("csl",C.map.labels[0]);set("cgl",C.map.labels[1]);}set("h2s",C.map.title,1);set("ins",C.map.insight,1);
 set("h3",C.seriesTitle,1);set("sb3",C.seriesSub);
 set("k5",C.top5Kicker);set("h5",C.top5Title,1);set("sb5",C.top5Sub);set("k6",C.name.toUpperCase()+" · "+C.team.toUpperCase());
 C.end.forEach((e,i)=>set("e"+(i+1),e[0]));
@@ -143,8 +143,8 @@ if(IMG){
  document.body.className="img";["s1","s3","s5","s6","wp","sw"].forEach(i=>$(i).style.display="none");$("bg").style.display="none";$("rink").style.display="none";
  $("cs").textContent=NS;$("cg").textContent=NG;
 }else{
-const W=830,zero=280,mx=Math.max(...G.map(Math.abs))*1.1;
-$("c2").innerHTML=`<div class="zero" style="top:${zero}px"></div>`+G.map((g,i)=>`<div class="bar" id="b${i}" style="left:${i*(W/G.length)+6}px;width:${Math.max(10,W/G.length-12)}px;background:${C.seriesHi&&C.seriesHi.includes(i)?'#e0423a':'#4f9dff'}"></div>`).join("")+`<div class="cap" id="cap2"></div>`;
+const SG=!!C.seriesSigned,W=830,zero=SG?260:280,mx=Math.max(...G.map(Math.abs))*(SG?1.05:1.1);
+$("c2").innerHTML=`<div class="zero" style="top:${zero}px"></div>`+G.map((g,i)=>`<div class="bar" id="b${i}" style="left:${i*(W/G.length)+6}px;width:${Math.max(10,W/G.length-12)}px;background:${SG?(g>=0?'#e0423a':'#6b7487'):(C.seriesHi&&C.seriesHi.includes(i)?'#e0423a':'#4f9dff')}"></div>`).join("")+`<div class="cap" id="cap2"></div>`;
 $("r4").innerHTML=TOP.map((t,i)=>`<div class="r${i===(C.hi||0)?" hi":""}"><img src="${t[1]}"><div><b>${t[0]}</b><div class="track"><div class="fill" id="f${i}" style="width:0"></div><span class="v" id="tv${i}"></span></div></div></div>`).join("");
 // snabbare klipp: 17 s, fem scener
 const T2=3.0,T3=8.4,T4=11.2,T5=14.0;
@@ -179,8 +179,8 @@ window.draw=t=>{
  const ins=$("ins");ins.style.opacity=cl((t-tH-0.1)/0.25);ins.style.transform=`translateY(${(1-ease((t-tH-0.1)/0.3))*30}px)`;
  $("rk").style.transform=`scale(${1+0.015*Math.sin(t*2)})`;
  // 3 MATCH FÖR MATCH
- G.forEach((g,i)=>{const p=back((t-T3-0.25-i*0.045)/0.3),h=Math.abs(g)/mx*zero*Math.max(0,p),e=$("b"+i);e.style.height=h+"px";e.style.top=(zero-h)+"px"});
- const c=$("cap2");c.style.opacity=cl((t-T3-1.4)/0.25);c.textContent=C.seriesCap;c.style.top=(zero+24)+"px";c.style.right="0px";c.style.color="#e0423a";c.style.transform=`scale(${1+0.25*(1-back((t-T3-1.4)/0.3))})`;c.style.transformOrigin="100% 50%";
+ G.forEach((g,i)=>{const p=back((t-T3-0.25-i*0.045)/0.3),h=Math.abs(g)/mx*(SG?250:zero)*Math.max(0,p),e=$("b"+i);e.style.height=h+"px";e.style.top=(SG&&g<0?zero:zero-h)+"px"});
+ const c=$("cap2");c.style.opacity=cl((t-T3-1.4)/0.25);c.textContent=C.seriesCap;c.style.top=(SG?zero+270:zero+24)+"px";c.style.right="0px";c.style.color="#e0423a";c.style.transform=`scale(${1+0.25*(1-back((t-T3-1.4)/0.3))})`;c.style.transformOrigin="100% 50%";
  // 4 TOPP 5
  TOP.forEach((x,i)=>{const p=back((t-T4-0.25-i*0.1)/0.5),wv=640*x[2]/TOP[0][2]*Math.max(0,p);$("f"+i).style.width=wv+"px";const v=$("tv"+i);v.textContent=tf(x[2]*cl(p));v.style.left=(wv+16)+"px";});
  // 5 SLUT

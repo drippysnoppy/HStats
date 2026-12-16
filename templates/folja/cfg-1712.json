@@ -1,0 +1,31 @@
+{
+ "kicker": "SHL · TORSDAG 17/12",
+ "foot": "Siffror t.o.m. 5/12",
+ "endText": "Alla matcher inför kvällen på",
+ "players": [
+  {
+   "name": "Oscar Lindberg",
+   "team": "Skellefteå AIK",
+   "logo": "Skelleftea_AIK.png",
+   "value": "27",
+   "label": "poäng – flest i SHL",
+   "note": "Ikväll mot Växjö."
+  },
+  {
+   "name": "Filip Larsson",
+   "team": "Örebro Hockey",
+   "logo": "Orebro_Hockey.png",
+   "value": "+12,2",
+   "label": "räddade mål över förväntat vid 5 mot 5",
+   "note": "Flest i SHL. Ikväll mot Färjestad."
+  },
+  {
+   "name": "Kieffer Bellows",
+   "team": "Brynäs IF",
+   "logo": "Brynas_IF.png",
+   "value": "82",
+   "label": "skott på mål – flest i SHL",
+   "note": "Ikväll mot HV71."
+  }
+ ]
+}

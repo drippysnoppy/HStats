@@ -172,3 +172,31 @@ P["dzhaniyev"]=dict(league="HOCKEYALLSVENSKAN",team="IK Oskarshamn",logo="IK_Osk
         ["Matt Brown","IK_Oskarshamn.png","4 matcher",2]],
   site=dict(title="Varje spelare,<br><em>varje skott</em>",sub="Skott, mål och xG för alla spelare i HockeyAllsvenskan och SHL."),
   endKicker="HOCKEYALLSVENSKAN · SHL")
+
+# 17–19 december (SHL t.o.m. 5/12, HA t.o.m. 12/12)
+P["kaski"]=dict(league="SHL",team="Malmö Redhawks",logo="Malmo_Redhawks.png",first="Oliwer",last="Kaski",
+  hook=dict(value="9",label="mål – flest av alla backar i SHL",note="Ingen annan back i ligan har gjort fler än 5 den här säsongen. Siffror t.o.m. 5/12."),
+  stats=[["22","Matcher"],["9","Mål"],["8","Assist"],["17","Poäng"]],
+  top5Kicker="SHL · BACKAR · MÅL",top5Title="Flest mål<br><em>av backarna</em>",top5Sub="Mål den här säsongen, t.o.m. 5/12",hi=0,
+  top5=[["Oliwer Kaski","Malmo_Redhawks.png","Malmö Redhawks · 22 matcher",9],["Marcus Hardegård","Timra_IK.png","Timrå IK · 22 matcher",5],
+        ["Axel Rindell","Brynas_IF.png","Brynäs IF · 22 matcher",5],["Joel Persson","Vaxjo_Lakers.png","Växjö Lakers · 21 matcher",5],
+        ["Robin Salo","Orebro_Hockey.png","Örebro Hockey · 19 matcher",5]],
+  site=dict(title="Varje back,<br><em>varje siffra</em>",sub="Poäng, skott och xG för alla spelare i SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")
+P["lindbom"]=dict(league="HOCKEYALLSVENSKAN",team="BIK Karlskoga",logo="BIK_Karlskoga.png",first="Olof",last="Lindbom",
+  hook=dict(value="+9,6",label="räddade mål över förväntat vid 5 mot 5",note="Bara Love Härenstam i Södertälje har fler i HockeyAllsvenskan. Siffror t.o.m. 12/12."),
+  stats=[["19","Matcher"],["476","Skott emot"],["439","Räddningar"],["37","Insläppta"]],
+  top5Kicker="HOCKEYALLSVENSKAN · MÅLVAKTER",top5Title="Tvåa<br><em>i hela ligan</em>",top5Sub="Räddade mål över förväntat vid 5 mot 5, t.o.m. 12/12",hi=1,
+  top5=[["Love Härenstam","Sodertalje_SK.png","Södertälje SK · 21 matcher",13.46,"+13,5"],["Olof Lindbom","BIK_Karlskoga.png","BIK Karlskoga · 19 matcher",9.55,"+9,6"],
+        ["Brett Brochu","Kalmar_HC.png","Kalmar HC · 26 matcher",7.45,"+7,5"],["Adam Werner","MoDo_Hockey.png","MoDo Hockey · 15 matcher",5.39,"+5,4"],
+        ["Pontus Eltonius","Nybro_Vikings.png","Nybro Vikings · 19 matcher",4.06,"+4,1"]],
+  site=dict(title="Varje målvakt,<br><em>match för match</em>",sub="Räddade mål över förväntat vid 5 mot 5 för SHL och HockeyAllsvenskan."),
+  endKicker="HOCKEYALLSVENSKAN · SHL")
+P["nadeau"]=dict(league="SHL",team="Växjö Lakers",logo="Vaxjo_Lakers.png",first="Olivier",last="Nadeau",
+  hook=dict(value="14",label="mål – flest i SHL",note="7 av dem kom på 7 matcher mellan 14/11 och 5/12. Siffror t.o.m. 5/12."),
+  stats=[["22","Matcher"],["14","Mål"],["4","Assist"],["18","Poäng"]],
+  top5Kicker="SHL · MÅL",top5Title="Ingen har gjort<br><em>fler mål</em>",top5Sub="Mål den här säsongen, t.o.m. 5/12",hi=0,
+  top5=[["Olivier Nadeau","Vaxjo_Lakers.png","Växjö Lakers · 22 matcher",14],["Kieffer Bellows","Brynas_IF.png","Brynäs IF · 22 matcher",12],
+        ["Lubos Horky","Rogle_BK.png","Rögle BK · 22 matcher",12],["Viktor Lodin","Farjestad_BK.png","Färjestad BK · 22 matcher",12]],
+  site=dict(title="Alla målskyttar,<br><em>båda ligorna</em>",sub="Mål, skott och xG för varje spelare i SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")
