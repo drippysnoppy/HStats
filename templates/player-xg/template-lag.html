@@ -128,7 +128,7 @@ const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=c
 const H_=(id,v)=>$(id).innerHTML=v;
 C.scatter=C.scatter||{kicker:'',title:'',cap1:'',cap2:'',me:C.gA.pts.find(p=>p[0]==C.gA.me)[0],teams:C.gA.pts};C.gC=C.gC||C.gA;C.list=C.list||{kicker:'',title:'',sub:'',rows:[]};
 if(C.shotsEnc){const e=C.shotsEnc,a=[];for(let i=0;i+4<=e.length;i+=4)a.push((+e.substr(i,2)*4+(i*7)%4)+','+(+e.substr(i+2,2)*5-150+(i*13)%5)+',0');C.shots=a.concat(C.goals.split(';').map(g=>g+',1')).join(';')}
-$("bg").src=C.logo;$("tl").src=C.logo;H_("k1",C.league);H_("nm",C.team.replace(" ","<br>"));H_("hn",C.hook.big);H_("hl",C.hook.label.includes("<br>")?C.hook.label:C.hook.label.replace(" ","<br>"));H_("tg",C.hook.tag);H_("no",C.hook.note);
+$("bg").src=C.logo;$("tl").src=C.logo;H_("k1",C.league);H_("nm",C.team.replace(" ","<br>"));H_("hn",C.hook.big);$("hn").style.whiteSpace="nowrap";if(C.hook.big.length>2)$("hn").style.fontSize=(C.hook.big.length>3?190:240)+"px";H_("hl",C.hook.label.includes("<br>")?C.hook.label:C.hook.label.replace(" ","<br>"));H_("tg",C.hook.tag);H_("no",C.hook.note);
 H_("k2",C.last.kicker);H_("h2",C.last.title);H_("sb2",C.last.sub);
 $("rows").innerHTML=C.last.rows.map((r,i)=>`<div class="row" id="rw${i}"><span class="d">${r[0]}</span><img src="${r[1]}"><span class="o">${r[2]}</span><span class="r" style="${r[5]?'color:#4f9dff':''}">${r[3]}</span>${r[4]==null?'':`<div class="sp"><div class="tr"><div class="fi" id="rf${i}" style="width:0"></div></div><b id="rp${i}">0 %</b></div>`}</div>`).join("");
 H_("kL",C.list.kicker);H_("hL",C.list.title);H_("sbL",C.list.sub);
