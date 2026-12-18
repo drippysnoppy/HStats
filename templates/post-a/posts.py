@@ -200,3 +200,22 @@ P["nadeau"]=dict(league="SHL",team="Växjö Lakers",logo="Vaxjo_Lakers.png",firs
         ["Lubos Horky","Rogle_BK.png","Rögle BK · 22 matcher",12],["Viktor Lodin","Farjestad_BK.png","Färjestad BK · 22 matcher",12]],
   site=dict(title="Alla målskyttar,<br><em>båda ligorna</em>",sub="Mål, skott och xG för varje spelare i SHL och HockeyAllsvenskan."),
   endKicker="SHL · HOCKEYALLSVENSKAN")
+
+# 20–21 december (HA t.o.m. 16/12, SHL t.o.m. 17/12)
+P["kelleher20"]=dict(league="HOCKEYALLSVENSKAN",team="Leksands IF",logo="Leksands_IF.png",first="Tyler",last="Kelleher",
+  hook=dict(value="46",label="poäng – flest i HockeyAllsvenskan",note="Poäng i 25 av sina 27 matcher den här säsongen. Fem poäng före Joel Svensson i IKO. Siffror t.o.m. 16/12."),
+  stats=[["27","Matcher"],["23","Mål"],["23","Assist"],["46","Poäng"]],
+  top5Kicker="HOCKEYALLSVENSKAN · POÄNG",top5Title="Ingen har gjort<br><em>fler poäng</em>",top5Sub="Poäng den här säsongen, t.o.m. 16/12",hi=0,
+  top5=[["Tyler Kelleher","Leksands_IF.png","Leksands IF · 27 matcher",46],["Joel Svensson","IK_Oskarshamn.png","IK Oskarshamn · 30 matcher",41],
+        ["Calle Karlsson","IK_Oskarshamn.png","IK Oskarshamn · 30 matcher",37],["Scott Pooley","AIK.png","AIK · 29 matcher",36],
+        ["Åke Stakkestad","Leksands_IF.png","Leksands IF · 25 matcher",29]],
+  site=dict(title="Hela poängligan,<br><em>båda ligorna</em>",sub="Mål, assist, skott och xG för varje spelare i HockeyAllsvenskan och SHL."),
+  endKicker="HOCKEYALLSVENSKAN · SHL")
+P["lodin21"]=dict(league="SHL",team="Färjestad BK",logo="Farjestad_BK.png",first="Viktor",last="Lodin",
+  hook=dict(value="12",label="mål vid 5 mot 5 – flest i SHL",note="Tre fler än någon annan i ligan. Totalt 13 mål och 28 poäng på 23 matcher. Siffror t.o.m. 17/12."),
+  stats=[["23","Matcher"],["13","Mål"],["15","Assist"],["28","Poäng"]],
+  top5Kicker="SHL · MÅL VID 5 MOT 5",top5Title="Ingen har fler<br><em>mål vid 5 mot 5</em>",top5Sub="Mål vid 5 mot 5 den här säsongen, t.o.m. 17/12",hi=0,
+  top5=[["Viktor Lodin","Farjestad_BK.png","Färjestad BK · 23 matcher",12],["Olivier Nadeau","Vaxjo_Lakers.png","Växjö Lakers · 23 matcher",9],
+        ["Lubos Horky","Rogle_BK.png","Rögle BK · 23 matcher",9],["Mikkel Aagaard","Skelleftea_AIK.png","Skellefteå AIK · 23 matcher",9]],
+  site=dict(title="Varje spelare,<br><em>varje skott</em>",sub="Skott, mål och xG för alla spelare i SHL och HockeyAllsvenskan."),
+  endKicker="SHL · HOCKEYALLSVENSKAN")
