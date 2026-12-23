@@ -1,0 +1,31 @@
+{
+ "kicker": "SHL · LÖRDAG 26/12",
+ "foot": "Siffror t.o.m. 19/12",
+ "endText": "Alla matcher inför kvällen på",
+ "players": [
+  {
+   "name": "Olivier Nadeau",
+   "team": "Växjö Lakers",
+   "logo": "Vaxjo_Lakers.png",
+   "value": "14",
+   "label": "mål – flest i SHL",
+   "note": "Ikväll borta mot Örebro."
+  },
+  {
+   "name": "Filip Larsson",
+   "team": "Örebro Hockey",
+   "logo": "Orebro_Hockey.png",
+   "value": "+12,1",
+   "label": "räddade mål över förväntat vid 5 mot 5",
+   "note": "Flest i SHL. Ikväll hemma mot Växjö."
+  },
+  {
+   "name": "Viktor Lodin",
+   "team": "Färjestad BK",
+   "logo": "Farjestad_BK.png",
+   "value": "29",
+   "label": "poäng – delad etta i SHL",
+   "note": "Ikväll hemma mot Björklöven."
+  }
+ ]
+}

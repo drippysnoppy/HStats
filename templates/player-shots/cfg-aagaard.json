@@ -1,0 +1,102 @@
+{
+ "league": "SHL",
+ "team": "Skellefteå AIK",
+ "logo": "Skelleftea_AIK.png",
+ "name": "Mikkel Aagaard",
+ "first": "Mikkel",
+ "last": "Aagaard",
+ "int": true,
+ "hook": {
+  "value": 11,
+  "signed": false,
+  "label": "mål – flest<br>i Skellefteå",
+  "note": "9 av dem vid 5 mot 5. Bara Viktor Lodin har fler i SHL. Siffror t.o.m. 19/12."
+ },
+ "seriesTitle": "Mål<br>match för match",
+ "seriesSub": "Alla 24 matcher han spelat den här säsongen, t.o.m. 19/12",
+ "seriesCap": "2 mål mot Luleå 29/9",
+ "seriesHi": [
+  3
+ ],
+ "top5Kicker": "SKELLEFTEÅ AIK · MÅL",
+ "top5Title": "Flest mål<br>i Skellefteå",
+ "top5Sub": "Mål den här säsongen, t.o.m. 19/12",
+ "top5Fmt": "int",
+ "hi": 0,
+ "top5": [
+  [
+   "Mikkel Aagaard",
+   "Skelleftea_AIK.png",
+   11
+  ],
+  [
+   "Oscar Lindberg",
+   "Skelleftea_AIK.png",
+   9
+  ],
+  [
+   "Rickard Hugg",
+   "Skelleftea_AIK.png",
+   9
+  ],
+  [
+   "Andreas Johnson",
+   "Skelleftea_AIK.png",
+   8
+  ],
+  [
+   "Pär Lindholm",
+   "Skelleftea_AIK.png",
+   7
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   24,
+   false
+  ],
+  [
+   "Mål",
+   11,
+   false
+  ],
+  [
+   "Poäng",
+   20,
+   false
+  ]
+ ],
+ "map": {
+  "kicker": "SKOTTKARTA · SHL 2026/27",
+  "title": "Här gör han<br><em>målen</em>",
+  "insight": "<em>8 av 11 mål</em> inom 7 meter från mål"
+ },
+ "series": [
+  1,
+  0,
+  0,
+  2,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  1,
+  0,
+  1,
+  0
+ ],
+ "shots": "30,-39,1,5v5,1909,0;19,23,0,5v5,1909,0;104,41,0,5v5,2609,0;20,7,0,5v5,2609,0;117,-144,0,5v5,2909,0;18,36,1,5v5,2909,0;40,11,0,5v5,2909,0;82,15,0,pp,2909,0;33,-21,1,5v5,2909,0;30,5,0,5v5,2909,0;6,12,0,5v5,0110,0;4,-12,0,5v5,0110,0;36,-2,1,5v5,0110,0;26,-7,0,5v5,0310,0;21,-33,0,5v5,0310,0;18,-2,0,5v5,0310,0;85,-69,0,5v5,0810,0;34,-22,0,pp,0810,0;70,-2,0,pp,0810,0;28,3,0,5v5,0810,0;51,16,0,5v5,0810,0;23,-22,1,pp,1010,0;38,15,0,pp,1510,0;246,-100,0,pk,1510,0;17,3,0,5v5,2210,0;109,-76,1,5v5,2210,0;30,-49,0,5v5,2410,0;45,24,0,pp,2410,0;25,7,0,pp,2410,0;42,-25,0,5v5,2410,0;53,26,1,5v5,2410,0;226,84,0,5v5,2910,0;52,31,0,pp,2910,0;88,42,0,pp,2910,0;51,49,0,pp,3110,0;115,33,0,5v5,1411,0;26,6,0,pp,1411,0;155,-142,0,5v5,1411,0;85,9,0,pp,1411,0;40,-13,0,pp,1911,0;63,58,1,pp,1911,0;166,14,0,5v5,1911,0;131,43,0,5v5,2111,0;22,-27,0,5v5,2111,0;8,24,0,5v5,2111,0;64,52,0,5v5,2611,0;33,13,0,pp,2611,0;11,24,0,5v5,2611,0;38,-22,1,5v5,2611,0;101,-121,0,5v5,2611,0;34,14,0,5v5,2811,0;83,-139,0,5v5,2811,0;11,16,0,5v5,2811,0;74,-54,1,5v5,0312,0;41,-4,0,pp,0512,0;21,-24,1,5v5,1712,0;26,61,0,5v5,1912,0;-10,12,0,5v5,1912,0;15,-11,0,5v5,1912,0"
+}
