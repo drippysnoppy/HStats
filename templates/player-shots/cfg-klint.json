@@ -1,0 +1,109 @@
+{
+ "league": "HOCKEYALLSVENSKAN",
+ "team": "Östersunds IK",
+ "logo": "Ostersunds_IK.png",
+ "name": "Anton Klint",
+ "first": "Anton",
+ "last": "Klint",
+ "int": true,
+ "hook": {
+  "value": 14,
+  "signed": false,
+  "label": "mål – flest<br>i Östersund",
+  "note": "14 mål på 50 skott på mål. Siffror t.o.m. 19/12."
+ },
+ "seriesTitle": "Mål<br>match för match",
+ "seriesSub": "Alla 31 matcher han spelat den här säsongen, t.o.m. 19/12",
+ "seriesCap": "Hattrick mot Kalmar 30/9",
+ "seriesHi": [
+  5
+ ],
+ "top5Kicker": "ÖSTERSUNDS IK · MÅL",
+ "top5Title": "Flest mål<br>i Östersund",
+ "top5Sub": "Mål den här säsongen, t.o.m. 19/12",
+ "top5Fmt": "int",
+ "hi": 0,
+ "top5": [
+  [
+   "Anton Klint",
+   "Ostersunds_IK.png",
+   14
+  ],
+  [
+   "William Proos",
+   "Ostersunds_IK.png",
+   10
+  ],
+  [
+   "Maksims Semjonovs",
+   "Ostersunds_IK.png",
+   9
+  ],
+  [
+   "Albert Sjöberg",
+   "Ostersunds_IK.png",
+   7
+  ],
+  [
+   "Daniel Öhrn",
+   "Ostersunds_IK.png",
+   6
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   31,
+   false
+  ],
+  [
+   "Mål",
+   14,
+   false
+  ],
+  [
+   "Skott på mål",
+   50,
+   false
+  ]
+ ],
+ "map": {
+  "kicker": "SKOTTKARTA · HOCKEYALLSVENSKAN 2026/27",
+  "title": "Här gör han<br><em>målen</em>",
+  "insight": "<em>7 av 14 mål</em> inom 4 meter från mål"
+ },
+ "series": [
+  1,
+  0,
+  2,
+  0,
+  0,
+  3,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0
+ ],
+ "shots": "12,-16,1,pp,1809,0;159,-90,0,5v5,1809,0;35,3,0,pp,1809,0;127,58,0,5v5,2009,0;17,10,0,5v5,2009,0;178,94,1,5v5,2309,0;65,-81,1,5v5,2309,0;67,0,0,5v5,2709,0;23,-14,0,pp,2709,0;39,4,0,pp,2709,0;150,24,0,5v5,3009,0;24,4,1,pp,3009,0;26,-46,1,pp,3009,0;53,38,1,5v5,3009,0;68,-21,0,5v5,0210,0;42,-40,0,5v5,0210,0;44,-51,0,5v5,0710,0;18,30,0,pp,0710,0;39,9,0,pp,0710,0;8,-34,0,5v5,0910,0;50,-50,0,5v5,0910,0;35,66,0,5v5,0910,0;47,-69,0,5v5,0910,0;12,-31,1,5v5,1210,0;165,-68,0,5v5,1410,0;33,-3,0,5v5,1410,0;29,6,0,pp,2110,0;23,20,1,5v5,2810,0;100,70,0,5v5,1011,0;39,2,0,5v5,1011,0;18,12,1,pp,1011,0;79,-79,0,pk,1011,0;18,21,0,pp,1011,0;6,-34,0,pp,1611,0;36,-2,0,pp,1611,0;56,88,0,5v5,1611,0;63,-39,0,5v5,1811,0;44,-24,1,5v5,1811,0;14,-26,0,5v5,2011,0;62,-6,0,5v5,2511,0;20,-20,1,5v5,2711,0;5,-33,0,5v5,0212,0;107,-69,1,pp,0212,0;15,-46,0,5v5,0212,0;39,-6,0,5v5,0612,0;50,15,0,5v5,0812,0;30,-18,1,pp,0812,0;65,-8,0,5v5,0812,0;59,4,1,5v5,1112,0;9,16,0,pp,1612,0"
+}

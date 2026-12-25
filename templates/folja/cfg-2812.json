@@ -1,0 +1,10 @@
+{
+ "kicker": "SHL · MÅNDAG 28/12",
+ "foot": "Siffror t.o.m. 19/12",
+ "endText": "Alla matcher inför kvällen på",
+ "players": [
+  {"name": "Oscar Lindberg", "team": "Skellefteå AIK", "logo": "Skelleftea_AIK.png", "value": "29", "label": "poäng – delad etta i SHL", "note": "Ikväll borta mot Timrå."},
+  {"name": "Lubos Horky", "team": "Rögle BK", "logo": "Rogle_BK.png", "value": "13", "label": "mål – delad tvåa i SHL", "note": "Ikväll hemma mot Färjestad."},
+  {"name": "Kieffer Bellows", "team": "Brynäs IF", "logo": "Brynas_IF.png", "value": "85", "label": "skott på mål – flest i SHL", "note": "Ikväll borta mot Växjö."}
+ ]
+}
