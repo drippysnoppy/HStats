@@ -1,0 +1,105 @@
+{
+ "league": "SHL",
+ "team": "Örebro Hockey",
+ "logo": "Orebro_Hockey.png",
+ "name": "Max Veronneau",
+ "first": "Max",
+ "last": "Veronneau",
+ "int": true,
+ "hook": {
+  "value": 10,
+  "signed": false,
+  "label": "mål – flest<br>i Örebro",
+  "note": "8 av målen vid 5 mot 5. Siffror t.o.m. 26/12."
+ },
+ "seriesTitle": "Mål<br>match för match",
+ "seriesSub": "Alla 26 matcher han spelat den här säsongen, t.o.m. 26/12",
+ "seriesCap": "2 mål mot Brynäs 22/10 och Linköping 19/12",
+ "seriesHi": [
+  10,
+  24
+ ],
+ "top5Kicker": "ÖREBRO HOCKEY · MÅL",
+ "top5Title": "Flest mål<br>i Örebro",
+ "top5Sub": "Mål den här säsongen, t.o.m. 26/12",
+ "top5Fmt": "int",
+ "hi": 0,
+ "top5": [
+  [
+   "Max Veronneau",
+   "Orebro_Hockey.png",
+   10
+  ],
+  [
+   "Wojciech Stachowiak",
+   "Orebro_Hockey.png",
+   8
+  ],
+  [
+   "Patrik Karlkvist",
+   "Orebro_Hockey.png",
+   6
+  ],
+  [
+   "Robin Salo",
+   "Orebro_Hockey.png",
+   5
+  ],
+  [
+   "Milton Oscarson",
+   "Orebro_Hockey.png",
+   5
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   26,
+   false
+  ],
+  [
+   "Mål",
+   10,
+   false
+  ],
+  [
+   "Skott på mål",
+   53,
+   false
+  ]
+ ],
+ "map": {
+  "kicker": "SKOTTKARTA · SHL 2026/27",
+  "title": "Här gör han<br><em>målen</em>",
+  "insight": "<em>6 av 10 mål</em> inom 8 meter från mål"
+ },
+ "series": [
+  0,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  2,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  2,
+  0
+ ],
+ "shots": "44,20,0,pp,1909,0;25,5,0,5v5,2209,0;37,-31,0,5v5,2209,0;92,10,1,pp,2609,0;4,-17,0,5v5,2609,0;19,-11,0,5v5,0110,0;24,-41,0,5v5,0310,0;119,70,1,pp,0310,0;423,145,0,5v5,0310,0;93,-21,0,5v5,0310,0;48,78,0,5v5,0810,0;99,10,0,5v5,0810,0;57,74,0,5v5,0810,0;146,-109,0,5v5,0810,0;111,-92,0,5v5,0810,0;66,-49,0,5v5,1010,0;89,-53,0,5v5,1010,0;410,-59,0,5v5,1010,0;70,53,0,pp,1010,0;59,-10,0,5v5,1010,0;2,6,0,pk,1710,0;75,29,0,5v5,2210,0;5,20,0,5v5,2210,0;71,2,1,5v5,2210,0;24,54,1,5v5,2210,0;38,12,1,5v5,2410,0;103,52,0,5v5,2410,0;55,8,0,5v5,2410,0;168,-46,0,pp,2910,0;46,-52,0,5v5,3110,0;7,4,0,5v5,1211,0;57,-6,1,5v5,1211,0;98,117,0,5v5,1411,0;20,-32,0,5v5,1411,0;54,15,0,5v5,1411,0;43,36,0,pk,1911,0;48,-35,0,pk,2111,0;88,48,1,5v5,2411,0;30,-26,1,5v5,2611,0;31,-5,0,5v5,2611,0;133,81,0,5v5,2611,0;78,49,0,pp,2611,0;56,36,0,pp,2611,0;68,30,0,5v5,2611,0;16,-22,0,5v5,2811,0;57,76,0,5v5,0312,0;87,67,0,5v5,0512,0;117,-102,0,5v5,1712,0;65,58,0,pp,1712,0;119,-30,1,5v5,1912,0;111,43,0,5v5,1912,0;109,-79,0,pp,1912,0;26,-12,1,5v5,1912,0"
+}

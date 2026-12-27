@@ -1,0 +1,10 @@
+{
+ "kicker": "SHL · ONSDAG 30/12",
+ "foot": "Siffror t.o.m. 26/12",
+ "endText": "Alla matcher inför kvällen på",
+ "players": [
+  {"name": "Olivier Nadeau", "team": "Växjö Lakers", "logo": "Vaxjo_Lakers.png", "value": "14", "label": "mål – flest i SHL", "note": "Ikväll borta mot Malmö."},
+  {"name": "Viktor Lodin", "team": "Färjestad BK", "logo": "Farjestad_BK.png", "value": "29", "label": "poäng – delad etta i SHL", "note": "Ikväll hemma mot Linköping."},
+  {"name": "Joona Koppanen", "team": "Luleå Hockey", "logo": "Lulea_Hockey.png", "value": "12", "label": "mål på bara 41 skott på mål", "note": "Ikväll hemma mot Timrå."}
+ ]
+}
