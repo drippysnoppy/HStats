@@ -1,0 +1,106 @@
+{
+ "league": "SHL",
+ "team": "Rögle BK",
+ "logo": "Rogle_BK.png",
+ "name": "Fredrik Olofsson",
+ "first": "Fredrik",
+ "last": "Olofsson",
+ "int": true,
+ "hook": {
+  "value": 24,
+  "signed": false,
+  "label": "poäng – flest<br>i Rögle",
+  "note": "8 mål och 16 assist. Delad trea i SHL:s poängliga. Siffror t.o.m. 28/12."
+ },
+ "seriesTitle": "Mål<br>match för match",
+ "seriesSub": "Alla 27 matcher han spelat den här säsongen, t.o.m. 28/12",
+ "seriesCap": "2 mål mot Färjestad 28/12, mål i 2 raka matcher",
+ "seriesHi": [
+  25,
+  26
+ ],
+ "top5Kicker": "SHL · POÄNG",
+ "top5Title": "Delad trea<br>i poängligan",
+ "top5Sub": "Poäng den här säsongen, t.o.m. 28/12",
+ "top5Fmt": "int",
+ "hi": 2,
+ "top5": [
+  [
+   "Viktor Lodin",
+   "Farjestad_BK.png",
+   30
+  ],
+  [
+   "Oscar Lindberg",
+   "Skelleftea_AIK.png",
+   30
+  ],
+  [
+   "Fredrik Olofsson",
+   "Rogle_BK.png",
+   24
+  ],
+  [
+   "Rickard Hugg",
+   "Skelleftea_AIK.png",
+   24
+  ],
+  [
+   "Dylan McLaughlin",
+   "Timra_IK.png",
+   24
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   27,
+   false
+  ],
+  [
+   "Mål",
+   8,
+   false
+  ],
+  [
+   "Poäng",
+   24,
+   false
+  ]
+ ],
+ "map": {
+  "kicker": "SKOTTKARTA · SHL 2026/27",
+  "title": "Här gör han<br><em>målen</em>",
+  "insight": "<em>5 av 7 mål</em> inom 6 meter, 1 i tom bur"
+ },
+ "series": [
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  2
+ ],
+ "shots": "9,27,0,5v5,1909,0;110,-31,0,5v5,2209,0;161,-85,0,5v5,2209,0;134,19,0,5v5,2209,0;165,-144,0,5v5,2409,0;51,-3,1,5v5,2409,0;177,29,0,5v5,2609,0;14,0,0,5v5,2609,0;78,92,0,5v5,0110,0;78,-110,0,5v5,0310,0;8,-34,1,5v5,0810,0;166,-33,0,5v5,1010,0;26,-103,0,5v5,1510,0;41,-32,0,5v5,2210,0;107,86,0,5v5,2410,0;469,-30,0,5v5,2410,0;122,94,0,5v5,2710,0;156,-89,0,5v5,2710,0;139,-33,0,5v5,2910,0;29,-51,0,pp,2910,0;102,-33,0,5v5,2910,0;24,-18,0,5v5,2910,0;130,21,1,5v5,3110,0;133,-16,0,5v5,3110,0;135,54,0,pp,1211,0;133,83,0,5v5,1211,0;128,-78,0,pp,1411,0;106,38,0,pp,1411,0;16,-22,0,5v5,1411,0;162,33,0,5v5,1911,0;36,-2,1,pp,2111,0;0,11,0,5v5,2111,0;135,-40,0,pp,2111,0;281,16,1,5v5,2611,1;111,74,0,pp,2811,0;106,18,0,5v5,2811,0;80,-25,0,5v5,0312,0;160,-22,0,5v5,0312,0;18,-37,0,5v5,0512,0;85,5,0,pk,0512,0;12,-4,0,5v5,1712,0;21,-2,0,5v5,1912,0;147,132,0,5v5,1912,0;30,-2,1,5v5,2612,0;26,72,0,5v5,2812,0;15,20,0,pp,2812,0;100,48,1,pp,2812,0;132,18,0,5v5,2812,0;14,27,1,5v5,2812,0"
+}
