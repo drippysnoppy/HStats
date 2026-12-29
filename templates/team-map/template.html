@@ -1,0 +1,68 @@
+<!doctype html><meta charset=utf-8>
+<link rel=stylesheet href="node_modules/@fontsource/oswald/500.css"><link rel=stylesheet href="node_modules/@fontsource/oswald/600.css"><link rel=stylesheet href="node_modules/@fontsource/oswald/700.css">
+<style>
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:Oswald;color:#fff;font-weight:600;text-transform:uppercase;
+background:radial-gradient(90% 55% at 50% 38%,#14234a,#0b1328 60%,#050811)}
+body>*{position:absolute}.c{left:0;width:1080px;text-align:center}
+#title{top:158px;font-size:98px;font-weight:700;line-height:1.2;white-space:nowrap}#sub{top:272px;font-size:46px;color:#ffd21f;letter-spacing:6px}
+#bar{left:115px;top:361px;width:620px;height:14px;border-radius:7px;background:#2b3553}#fill{height:14px;border-radius:7px;background:#e3202b}
+#dot{position:absolute;top:-10px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#fff}
+#date{right:45px;top:334px;font-size:46px}
+svg{left:0;top:0;text-transform:none}.logo{width:94px;height:94px;margin:-47px 0 0 -47px;object-fit:contain;filter:drop-shadow(0 4px 8px #0009)}
+.nm{z-index:20;font-size:27px;font-weight:600;white-space:nowrap;text-shadow:0 0 6px #000,0 0 6px #000,0 2px 4px #000}
+#ct{top:1380px;font-size:42px;letter-spacing:4px}#chips{left:100px;top:1450px;width:925px;display:flex;gap:12px}
+.chip{flex:1;height:98px;border-radius:16px;background:#131d3c;display:flex;align-items:center;justify-content:center;gap:14px;font-size:44px}.chip img{width:66px;height:66px;object-fit:contain}
+#hn{top:1350px;font-size:100px;font-weight:700;line-height:1.2}#ht{top:1475px;font-size:56px}
+#site{top:1562px;font-size:62px;text-transform:none}
+</style>
+<div id=title class=c></div><div id=sub class=c></div><div id=bar><div id=fill></div><div id=dot></div></div><div id=date></div>
+<svg id=s width=1080 height=1920></svg><div id=L style="left:0;top:0"></div>
+<div id=ct class=c></div><div id=chips></div><div id=hn class=c></div><div id=ht class=c></div><div id=site class=c>ExpectedHockey.se</div>
+<script src=cfg.js></script><script>
+const C=CFG,$=i=>document.getElementById(i),X0=115,X1=1035,Y0=430,Y1=1268;
+$('title').innerHTML=C.title;$('title').style.fontSize=(C.titleSize||98)+'px';$('sub').innerHTML=C.sub;$('ct').innerHTML=C.chipTitle;
+const S=C.snaps,T=C.teams,n=S.length,cl=(x,a,b)=>Math.min(b,Math.max(a,x)),ez=x=>{x=cl(x,0,1);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const fmt=v=>v.toFixed(C.dec).replace('.',',');
+const im=T.map(t=>{const e=new Image;e.src=t.logo;e.className='logo';e.style.position='absolute';$('L').append(e);return e});
+const nm=T.map(t=>{const e=document.createElement('div');e.className='nm';e.style.position='absolute';e.textContent=t.name;$('L').append(e);return e});
+const rng=S.map(s=>{const f=k=>{const v=s.p.map(p=>p[k]),a=Math.min(...v),b=Math.max(...v),d=b-a;return[a-d*.12,b+d*.12]};return{x:f(0),y:f(1)}});
+// mjuka axlar
+const sm=rng.map((r,i)=>{const o={x:[0,0],y:[0,0]};let w=0;for(let j=Math.max(0,i-3);j<=Math.min(n-1,i+3);j++){w++;for(const k of'xy')for(const e of[0,1])o[k][e]+=rng[j][k][e]}
+ for(const k of'xy'){o[k]=[Math.min(o[k][0]/w,r[k][0]+ (r[k][1]-r[k][0])*.05),Math.max(o[k][1]/w,r[k][1]-(r[k][1]-r[k][0])*.05)]}return o});
+const A=1.2,B=20,H1=21,H2=23.4,E=25.8;
+let place=null;
+function draw(t){
+ const u=ez((t-A)/(B-A))*.35+cl((t-A)/(B-A),0,1)*.65,q=u*(n-1),i=Math.min(n-2,Math.floor(q)),k=ez(q-i),a=S[i],b=S[i+1];
+ const R={x:[0,1].map(e=>mix(sm[i].x[e],sm[i+1].x[e],k)),y:[0,1].map(e=>mix(sm[i].y[e],sm[i+1].y[e],k))};
+ const px=v=>X0+(v-R.x[0])/(R.x[1]-R.x[0])*(X1-X0),py=v=>{const f=(v-R.y[0])/(R.y[1]-R.y[0]);return C.yInv?Y0+f*(Y1-Y0):Y1-f*(Y1-Y0)};
+ const P=T.map((_,j)=>[px(mix(a.p[j][0],b.p[j][0],k)),py(mix(a.p[j][1],b.p[j][1],k))]);
+ const mx=px(mix(a.m[0],b.m[0],k)),my=py(mix(a.m[1],b.m[1],k)),cur=S[Math.min(n-1,Math.round(q))];
+ $('date').textContent=cur.d;$('fill').style.width=u*620+'px';$('dot').style.left=u*620+'px';
+ let h=`<defs><clipPath id=c><rect x=${X0} y=${Y0} width=${X1-X0} height=${Y1-Y0} /></clipPath></defs><rect x=${X0} y=${Y0} width=${X1-X0} height=${Y1-Y0} fill=#12203f />
+ <rect x=${mx} y=${Y0} width=${X1-mx} height=${my-Y0} fill=#1d3c78 opacity=.75 /><rect x=${X0} y=${my} width=${mx-X0} height=${Y1-my} fill=#4a1c33 opacity=.8 />`;
+ const st=C.step;const tx=(x,y,s,o='')=>`<text x=${x} y=${y} fill=#fff font-family=Oswald font-weight=600 font-size=30 ${o}>${s}</text>`;
+ for(let v=Math.ceil(R.x[0]/st[0])*st[0];v<R.x[1];v+=st[0]){const x=px(v);h+=`<path d="M${x} ${Y0}V${Y1}" stroke=#fff opacity=.07 />`+(x>X0+20&&x<X1-15?tx(x,1307,fmt(v),'text-anchor=middle'):'')}
+ for(let v=Math.ceil(R.y[0]/st[1])*st[1];v<R.y[1];v+=st[1]){const y=py(v);h+=`<path d="M${X0} ${y}H${X1}" stroke=#fff opacity=.07 />`+tx(X0-12,y+11,fmt(v),'text-anchor=end')}
+ h+=`<path d="M${mx} ${Y0}V${Y1}M${X0} ${my}H${X1}" stroke=#d8b52a stroke-width=2.5 stroke-dasharray="11 8" opacity=.75 />`;
+ const g='#38d39a',r='#ff6673',Q=(x,y,an,s1,s2)=>`<text x=${x} y=${y} text-anchor=${an} font-family=Oswald font-weight=600 font-size=34><tspan fill=${s1>0?g:r}>${s1>0?'+':'–'} ${C.q[0]}</tspan><tspan dx=18 fill=${s2>0?g:r}>${s2>0?'+':'–'} ${C.q[1]}</tspan></text>`;
+ h+=Q(X0+14,Y0+42,'start',0,1)+Q(X1-14,Y0+42,'end',1,1)+Q(X0+14,Y1-18,'start',0,0)+Q(X1-14,Y1-18,'end',1,0);
+ h+=tx(575,1352,C.xl,'text-anchor=middle letter-spacing=3 style="font-size:35px"')+`<text transform="translate(36 849) rotate(-90)" text-anchor=middle fill=#fff font-family=Oswald font-weight=600 font-size=32 letter-spacing=3>${C.yl}</text>`;
+ $('s').innerHTML=h;
+ const hl=t>=H1&&t<H2?C.best:t>=H2&&t<E?C.worst:-1,hs=hl<0?0:ez((t-(hl===C.best?H1:H2))/.35);
+ P.forEach((p,j)=>{const e=im[j],pop=t<A?ez((t-.03*j)/.35):1;e.style.left=p[0]+'px';e.style.top=p[1]+'px';e.style.zIndex=j===hl?9:1;
+  const s=j===hl?1+.5*hs:1;e.style.transform=`scale(${s*pop})`;e.style.opacity=hl>=0&&j!==hl?1-.78*hs:1;});
+ const H=hl>=0;$('ct').style.display=H?'none':'block';$('chips').style.display=H?'none':'flex';$('hn').style.display=$('ht').style.display=H?'block':'none';
+ if(H){const o=hl===C.best?C.bestT:C.worstT;$('hn').textContent=T[hl].name;$('hn').style.color=hl===C.best?'#5b97ff':'#ff6673';$('ht').textContent=o;$('hn').style.opacity=$('ht').style.opacity=hs}
+ else $('chips').innerHTML=cur.top.map((c,i)=>`<div class=chip><img src="${T[c[0]].logo}"><span style="color:${i?'#fff':'#ffd21f'}">${c[1]}</span></div>`).join('');
+ const en=t>=E?ez((t-E)/.4):0;$('site').style.transform=`scale(${1+.3*en})`;
+ if(en&&!place)place=labels(P);nm.forEach((e,j)=>{e.style.opacity=en;if(place){e.style.left=place[j][0]+'px';e.style.top=place[j][1]+'px'}});
+}
+function labels(P){const W=nm.map(e=>e.offsetWidth),HH=38,out=[],ov=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+ const lg=P.map(p=>[p[0]-46,p[1]-46,p[0]+46,p[1]+46]);const done=[];
+ const qs=[[X0,Y0,X0+345,Y0+52],[X1-345,Y0,X1,Y0+52],[X0,Y1-56,X0+345,Y1],[X1-345,Y1-56,X1,Y1]];
+ let bestc=1e18,best;for(let tr=0;tr<400;tr++){const ord=P.map((_,j)=>j).sort(()=>rnd()-.5),D=[],O=[];let tot=0;
+  for(const j of ord){const[x,y]=P[j],w=W[j];const cand=[[x-w/2,y+48,0],[x-w/2,y-48-HH,40],[x+54,y-HH/2,20],[x-54-w,y-HH/2,20],[x+44,y+22,60],[x-44-w,y+22,60],[x+44,y-22-HH,60],[x-44-w,y-22-HH,60]];let bc=1e18,bb;
+   for(const c of cand){const r=[c[0],c[1],c[0]+w,c[1]+HH];let s=c[2];lg.forEach((l,m)=>s+=ov(r,l)*(m===j?.3:4));D.forEach(d=>s+=ov(r,d)*6);qs.forEach(d=>s+=ov(r,d)*1);if(r[0]<X0-20||r[2]>1045||r[1]<Y0||r[3]>Y1)s+=5e4;if(s<bc){bc=s;bb=c}}
+   O[j]=bb;D.push([bb[0],bb[1],bb[0]+w,bb[1]+HH]);tot+=bc}if(tot<bestc){bestc=tot;best=O}}return best}
+let sd=7;function rnd(){sd=sd*16807%2147483647;return sd/2147483647}
+</script>
