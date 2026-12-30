@@ -1,0 +1,113 @@
+{
+ "league": "HOCKEYALLSVENSKAN",
+ "team": "Visby/Roma HK",
+ "logo": "Visby_Roma_HC.png",
+ "name": "John Dahlström",
+ "first": "John",
+ "last": "Dahlström",
+ "int": true,
+ "hook": {
+  "value": 13,
+  "signed": false,
+  "label": "mål – flest<br>i Visby/Roma",
+  "note": "6 av dem på de senaste 8 matcherna. Siffror t.o.m. 29/12."
+ },
+ "seriesTitle": "Mål<br>match för match",
+ "seriesSub": "Alla 31 matcher han spelat den här säsongen, t.o.m. 29/12",
+ "seriesCap": "6 mål på de senaste 8 matcherna, 4–29/12",
+ "seriesHi": [
+  23,
+  24,
+  27,
+  28,
+  29
+ ],
+ "top5Kicker": "VISBY/ROMA HK · MÅL",
+ "top5Title": "Flest mål<br>i Visby/Roma",
+ "top5Sub": "Mål den här säsongen, t.o.m. 29/12",
+ "top5Fmt": "int",
+ "hi": 0,
+ "top5": [
+  [
+   "John Dahlström",
+   "Visby_Roma_HC.png",
+   13
+  ],
+  [
+   "Juho Liuksiala",
+   "Visby_Roma_HC.png",
+   11
+  ],
+  [
+   "Ryan Gagnier",
+   "Visby_Roma_HC.png",
+   7
+  ],
+  [
+   "Sebastian Fakt",
+   "Visby_Roma_HC.png",
+   6
+  ],
+  [
+   "Giorgio Estephan",
+   "Visby_Roma_HC.png",
+   5
+  ]
+ ],
+ "end": [
+  [
+   "Matcher",
+   31,
+   false
+  ],
+  [
+   "Mål",
+   13,
+   false
+  ],
+  [
+   "Poäng",
+   24,
+   false
+  ]
+ ],
+ "map": {
+  "kicker": "SKOTTKARTA · HOCKEYALLSVENSKAN 2026/27",
+  "title": "Här gör han<br><em>målen</em>",
+  "insight": "<em>10 av 12 mål</em> inom 9 meter, 1 i tom bur"
+ },
+ "series": [
+  1,
+  1,
+  0,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  2,
+  0,
+  0,
+  1,
+  1,
+  1,
+  0
+ ],
+ "shots": "27,30,0,5v5,2309,0;24,27,0,pp,2309,0;17,27,0,pp,2309,0;42,-12,1,pp,2309,0;35,21,1,5v5,2509,0;6,31,0,5v5,2509,0;32,26,0,pp,2509,0;21,31,0,pp,2709,0;57,52,0,5v5,3009,0;54,40,1,5v5,3009,0;32,8,0,pp,0210,0;91,-104,0,5v5,0210,0;36,31,1,pp,0910,0;30,-8,0,pp,0910,0;95,42,0,5v5,2110,0;33,36,0,pp,3010,0;38,20,0,5v5,3010,0;56,10,0,5v5,3010,0;23,-18,0,5v5,0111,0;0,28,0,5v5,0111,0;9,40,0,5v5,0111,0;76,-16,1,5v5,0111,0;20,31,1,pp,0111,0;110,-93,0,pp,0111,0;26,-42,0,5v5,1111,0;18,-31,1,5v5,1111,0;38,-34,0,5v5,1311,0;56,-74,0,5v5,1311,0;12,60,0,pp,1311,0;17,24,0,pp,2011,0;26,16,0,pp,2011,0;116,-104,0,5v5,2011,0;62,-45,0,pp,2711,0;9,21,0,pp,2711,0;57,60,0,5v5,2711,0;33,56,0,5v5,2711,0;89,-69,0,5v5,0212,0;18,8,1,5v5,0412,0;44,-16,0,5v5,0412,0;38,21,0,5v5,0412,0;124,-74,0,5v5,0612,0;24,28,0,pp,0612,0;45,-10,0,5v5,0612,0;92,-26,0,5v5,0612,0;100,-36,1,5v5,0612,0;212,-110,1,5v5,0612,1;24,22,0,pp,0612,0;12,4,0,pp,1112,0;23,21,0,pp,1112,0;73,-46,0,pk,1612,0;23,46,1,pp,1612,0;82,63,1,pp,1812,0;23,3,0,5v5,2712,0;23,-2,1,pp,2712,0"
+}

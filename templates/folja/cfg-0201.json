@@ -1,0 +1,10 @@
+{
+ "kicker": "SHL · LÖRDAG 2/1",
+ "foot": "Siffror t.o.m. 28/12",
+ "endText": "Alla matcher inför kvällen på",
+ "players": [
+  {"name": "Oscar Lindberg", "team": "Skellefteå AIK", "logo": "Skelleftea_AIK.png", "value": "30", "label": "poäng – delad etta i SHL", "note": "Ikväll hemma mot Örebro."},
+  {"name": "Lubos Horky", "team": "Rögle BK", "logo": "Rogle_BK.png", "value": "13", "label": "mål – delad trea i SHL", "note": "Ikväll hemma mot Brynäs."},
+  {"name": "Lucas Elvenes", "team": "Växjö Lakers", "logo": "Vaxjo_Lakers.png", "value": "18", "label": "assist på 22 matcher", "note": "Ikväll hemma mot HV71."}
+ ]
+}

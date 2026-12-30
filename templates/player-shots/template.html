@@ -124,7 +124,7 @@ const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=c
 // ---- skottkarta: mörk halv zon, mål uppåt. dm: x ut från mållinjen, y i sidled.
 const RW=IMG?900:820, s=RW/310, RH=255*s, X=y=>RW/2+y*s, Y=x=>(x+40)*s;
 const ALL=C.shots.split(";").map(t=>{const a=t.split(",");return {x:+a[0],y:+a[1],g:+a[2],en:+a[5]}});
-const PTS=ALL.filter(p=>p.x<=212&&p.x>=-38), SH=PTS.filter(p=>!p.g), GO=PTS.filter(p=>p.g);
+const PTS=ALL.filter(p=>p.x<=212&&p.x>=-38&&!(p.en&&p.x>189)), SH=PTS.filter(p=>!p.g), GO=PTS.filter(p=>p.g);
 {const ln=(x,c,w,o)=>`<line x1="0" x2="${RW}" y1="${Y(x)}" y2="${Y(x)}" stroke="${c}" stroke-width="${w*s}" opacity="${o}"/>`;
  const out=`M0 ${Y(215)} L0 ${Y(45)} Q0 ${Y(-40)} ${X(-65)} ${Y(-40)} L${X(65)} ${Y(-40)} Q${RW} ${Y(-40)} ${RW} ${Y(45)} L${RW} ${Y(215)}`;
  let g=`<defs><clipPath id="rc"><path d="${out} Z"/></clipPath><radialGradient id="ice" cx="50%" cy="18%" r="85%"><stop offset="0" stop-color="#1d2636"/><stop offset="1" stop-color="#0e1219"/></radialGradient>
