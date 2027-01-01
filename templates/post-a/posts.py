@@ -1,5 +1,14 @@
 SITE_SUB="Spelarkort, xG och lagdata för båda ligorna."
 P={
+"kovacs":dict(league="SHL",team="Björklöven",logo="Bjorkloven.png",first="Robin",last="Kovacs",
+  hook=dict(value="11",label="mål – flest i Björklöven",note="6 av målen har kommit i powerplay och 7 av 11 från mer än 8 meter. Siffror t.o.m. 30/12."),
+  stats=[["27","Matcher"],["11","Mål"],["4","Assist"],["67","Skott på mål"]],
+  top5Kicker="BJÖRKLÖVEN · MÅL",top5Title="Flest mål<br><em>i Björklöven</em>",top5Sub="Mål den här säsongen, t.o.m. 30/12",hi=0,
+  top5=[["Robin Kovacs","Bjorkloven.png","Björklöven · 27 matcher",11],["Phil Di Giuseppe","Bjorkloven.png","Björklöven · 27 matcher",8],
+        ["Oscar Tellström","Bjorkloven.png","Björklöven · 27 matcher",6],["Fredrik Forsberg","Bjorkloven.png","Björklöven · 27 matcher",5],
+        ["Chris DiDomenico","Bjorkloven.png","Björklöven · 27 matcher",4]],
+  site=dict(title="Skottkartor för<br><em>varje spelare</em>",sub="Mål, skott och xG i båda ligorna."),
+  endKicker="SHL · HOCKEYALLSVENSKAN"),
 "rohdin":dict(league="HOCKEYALLSVENSKAN",team="Nybro Vikings",logo="Nybro_Vikings.png",first="Joachim",last="Rohdin",
   hook=dict(value="14",label="mål – flest i Nybro",note="Mer än dubbelt så många som tvåan i laget, och 4 mål på de 4 senaste matcherna."),
   stats=[["31","Matcher"],["14","Mål"],["9","Assist"],["94","Skott på mål"]],
